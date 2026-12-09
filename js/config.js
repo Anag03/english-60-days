@@ -14,6 +14,6 @@ window.APP_CONFIG = {
   firebaseDatabaseUrl: "",
 
   // OPCIÓN 2 (Alternativa SQL - 100% gratis): Supabase
-  supabaseUrl: "",
-  supabaseAnonKey: ""
+  supabaseUrl: "https://hjxniztuogtuqzpgxenu.supabase.co",
+  supabaseAnonKey: "sb_publishable_DRAnBv2jJhMd_NYL9AMEhg_wzeYvan9"
 };

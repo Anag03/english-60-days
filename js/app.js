@@ -1019,7 +1019,7 @@
     modal.classList.remove("hidden");
 
     const cfg = window.syncManager.syncConfig;
-    const provider = cfg.provider === "none" ? "firebase" : cfg.provider;
+    const provider = cfg.provider === "none" ? (cfg.supabaseUrl ? "supabase" : "firebase") : cfg.provider;
     const err = window.syncManager.lastError;
     const status = window.syncManager.status;
 

@@ -150,8 +150,11 @@
         if (!merged.firebaseUrl && defaults.firebaseUrl) merged.firebaseUrl = defaults.firebaseUrl;
         if (!merged.supabaseUrl && defaults.supabaseUrl) merged.supabaseUrl = defaults.supabaseUrl;
         if (!merged.supabaseKey && defaults.supabaseKey) merged.supabaseKey = defaults.supabaseKey;
-        if (merged.firebaseUrl && merged.provider === "none") merged.provider = "firebase";
-        else if (merged.supabaseUrl && merged.supabaseKey && merged.provider === "none") merged.provider = "supabase";
+        if (merged.supabaseUrl && merged.supabaseKey && (merged.provider === "none" || !merged.firebaseUrl)) {
+          merged.provider = "supabase";
+        } else if (merged.firebaseUrl && merged.provider === "none") {
+          merged.provider = "firebase";
+        }
 
         // Revisar si viene un "Enlace Mágico" en la URL (?sync=base64) para configurar el celular de Fabi en 1 clic
         const params = new URLSearchParams(window.location.search);
@@ -264,6 +267,23 @@
       return this.syncConfig.firebaseUrl.trim().replace(/\/+$/, "");
     }
 
+    cleanSupabaseBaseUrl() {
+      return this.syncConfig.supabaseUrl
+        .trim()
+        .replace(/\/+$/, "")
+        .replace(/\/rest\/v1$/i, "");
+    }
+
+    buildSupabaseHeaders(extra = {}) {
+      const key = this.syncConfig.supabaseKey.trim();
+      const headers = { "apikey": key, ...extra };
+      // Las nuevas llaves sb_publishable_ NO son JWT y no deben ir en Authorization: Bearer
+      if (!key.startsWith("sb_publishable_") && !key.startsWith("sb_secret_")) {
+        headers["Authorization"] = `Bearer ${key}`;
+      }
+      return headers;
+    }
+
     async pullOnly() {
       if (!this.roomId) return;
       const remote = await this.fetchRemoteState();
@@ -289,16 +309,12 @@
         if (!res.ok) throw new Error(`Firebase respondió HTTP ${res.status}. Verifica las reglas de lectura/escritura.`);
         return await res.json();
       } else if (this.syncConfig.provider === "supabase") {
-        const base = this.syncConfig.supabaseUrl.trim().replace(/\/+$/, "");
-        const key = this.syncConfig.supabaseKey.trim();
+        const base = this.cleanSupabaseBaseUrl();
         const url = `${base}/rest/v1/study_rooms?room_id=eq.${encodeURIComponent(this.roomId)}&select=payload`;
         const res = await fetch(url, {
-          headers: {
-            "apikey": key,
-            "Authorization": `Bearer ${key}`
-          }
+          headers: this.buildSupabaseHeaders()
         });
-        if (!res.ok) throw new Error(`Supabase respondió HTTP ${res.status}. ¿Creaste la tabla 'study_rooms'?`);
+        if (!res.ok) throw new Error(`Supabase respondió HTTP ${res.status}. ¿Ejecutaste el SQL para crear la tabla 'study_rooms'?`);
         const rows = await res.json();
         return (rows && rows[0] && rows[0].payload) ? rows[0].payload : null;
       }
@@ -318,17 +334,14 @@
         });
         if (!res.ok) throw new Error(`Error al guardar en Firebase (HTTP ${res.status})`);
       } else if (this.syncConfig.provider === "supabase") {
-        const base = this.syncConfig.supabaseUrl.trim().replace(/\/+$/, "");
-        const key = this.syncConfig.supabaseKey.trim();
-        const url = `${base}/rest/v1/study_rooms`;
+        const base = this.cleanSupabaseBaseUrl();
+        const url = `${base}/rest/v1/study_rooms?on_conflict=room_id`;
         const res = await fetch(url, {
           method: "POST",
-          headers: {
-            "apikey": key,
-            "Authorization": `Bearer ${key}`,
+          headers: this.buildSupabaseHeaders({
             "Content-Type": "application/json",
             "Prefer": "resolution=merge-duplicates"
-          },
+          }),
           body: JSON.stringify({
             room_id: this.roomId,
             payload: this.state,
