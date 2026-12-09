@@ -9,7 +9,7 @@
   ];
 
   const appState = {
-    mainTab: "plan",          // "plan" | "exams" | "journal"
+    mainTab: "plan",          // "plan" | "vocab" | "exams" | "journal"
     phaseFilter: "all",       // "all" | 1 | 2 | 3 | 4 | "pending"
     activeProfile: "ana",     // "ana" | "fabi" (quién usa este dispositivo)
     lessonViewMode: "ana",    // "fabi" | "ana" | "duo"
@@ -18,6 +18,21 @@
     examTrack: "ana",         // "ana" | "fabi"
     examAnswers: {},          // { "exam-day-7_ana_0": 1 }
     quizAnswers: {},          // { "day1_ana_0": 1 }
+    // Práctica Extra de Vocabulario (fuera de los 30 min)
+    vocabMode: "flashcards",  // "flashcards" | "quiz"
+    vocabFilter: "upto",      // "upto" | "all" | "1" | "2" | "3" | "4" | "pending" | "mastered"
+    vocabDirection: "en-es",  // "en-es" | "es-en"
+    vocabIndex: 0,
+    vocabFlipped: false,
+    vocabOrder: null,         // array de ids mezclados opcional
+    vocabGameQuestions: null,
+    vocabGameAnswers: {},
+    // Traductor Rápido Flotante (Google Translate EN <-> ES)
+    translatorOpen: false,
+    translatorDir: "en-es",   // "en-es" | "es-en"
+    translatorInput: "",
+    translatorOutput: "",
+    translatorLoading: false,
     // Cronómetro de 30 min
     timerBlockIndex: 0,
     timerRemaining: SESSION_BLOCKS[0].seconds,
@@ -319,19 +334,20 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Pestañas Principales: Plan 60 Días | Exámenes | Diario Compartido
+  // Pestañas Principales: Plan 60 Días | Vocabulario Extra | Exámenes | Diario
   // ---------------------------------------------------------------------------
   function renderMainTabs() {
     const tabsEl = document.getElementById("main-nav-tabs");
     if (!tabsEl) return;
     const tabs = [
-      { id: "plan", label: "📅 Plan de 60 Días (Todo Listo)" },
-      { id: "exams", label: "🎓 Exámenes Autocalificables (5)" },
-      { id: "journal", label: "📓 Diario & Frases de Ana y Fabi" }
+      { id: "plan", label: "📅 Plan de 60 Días" },
+      { id: "vocab", label: "🗂️ Vocabulario Extra (Flashcards & Juego)" },
+      { id: "exams", label: "🎓 Exámenes (5)" },
+      { id: "journal", label: "📓 Diario & Ping-Pong" }
     ];
     tabsEl.innerHTML = tabs.map(t => `
       <button onclick="window.appActions.setMainTab('${t.id}')"
-        class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
+        class="px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
           appState.mainTab === t.id
             ? "bg-slate-900 text-white shadow-sm"
             : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
@@ -347,11 +363,387 @@
 
     if (appState.mainTab === "plan") {
       renderPlanGrid(container);
+    } else if (appState.mainTab === "vocab") {
+      renderVocabPracticeView(container);
     } else if (appState.mainTab === "exams") {
       renderExamsView(container);
     } else {
       renderJournalView(container);
     }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Práctica Extra de Vocabulario (Flashcards + Juego Relámpago fuera de los 30m)
+  // ---------------------------------------------------------------------------
+  function getVocabDeckForUser(user) {
+    const allDays = getAllDays();
+    const state = window.syncManager.state;
+    const masteredMap = (state[user] && state[user].masteredVocab) || {};
+    const nextDay = getNextRecommendedDay(state, user);
+    const maxUnlockedDay = Math.max(nextDay, 5); // Al menos los primeros 5 días (20 palabras) desde el inicio
+
+    const fullDeck = [];
+    allDays.forEach(d => {
+      const list = (d[user] && d[user].vocab) || [];
+      list.forEach((v, idx) => {
+        const id = `${d.day}_${idx}`;
+        fullDeck.push({
+          id,
+          day: d.day,
+          phase: d.phase,
+          dayTitle: d.title,
+          term: v.term,
+          es: v.es,
+          example: v.example,
+          mastered: Boolean(masteredMap[id])
+        });
+      });
+    });
+
+    let filtered = fullDeck.filter(item => {
+      const f = appState.vocabFilter;
+      if (f === "upto") return item.day <= maxUnlockedDay;
+      if (f === "pending") return !item.mastered;
+      if (f === "mastered") return item.mastered;
+      if (["1", "2", "3", "4"].includes(String(f))) return Number(item.phase) === Number(f);
+      return true;
+    });
+
+    if (appState.vocabOrder && appState.vocabOrder.length > 0) {
+      const orderMap = new Map(appState.vocabOrder.map((id, i) => [id, i]));
+      filtered.sort((a, b) => (orderMap.get(a.id) ?? 9999) - (orderMap.get(b.id) ?? 9999));
+    }
+
+    return { fullDeck, filtered, masteredCount: fullDeck.filter(x => x.mastered).length, maxUnlockedDay };
+  }
+
+  function buildVocabLightningQuiz(user) {
+    const { filtered, fullDeck } = getVocabDeckForUser(user);
+    const source = filtered.length >= 4 ? filtered : fullDeck;
+    const pool = [...source].sort(() => Math.random() - 0.5).slice(0, 10);
+
+    return pool.map(target => {
+      const distractors = fullDeck
+        .filter(x => x.id !== target.id)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+      const isEsToEn = appState.vocabDirection === "es-en";
+      const optionsRaw = [target, ...distractors].sort(() => Math.random() - 0.5);
+      const answerIdx = optionsRaw.findIndex(o => o.id === target.id);
+
+      return {
+        id: target.id,
+        day: target.day,
+        prompt: isEsToEn ? `¿Cómo se dice en inglés: "${target.es}"?` : `¿Qué significa "${target.term}"?`,
+        audioTerm: target.term,
+        example: target.example,
+        options: optionsRaw.map(o => (isEsToEn ? o.term : o.es)),
+        answer: answerIdx
+      };
+    });
+  }
+
+  function renderVocabPracticeView(container) {
+    const user = appState.activeProfile;
+    const isAna = user === "ana";
+    const { fullDeck, filtered, masteredCount, maxUnlockedDay } = getVocabDeckForUser(user);
+
+    if (appState.vocabIndex >= filtered.length) appState.vocabIndex = 0;
+    const card = filtered[appState.vocabIndex] || null;
+
+    const filters = [
+      { id: "upto", label: `📍 Hasta Día ${maxUnlockedDay}` },
+      { id: "1", label: "Fase 1 (60)" },
+      { id: "2", label: "Fase 2 (60)" },
+      { id: "3", label: "Fase 3 (60)" },
+      { id: "4", label: "Fase 4 (60)" },
+      { id: "pending", label: "🔄 Por dominar" },
+      { id: "mastered", label: `⭐ Dominadas (${masteredCount})` },
+      { id: "all", label: `Todas (${fullDeck.length})` }
+    ];
+
+    const filterHtml = filters.map(f => `
+      <button onclick="window.appActions.setVocabFilter('${f.id}')"
+        class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+          String(appState.vocabFilter) === String(f.id)
+            ? (isAna ? "bg-indigo-600 text-white" : "bg-rose-600 text-white")
+            : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+        }">
+        ${f.label}
+      </button>
+    `).join("");
+
+    let bodyHtml = "";
+
+    if (filtered.length === 0) {
+      bodyHtml = `
+        <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500">
+          ✨ No hay tarjetas en este filtro todavía. Prueba seleccionando <strong>Fase 1</strong> o <strong>Todas</strong>.
+        </div>
+      `;
+    } else if (appState.vocabMode === "flashcards" && card) {
+      const frontText = appState.vocabDirection === "en-es" ? card.term : card.es;
+      const frontHint = appState.vocabDirection === "en-es" ? "🇬🇧 Inglés (piensa qué significa)" : "🇪🇸 Español (¿cómo lo dirías en inglés?)";
+      const backMain = appState.vocabDirection === "en-es" ? card.es : card.term;
+
+      bodyHtml = `
+        <div class="max-w-2xl mx-auto space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+            <span class="font-bold">Tarjeta ${appState.vocabIndex + 1} de ${filtered.length} · Día ${card.day} (${escapeHtml(card.dayTitle)})</span>
+            <div class="flex items-center gap-2">
+              <button onclick="window.appActions.toggleVocabDirection()"
+                class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-bold text-slate-700 hover:bg-slate-50">
+                ⇄ ${appState.vocabDirection === "en-es" ? "Inglés → Español" : "Español → Inglés"}
+              </button>
+              <button onclick="window.appActions.shuffleVocabDeck()"
+                class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-bold text-slate-700 hover:bg-slate-50">
+                🔀 Mezclar
+              </button>
+            </div>
+          </div>
+
+          <!-- Tarjeta Interactiva -->
+          <div onclick="window.appActions.flipVocabCard()"
+            class="cursor-pointer bg-white rounded-3xl p-6 sm:p-8 border-2 ${
+              card.mastered ? "border-emerald-300" : isAna ? "border-indigo-200" : "border-rose-200"
+            } shadow-md hover:shadow-lg transition min-h-[250px] flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wide ${isAna ? "text-indigo-600" : "text-rose-600"}">${frontHint}</span>
+              <div class="flex items-center gap-2">
+                ${card.mastered ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">⭐ Dominada</span>` : ""}
+                <button onclick="event.stopPropagation(); window.appActions.speakText(${JSON.stringify(card.term).replace(/"/g, '&quot;')}, ${isAna ? 0.98 : 0.82})"
+                  class="px-3 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800">
+                  🔊 Pronunciar
+                </button>
+              </div>
+            </div>
+
+            <div class="my-6 text-center">
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${escapeHtml(frontText)}</h3>
+              ${
+                appState.vocabFlipped
+                  ? `
+                    <div class="mt-5 pt-5 border-t border-slate-100 space-y-2">
+                      <p class="text-lg sm:text-xl font-bold ${isAna ? "text-indigo-600" : "text-rose-600"}">${escapeHtml(backMain)}</p>
+                      <p class="text-xs sm:text-sm text-slate-600 italic">"${escapeHtml(card.example)}"</p>
+                      <button onclick="event.stopPropagation(); window.appActions.speakText(${JSON.stringify(card.example).replace(/"/g, '&quot;')}, ${isAna ? 0.98 : 0.82})"
+                        class="mt-1 px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">
+                        ▶ Escuchar oración de ejemplo
+                      </button>
+                    </div>
+                  `
+                  : `<p class="mt-4 text-xs text-slate-400 font-medium">👆 Toca la tarjeta para revelar la respuesta y el ejemplo</p>`
+              }
+            </div>
+
+            <div class="text-center text-[11px] text-slate-400">
+              Práctica libre · No consume tus 30 minutos diarios
+            </div>
+          </div>
+
+          <!-- Controles de Navegación y Dominio -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button onclick="window.appActions.prevVocabCard()"
+              class="py-2.5 px-3 rounded-xl bg-white border border-slate-200 font-bold text-xs sm:text-sm text-slate-700 hover:bg-slate-50">
+              ← Anterior
+            </button>
+            <button onclick="window.appActions.markCurrentVocabMastered(false)"
+              class="py-2.5 px-3 rounded-xl bg-amber-50 border border-amber-200 font-bold text-xs sm:text-sm text-amber-900 hover:bg-amber-100">
+              🔄 Repasar luego
+            </button>
+            <button onclick="window.appActions.markCurrentVocabMastered(true)"
+              class="py-2.5 px-3 rounded-xl bg-emerald-600 font-extrabold text-xs sm:text-sm text-white hover:bg-emerald-700 shadow-xs">
+              ⭐ ¡Ya la domino!
+            </button>
+            <button onclick="window.appActions.nextVocabCard()"
+              class="py-2.5 px-3 rounded-xl bg-slate-900 font-bold text-xs sm:text-sm text-white hover:bg-slate-800">
+              Siguiente →
+            </button>
+          </div>
+        </div>
+      `;
+    } else {
+      // Modo Juego Relámpago de 10 preguntas
+      if (!appState.vocabGameQuestions || appState.vocabGameQuestions.length === 0) {
+        appState.vocabGameQuestions = buildVocabLightningQuiz(user);
+        appState.vocabGameAnswers = {};
+      }
+      const qs = appState.vocabGameQuestions;
+      let answered = 0;
+      let correct = 0;
+      qs.forEach((q, idx) => {
+        if (typeof appState.vocabGameAnswers[idx] === "number") {
+          answered++;
+          if (appState.vocabGameAnswers[idx] === q.answer) correct++;
+        }
+      });
+
+      bodyHtml = `
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-base">⚡ Reto Relámpago de Vocabulario (10 Preguntas)</h3>
+              <p class="text-xs text-slate-500">Puntaje actual: <strong>${correct}/${qs.length}</strong> (${answered} respondidas)</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="window.appActions.toggleVocabDirection(); window.appActions.newVocabGame();"
+                class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">
+                ⇄ ${appState.vocabDirection === "en-es" ? "EN → ES" : "ES → EN"}
+              </button>
+              <button onclick="window.appActions.newVocabGame()"
+                class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">
+                🎲 Nuevo Reto de 10
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${qs.map((q, qIdx) => {
+              const chosen = appState.vocabGameAnswers[qIdx];
+              const hasAns = typeof chosen === "number";
+              return `
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <p class="font-bold text-xs sm:text-sm text-slate-900">${qIdx + 1}. ${escapeHtml(q.prompt)}</p>
+                    <button onclick="window.appActions.speakText(${JSON.stringify(q.audioTerm).replace(/"/g, '&quot;')}, ${isAna ? 0.98 : 0.82})"
+                      class="px-2 py-0.5 rounded bg-white border border-slate-200 text-xs" title="Escuchar en inglés">🔊</button>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${q.options.map((opt, oIdx) => {
+                      let cls = "bg-white border-slate-200 hover:bg-slate-100 text-slate-800";
+                      if (hasAns) {
+                        if (oIdx === q.answer) cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold";
+                        else if (oIdx === chosen) cls = "bg-red-50 border-red-400 text-red-900";
+                        else cls = "bg-slate-50 border-slate-200 text-slate-400";
+                      }
+                      return `
+                        <button onclick="window.appActions.answerVocabGame(${qIdx}, ${oIdx}, '${q.id}')"
+                          class="text-left px-3 py-2 rounded-lg border text-xs transition ${cls}">
+                          ${escapeHtml(opt)}
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+                  ${hasAns ? `<p class="mt-2 text-[11px] text-slate-600 italic">Ejemplo (Día ${q.day}): "${escapeHtml(q.example)}"</p>` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    container.innerHTML = `
+      <div class="space-y-4">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-extrabold text-slate-900 text-sm sm:text-base">
+              🗂️ Entrenador Extra de Vocabulario · ${isAna ? "Ana (240 Idioms & Phrasal Verbs B2+)" : "Fabiana (240 Frases Clave A1→A2)"}
+            </h2>
+            <p class="text-xs text-slate-500">Para repasar en 5 minutos libres en el celular. Llevas <strong>${masteredCount} de ${fullDeck.length}</strong> expresiones dominadas.</p>
+          </div>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1">
+            <button onclick="window.appActions.setVocabMode('flashcards')"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${appState.vocabMode === "flashcards" ? "bg-slate-900 text-white" : "text-slate-600"}">
+              🃏 Flashcards
+            </button>
+            <button onclick="window.appActions.setVocabMode('quiz')"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${appState.vocabMode === "quiz" ? "bg-slate-900 text-white" : "text-slate-600"}">
+              ⚡ Juego de 10
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          ${filterHtml}
+        </div>
+
+        ${bodyHtml}
+      </div>
+    `;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Widget Flotante de Traductor Instantáneo (Google Translate EN <-> ES)
+  // ---------------------------------------------------------------------------
+  function renderTranslatorWidget() {
+    const el = document.getElementById("translator-widget");
+    if (!el) return;
+
+    if (!appState.translatorOpen) {
+      el.innerHTML = `
+        <button onmousedown="window.appActions.openTranslatorWithSelection()"
+          class="fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded-full bg-slate-900 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm shadow-xl border border-slate-700 flex items-center gap-2 transition">
+          <span>🌐</span>
+          <span>Traductor EN ↔ ES</span>
+        </button>
+      `;
+      return;
+    }
+
+    const isEnToEs = appState.translatorDir === "en-es";
+    const sl = isEnToEs ? "en" : "es";
+    const tl = isEnToEs ? "es" : "en";
+    const gTranslateLink = `https://translate.google.com/?sl=${sl}&tl=${tl}&text=${encodeURIComponent(appState.translatorInput || "")}&op=translate`;
+    const englishTextToSpeak = isEnToEs ? appState.translatorInput : appState.translatorOutput;
+
+    el.innerHTML = `
+      <div class="fixed bottom-3 right-3 left-3 sm:left-auto sm:w-96 z-50 bg-white rounded-2xl shadow-2xl border border-slate-300 overflow-hidden">
+        <div class="bg-slate-900 text-white px-4 py-2.5 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span>🌐</span>
+            <span class="font-extrabold text-xs sm:text-sm">Traductor Rápido (Google)</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="window.appActions.swapTranslatorDirection()"
+              class="px-2 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-[11px] font-bold">
+              ${isEnToEs ? "🇬🇧 EN → 🇪🇸 ES ⇄" : "🇪🇸 ES → 🇬🇧 EN ⇄"}
+            </button>
+            <button onclick="window.appActions.closeTranslator()"
+              class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">✕</button>
+          </div>
+        </div>
+
+        <div class="p-3.5 space-y-2.5">
+          <textarea id="translator-input-box" rows="2"
+            oninput="window.appActions.setTranslatorInput(this.value)"
+            onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); window.appActions.runTranslation(); }"
+            placeholder="${isEnToEs ? 'Escribe o subraya cualquier frase en inglés...' : 'Escribe en español para saber cómo decirlo en inglés...'}"
+            class="w-full rounded-xl border border-slate-300 p-2.5 text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">${escapeHtml(appState.translatorInput)}</textarea>
+
+          <div class="flex items-center justify-between gap-2">
+            <a href="${gTranslateLink}" target="_blank" rel="noopener"
+              class="text-[11px] font-semibold text-slate-500 hover:text-indigo-600">
+              Abrir en Google Translate ↗
+            </a>
+            <button onclick="window.appActions.runTranslation()"
+              class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">
+              ${appState.translatorLoading ? "Traduciendo..." : "Traducir →"}
+            </button>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200 min-h-[56px] flex flex-col justify-between">
+            <p class="text-xs sm:text-sm text-slate-900 font-medium whitespace-pre-line">${
+              appState.translatorOutput
+                ? escapeHtml(appState.translatorOutput)
+                : `<span class="text-slate-400 italic text-xs">Tip: Si subrayas una palabra de la lectura y tocas "🌐 Traductor", la traduce sola.</span>`
+            }</p>
+            ${
+              englishTextToSpeak && englishTextToSpeak.trim()
+                ? `
+                  <div class="mt-2 pt-1.5 border-t border-slate-200/70 flex justify-end">
+                    <button onclick="window.appActions.speakText(${JSON.stringify(englishTextToSpeak.trim()).replace(/"/g, '&quot;')}, 0.90)"
+                      class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-[11px] font-bold text-slate-700">
+                      🔊 Escuchar en inglés
+                    </button>
+                  </div>
+                `
+                : ""
+            }
+          </div>
+        </div>
+      </div>
+    `;
   }
 
   function renderPlanGrid(container) {
@@ -1223,6 +1615,7 @@
     renderTimerBar();
     renderMainTabs();
     renderMainContent();
+    renderTranslatorWidget();
     if (appState.selectedDay) {
       renderLessonModal();
     }
@@ -1236,8 +1629,173 @@
       appState.activeProfile = profile;
       appState.examTrack = profile;
       appState.lessonViewMode = profile;
+      appState.vocabIndex = 0;
+      appState.vocabFlipped = false;
+      appState.vocabGameQuestions = null;
       window.syncManager.saveSyncConfig({ activeProfile: profile });
       renderAll();
+    },
+
+    // Acciones de Práctica Extra de Vocabulario
+    setVocabMode(mode) {
+      appState.vocabMode = mode;
+      if (mode === "quiz") {
+        appState.vocabGameQuestions = buildVocabLightningQuiz(appState.activeProfile);
+        appState.vocabGameAnswers = {};
+      }
+      renderMainContent();
+    },
+
+    setVocabFilter(filter) {
+      appState.vocabFilter = filter;
+      appState.vocabIndex = 0;
+      appState.vocabFlipped = false;
+      appState.vocabOrder = null;
+      appState.vocabGameQuestions = null;
+      renderMainContent();
+    },
+
+    toggleVocabDirection() {
+      appState.vocabDirection = appState.vocabDirection === "en-es" ? "es-en" : "en-es";
+      appState.vocabFlipped = false;
+      renderMainContent();
+    },
+
+    flipVocabCard() {
+      appState.vocabFlipped = !appState.vocabFlipped;
+      renderMainContent();
+    },
+
+    nextVocabCard() {
+      const { filtered } = getVocabDeckForUser(appState.activeProfile);
+      if (filtered.length === 0) return;
+      appState.vocabIndex = (appState.vocabIndex + 1) % filtered.length;
+      appState.vocabFlipped = false;
+      renderMainContent();
+    },
+
+    prevVocabCard() {
+      const { filtered } = getVocabDeckForUser(appState.activeProfile);
+      if (filtered.length === 0) return;
+      appState.vocabIndex = (appState.vocabIndex - 1 + filtered.length) % filtered.length;
+      appState.vocabFlipped = false;
+      renderMainContent();
+    },
+
+    shuffleVocabDeck() {
+      const { filtered } = getVocabDeckForUser(appState.activeProfile);
+      appState.vocabOrder = filtered.map(x => x.id).sort(() => Math.random() - 0.5);
+      appState.vocabIndex = 0;
+      appState.vocabFlipped = false;
+      renderMainContent();
+    },
+
+    async markCurrentVocabMastered(mastered) {
+      const { filtered } = getVocabDeckForUser(appState.activeProfile);
+      const card = filtered[appState.vocabIndex];
+      if (!card) return;
+      await window.syncManager.setVocabMastered(appState.activeProfile, card.id, mastered);
+      appState.vocabFlipped = false;
+      const updated = getVocabDeckForUser(appState.activeProfile).filtered;
+      if (updated.length > 0) {
+        appState.vocabIndex = appState.vocabIndex % updated.length;
+      } else {
+        appState.vocabIndex = 0;
+      }
+      renderMainContent();
+    },
+
+    newVocabGame() {
+      appState.vocabGameQuestions = buildVocabLightningQuiz(appState.activeProfile);
+      appState.vocabGameAnswers = {};
+      renderMainContent();
+    },
+
+    async answerVocabGame(qIdx, optIdx, vocabId) {
+      appState.vocabGameAnswers[qIdx] = optIdx;
+      const q = appState.vocabGameQuestions && appState.vocabGameQuestions[qIdx];
+      if (q && optIdx === q.answer) {
+        await window.syncManager.setVocabMastered(appState.activeProfile, vocabId, true);
+      }
+      renderMainContent();
+    },
+
+    // Acciones del Traductor Rápido Flotante (Google Translate GTX + Respaldo MyMemory)
+    openTranslatorWithSelection() {
+      let selected = "";
+      try {
+        selected = (window.getSelection && window.getSelection().toString() || "").trim();
+      } catch (e) {}
+      appState.translatorOpen = true;
+      if (selected) {
+        appState.translatorInput = selected.slice(0, 500);
+        appState.translatorDir = "en-es";
+        renderTranslatorWidget();
+        this.runTranslation();
+      } else {
+        renderTranslatorWidget();
+      }
+    },
+
+    closeTranslator() {
+      appState.translatorOpen = false;
+      renderTranslatorWidget();
+    },
+
+    setTranslatorInput(val) {
+      appState.translatorInput = val;
+    },
+
+    swapTranslatorDirection() {
+      appState.translatorDir = appState.translatorDir === "en-es" ? "es-en" : "en-es";
+      if (appState.translatorOutput) {
+        appState.translatorInput = appState.translatorOutput;
+        appState.translatorOutput = "";
+      }
+      renderTranslatorWidget();
+      if (appState.translatorInput.trim()) {
+        this.runTranslation();
+      }
+    },
+
+    async runTranslation() {
+      const box = document.getElementById("translator-input-box");
+      if (box) appState.translatorInput = box.value;
+      const text = (appState.translatorInput || "").trim();
+      if (!text) return;
+
+      const isEnToEs = appState.translatorDir === "en-es";
+      const sl = isEnToEs ? "en" : "es";
+      const tl = isEnToEs ? "es" : "en";
+
+      appState.translatorLoading = true;
+      renderTranslatorWidget();
+
+      try {
+        // 1. Motor directo de Google Translate (client=gtx)
+        const gUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(text)}`;
+        const res = await fetch(gUrl);
+        if (!res.ok) throw new Error("Fallback needed");
+        const data = await res.json();
+        const translated = Array.isArray(data && data[0])
+          ? data[0].map(part => part[0]).join("")
+          : "";
+        if (!translated) throw new Error("Empty translation");
+        appState.translatorOutput = translated;
+      } catch (err) {
+        try {
+          // 2. Respaldo gratuito MyMemory API
+          const mUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${sl}|${tl}`;
+          const mRes = await fetch(mUrl);
+          const mData = await mRes.json();
+          appState.translatorOutput = (mData && mData.responseData && mData.responseData.translatedText) || "No se pudo traducir automáticamente. Usa el enlace a Google Translate.";
+        } catch (err2) {
+          appState.translatorOutput = "Sin conexión al traductor. Toca 'Abrir en Google Translate ↗'.";
+        }
+      } finally {
+        appState.translatorLoading = false;
+        renderTranslatorWidget();
+      }
     },
 
     setMainTab(tab) {

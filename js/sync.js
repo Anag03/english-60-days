@@ -9,6 +9,7 @@
     return {
       completedDays: {},   // { "1": { completedAt: ISO, writing: "...", quizScore: 3, quizTotal: 3 } }
       examScores: {},      // { "exam-day-7": { score: 8, total: 8, completedAt: ISO } }
+      masteredVocab: {},   // { "1_0": true }
       lastActiveAt: null
     };
   }
@@ -77,6 +78,11 @@
           merged[user].examScores[examId] = rEx || lEx;
         }
       });
+
+      merged[user].masteredVocab = {
+        ...(lUser.masteredVocab || {}),
+        ...(rUser.masteredVocab || {})
+      };
 
       merged[user].lastActiveAt =
         (rUser.lastActiveAt || "") > (lUser.lastActiveAt || "") ? rUser.lastActiveAt : lUser.lastActiveAt;
@@ -413,6 +419,30 @@
         total,
         completedAt: new Date().toISOString()
       };
+      this.state[user].lastActiveAt = new Date().toISOString();
+      this.saveLocalState();
+      this.notify();
+
+      if (this.isCloudConfigured()) {
+        try {
+          await this.pushRemoteState();
+          this.status = "synced";
+          this.notify();
+        } catch (err) {
+          this.status = "error";
+          this.lastError = err.message;
+          this.notify();
+        }
+      }
+    }
+
+    async setVocabMastered(user, vocabId, mastered) {
+      if (!this.state[user].masteredVocab) this.state[user].masteredVocab = {};
+      if (mastered) {
+        this.state[user].masteredVocab[vocabId] = true;
+      } else {
+        delete this.state[user].masteredVocab[vocabId];
+      }
       this.state[user].lastActiveAt = new Date().toISOString();
       this.saveLocalState();
       this.notify();
