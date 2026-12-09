@@ -30,6 +30,13 @@ body {
   box-shadow: 0 4px 12px rgba(79, 70, 229, 0.12);
 }
 
+.dialogue-line.your-turn {
+  background-color: #ecfdf5;
+  border-color: #10b981;
+  transform: translateX(4px);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2);
+}
+
 /* Celdas del mapa de calor de 60 días (estilo GitHub Dúo) */
 .heatmap-cell {
   position: relative;

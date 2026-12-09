@@ -4,7 +4,7 @@
   const SESSION_BLOCKS = [
     { id: "listening", label: "1. Listening", seconds: 5 * 60, color: "indigo" },
     { id: "input", label: "2. Vocab & Reading", seconds: 7 * 60, color: "violet" },
-    { id: "speaking", label: "3. Speaking Juntas", seconds: 13 * 60, color: "rose" },
+    { id: "speaking", label: "3. Speaking Activo", seconds: 13 * 60, color: "rose" },
     { id: "output", label: "4. Writing & Quiz", seconds: 5 * 60, color: "amber" }
   ];
 
@@ -12,7 +12,7 @@
     mainTab: "plan",          // "plan" | "exams" | "journal"
     phaseFilter: "all",       // "all" | 1 | 2 | 3 | 4 | "pending"
     activeProfile: "ana",     // "ana" | "fabi" (quién usa este dispositivo)
-    lessonViewMode: "duo",    // "fabi" | "ana" | "duo"
+    lessonViewMode: "ana",    // "fabi" | "ana" | "duo"
     selectedDay: null,        // objeto día 1..60 cuando está abierto el modal/vista de lección
     selectedExamId: "exam-day-7",
     examTrack: "ana",         // "ana" | "fabi"
@@ -612,8 +612,17 @@
     allDays.forEach(d => {
       const aEntry = state.ana.completedDays && state.ana.completedDays[String(d.day)];
       const fEntry = state.fabi.completedDays && state.fabi.completedDays[String(d.day)];
-      if ((aEntry && aEntry.writing) || (fEntry && fEntry.writing)) {
-        entries.push({ day: d, anaWriting: aEntry && aEntry.writing, fabiWriting: fEntry && fEntry.writing });
+      if (
+        (aEntry && (aEntry.writing || aEntry.asyncMsg)) ||
+        (fEntry && (fEntry.writing || fEntry.asyncMsg))
+      ) {
+        entries.push({
+          day: d,
+          anaWriting: aEntry && aEntry.writing,
+          fabiWriting: fEntry && fEntry.writing,
+          anaAsyncMsg: aEntry && aEntry.asyncMsg,
+          fabiAsyncMsg: fEntry && fEntry.asyncMsg
+        });
       }
     });
 
@@ -621,9 +630,9 @@
       container.innerHTML = `
         <div class="bg-white rounded-2xl p-8 text-center border border-slate-200">
           <p class="text-3xl mb-2">📓</p>
-          <h3 class="font-bold text-slate-900 text-base mb-1">Aún no hay frases guardadas en el Diario Compartido</h3>
+          <h3 class="font-bold text-slate-900 text-base mb-1">Aún no hay frases ni mensajes guardados en el Diario</h3>
           <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
-            Al final de cada sesión de 30 minutos, escriban sus 2-3 frases del día dentro de la lección y aparecerán aquí lado a lado para ver cómo evolucionan juntas.
+            Cada una a su ritmo puede dejar sus frases del día y su pregunta en inglés para la otra; todo irá apareciendo aquí conforme avancen.
           </p>
         </div>
       `;
@@ -633,19 +642,30 @@
     container.innerHTML = `
       <div class="space-y-4">
         ${entries.map(item => `
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-            <div class="flex items-center justify-between mb-3">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
               <h4 class="font-bold text-slate-900 text-sm sm:text-base">Día ${item.day.day}: ${escapeHtml(item.day.title)}</h4>
               <button onclick="window.appActions.openDay(${item.day.day})" class="text-xs font-bold text-indigo-600 hover:underline">Ver lección →</button>
             </div>
+            ${
+              (item.anaAsyncMsg || item.fabiAsyncMsg)
+                ? `
+                  <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 space-y-1.5 text-xs sm:text-sm">
+                    <p class="text-[11px] font-extrabold uppercase text-amber-800">💌 Ping-Pong Asíncrono en Inglés</p>
+                    ${item.anaAsyncMsg ? `<p><strong class="text-indigo-700">👩‍💻 Ana preguntó/dijo:</strong> "${escapeHtml(item.anaAsyncMsg)}"</p>` : ""}
+                    ${item.fabiAsyncMsg ? `<p><strong class="text-rose-700">📰 Fabi preguntó/respondió:</strong> "${escapeHtml(item.fabiAsyncMsg)}"</p>` : ""}
+                  </div>
+                `
+                : ""
+            }
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div class="bg-rose-50/60 border border-rose-100 rounded-xl p-3.5">
-                <p class="text-xs font-bold text-rose-700 mb-1">📰 Frases de Fabiana (A1)</p>
-                <p class="text-xs sm:text-sm text-slate-800 whitespace-pre-line">${item.fabiWriting ? escapeHtml(item.fabiWriting) : "<span class='text-slate-400 italic'>Pendiente por escribir</span>"}</p>
+                <p class="text-xs font-bold text-rose-700 mb-1">📰 Micro-Writing de Fabiana (A1)</p>
+                <p class="text-xs sm:text-sm text-slate-800 whitespace-pre-line">${item.fabiWriting ? escapeHtml(item.fabiWriting) : "<span class='text-slate-400 italic'>Aún no llega o pendiente</span>"}</p>
               </div>
               <div class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-3.5">
-                <p class="text-xs font-bold text-indigo-700 mb-1">👩‍💻 Reflexión de Ana (B2)</p>
-                <p class="text-xs sm:text-sm text-slate-800 whitespace-pre-line">${item.anaWriting ? escapeHtml(item.anaWriting) : "<span class='text-slate-400 italic'>Pendiente por escribir</span>"}</p>
+                <p class="text-xs font-bold text-indigo-700 mb-1">👩‍💻 Micro-Writing de Ana (B2)</p>
+                <p class="text-xs sm:text-sm text-slate-800 whitespace-pre-line">${item.anaWriting ? escapeHtml(item.anaWriting) : "<span class='text-slate-400 italic'>Aún no llega o pendiente</span>"}</p>
               </div>
             </div>
           </div>
@@ -696,12 +716,106 @@
       </span>
     `).join("");
 
-    // Bloque Speaking
+    // Bloque Speaking + Estudio Individual de Grabación y Pronunciación + Buzón Asíncrono
+    const friendUser = isAna ? "fabi" : "ana";
+    const friendName = isAna ? "Fabi" : "Ana";
+    const friendSavedDay = (state[friendUser].completedDays && state[friendUser].completedDays[String(dayObj.day)]) || {};
+    const myAsyncMsg = savedDay.asyncMsg || "";
+    const friendAsyncMsg = friendSavedDay.asyncMsg || "";
+
+    const isRecThisUser = window.voiceStudio && window.voiceStudio.isRecording && window.voiceStudio.activeUser === user;
+    const recAudioUrl = window.voiceStudio && window.voiceStudio.audioUrls[user];
+    const recTranscript = (window.voiceStudio && window.voiceStudio.transcripts[user]) || "";
+
+    // Detectar qué expresiones del vocabulario del día aparecieron en la transcripción hablada
+    const transcriptLower = recTranscript.toLowerCase();
+    const detectedVocabBadges = (data.vocab || []).map(v => {
+      const cleanTerm = String(v.term || "").toLowerCase().replace(/[^a-z\s']/g, "").trim();
+      const mainWords = cleanTerm.split(/\s+/).filter(w => w.length > 2);
+      const hit = recTranscript && (transcriptLower.includes(cleanTerm) || (mainWords.length > 0 && mainWords.every(w => transcriptLower.includes(w))));
+      return `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${
+        hit ? "bg-emerald-100 border-emerald-400 text-emerald-900" : "bg-slate-50 border-slate-200 text-slate-500"
+      }">${hit ? "✅" : "⬜"} ${escapeHtml(v.term)}</span>`;
+    }).join("");
+
+    const voiceStudioHtml = `
+      <div id="voice-studio-${user}" class="mt-3 pt-3 border-t border-slate-100 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-slate-800">🎙️ Práctica Oral Individual (Grábate y evalúa tu pronunciación)</span>
+          <button onclick="window.appActions.toggleVoicePractice('${user}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-extrabold text-white transition shadow-xs ${
+              isRecThisUser ? "bg-red-600 hover:bg-red-700 animate-pulse" : "bg-emerald-600 hover:bg-emerald-700"
+            }">
+            ${isRecThisUser ? "⏹ Detener Grabación" : "🎤 Grabar mi Respuesta en Inglés"}
+          </button>
+        </div>
+
+        ${
+          isRecThisUser
+            ? `<p class="text-xs font-semibold text-red-600">🔴 Escuchando en inglés... Habla con tranquilidad y pulsa "Detener Grabación" al terminar.</p>`
+            : ""
+        }
+
+        ${
+          recAudioUrl
+            ? `
+              <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+                <p class="text-[11px] font-bold text-slate-600 mb-1">🎧 Escucha tu propia grabación:</p>
+                <audio controls src="${recAudioUrl}" class="w-full h-8"></audio>
+              </div>
+            `
+            : ""
+        }
+
+        <div id="voice-transcript-box-${user}" class="${recTranscript || isRecThisUser ? "" : "hidden"} bg-slate-50 rounded-xl p-2.5 border border-slate-200 space-y-2">
+          <p class="text-[11px] font-bold text-slate-600">🗣️ Lo que el detector en inglés entendió de tu pronunciación:</p>
+          <p id="voice-transcript-text-${user}" class="text-xs sm:text-sm text-slate-900 italic">${recTranscript ? `"${escapeHtml(recTranscript)}"` : "Habla en inglés para ver la transcripción en vivo..."}</p>
+          <div>
+            <p class="text-[11px] font-semibold text-slate-500 mb-1">Expresiones del día detectadas al hablar:</p>
+            <div id="voice-vocab-hits-${user}" class="flex flex-wrap gap-1.5">${detectedVocabBadges}</div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const asyncBoxHtml = `
+      <div class="bg-amber-50/80 rounded-xl p-3.5 border border-amber-200 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase text-amber-900">💌 Ping-Pong Asíncrono con ${friendName}</span>
+          <span class="text-[11px] text-amber-800">Cada una a su ritmo</span>
+        </div>
+        <div class="bg-white rounded-lg p-2.5 border border-amber-200/70 text-xs">
+          <strong class="text-slate-700">💬 Lo que ${friendName} dejó en el Día ${dayObj.day}:</strong>
+          <p class="mt-0.5 text-slate-800">${
+            friendAsyncMsg
+              ? `"${escapeHtml(friendAsyncMsg)}"`
+              : `<span class="text-slate-400 italic">${friendName} aún no ha dejado mensaje en este día. ¡Déjale una pregunta en inglés para cuando llegue!</span>`
+          }</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="async-msg-input-${user}" type="text" value="${escapeHtml(myAsyncMsg)}"
+            placeholder="Déjale una pregunta o respuesta corta en inglés a ${friendName}..."
+            class="flex-1 rounded-xl border border-amber-300 bg-white px-3 py-2 text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="window.appActions.saveAsyncMessage('${user}', ${dayObj.day})"
+              class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">
+              💾 Dejar Mensaje
+            </button>
+            <button onclick="window.appActions.shareAsyncViaWhatsApp('${user}', ${dayObj.day})"
+              class="px-2.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
+              title="Mandar por WhatsApp o acompañar con nota de voz">
+              📲 WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+
     const speakingHtml = isAna
       ? `
         <div class="bg-white rounded-xl p-3.5 border border-indigo-200">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="text-xs font-extrabold uppercase text-indigo-700">🎙️ Reto B2+/C1 de Ana (90 Segundos)</span>
+            <span class="text-xs font-extrabold uppercase text-indigo-700">🎙️ Reto B2+/C1 Individual de Ana (90 Segundos)</span>
             <div class="flex items-center gap-1.5">
               <span id="ana-mono-display" class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-indigo-950 text-white">${formatTime(appState.monoSeconds)}</span>
               <button onclick="window.appActions.toggleMonologueTimer()" class="px-2 py-0.5 rounded bg-indigo-600 text-white text-[11px] font-bold hover:bg-indigo-700">
@@ -711,15 +825,19 @@
             </div>
           </div>
           <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${escapeHtml(data.speakingChallenge)}</p>
+          ${voiceStudioHtml}
         </div>
+        ${asyncBoxHtml}
       `
       : `
         <div class="bg-white rounded-xl p-3.5 border border-rose-200">
-          <span class="text-xs font-extrabold uppercase text-rose-700 block mb-2">🎙️ Misión Conversacional de Fabi (Modo Periodista)</span>
+          <span class="text-xs font-extrabold uppercase text-rose-700 block mb-2">🎙️ Práctica Oral Individual de Fabi (En voz alta)</span>
           <ul class="space-y-2 text-xs sm:text-sm text-slate-800 list-disc pl-4">
             ${(data.speakingPrompts || []).map(p => `<li>${escapeHtml(p)}</li>`).join("")}
           </ul>
+          ${voiceStudioHtml}
         </div>
+        ${asyncBoxHtml}
       `;
 
     // Mini-Quiz diario de 3 preguntas
@@ -935,21 +1053,31 @@
                 : ""
             }
 
-            <!-- BLOQUE 1 (0-5 min): Diálogo con Audio Integrado + Videos Verificados -->
+            <!-- BLOQUE 1 (0-5 min): Diálogo con Audio Integrado + Simulador Role-Play Individual + Videos -->
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
               <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
                 <div>
-                  <span class="text-xs font-extrabold uppercase text-indigo-600">🎧 Bloque 1 (00–05 min) · Listening & Shadowing</span>
-                  <h3 class="font-bold text-slate-900 text-sm sm:text-base">Diálogo Integrado Ana & Fabi (clic en cualquier línea o reproduce todo)</h3>
+                  <span class="text-xs font-extrabold uppercase text-indigo-600">🎧 Bloque 1 (00–05 min) · Listening, Shadowing & Role-Play Individual</span>
+                  <h3 class="font-bold text-slate-900 text-sm sm:text-base">Escucha el diálogo o practícalo tú sola (la web hace la voz de tu amiga)</h3>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
                   <button onclick="window.appActions.playCurrentDialogue(0.78)"
-                    class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm">
-                    🐢 Play Lento (0.78x · Fabi A1)
+                    class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs">
+                    🐢 Lento (0.78x)
                   </button>
                   <button onclick="window.appActions.playCurrentDialogue(1.0)"
-                    class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">
-                    ⚡ Play Natural (1.0x · Shadowing Ana)
+                    class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs">
+                    ⚡ Natural (1.0x)
+                  </button>
+                  <button onclick="window.appActions.playSoloRolePlay('Ana')"
+                    class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs"
+                    title="La app lee a Fabi y te espera en las frases de Ana">
+                    🎭 Practicar sola (Soy Ana)
+                  </button>
+                  <button onclick="window.appActions.playSoloRolePlay('Fabi')"
+                    class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs"
+                    title="La app lee a Ana y te espera en las frases de Fabi">
+                    🎭 Practicar sola (Soy Fabi)
                   </button>
                   <button onclick="window.audioPlayer.stop()"
                     class="px-2.5 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">
@@ -957,6 +1085,8 @@
                   </button>
                 </div>
               </div>
+
+              <div id="roleplay-live-banner" class="hidden mb-3 rounded-xl px-3.5 py-2 text-xs font-extrabold"></div>
 
               <div class="space-y-2 mb-4">
                 ${dialogueHtml}
@@ -1105,6 +1235,7 @@
     setActiveProfile(profile) {
       appState.activeProfile = profile;
       appState.examTrack = profile;
+      appState.lessonViewMode = profile;
       window.syncManager.saveSyncConfig({ activeProfile: profile });
       renderAll();
     },
@@ -1122,19 +1253,19 @@
 
     openDay(dayNum) {
       window.audioPlayer.stop();
+      if (window.voiceStudio) window.voiceStudio.cleanup();
       const allDays = getAllDays();
       const found = allDays.find(d => d.day === Number(dayNum));
       if (!found) return;
-      // En celular (< 1024px) abre directo la pestaña de quien está usando el cel para evitar scroll largo
-      if (window.innerWidth < 1024) {
-        appState.lessonViewMode = appState.activeProfile;
-      }
+      // Abre directo la pestaña del perfil activo (Ana o Fabi) ya que cada una estudia a su ritmo
+      appState.lessonViewMode = appState.activeProfile;
       appState.selectedDay = found;
       renderLessonModal();
     },
 
     closeDay() {
       window.audioPlayer.stop();
+      if (window.voiceStudio) window.voiceStudio.cleanup();
       appState.selectedDay = null;
       renderLessonModal();
     },
@@ -1150,14 +1281,105 @@
 
     playCurrentDialogue(rate = 1.0) {
       if (!appState.selectedDay) return;
+      const banner = document.getElementById("roleplay-live-banner");
+      if (banner) banner.classList.add("hidden");
       window.audioPlayer.playDialogue(appState.selectedDay.dialogue || [], rate, (activeIdx) => {
         (appState.selectedDay.dialogue || []).forEach((_, idx) => {
           const row = document.getElementById(`dialogue-line-${idx}`);
           if (row) {
+            row.classList.remove("your-turn");
             row.classList.toggle("playing", idx === activeIdx);
           }
         });
       });
+    },
+
+    playSoloRolePlay(myRole = "Ana") {
+      if (!appState.selectedDay) return;
+      window.audioPlayer.playRolePlay(appState.selectedDay.dialogue || [], myRole, (activeIdx, isPlaying, mode, secondsLeft) => {
+        const banner = document.getElementById("roleplay-live-banner");
+        if (banner) {
+          if (!isPlaying || activeIdx < 0) {
+            banner.classList.add("hidden");
+          } else if (mode === "your-turn") {
+            banner.className = "mb-3 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-extrabold bg-emerald-100 border border-emerald-300 text-emerald-950";
+            banner.textContent = `🎤 ¡TU TURNO (${myRole.toUpperCase()})! Lee la línea resaltada en verde en voz alta (${secondsLeft}s)...`;
+          } else {
+            const partner = myRole === "Ana" ? "Fabi" : "Ana";
+            banner.className = "mb-3 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold bg-indigo-50 border border-indigo-200 text-indigo-900";
+            banner.textContent = `🔊 Escuchando la línea de ${partner}... prepárate para responder.`;
+          }
+        }
+
+        (appState.selectedDay.dialogue || []).forEach((_, idx) => {
+          const row = document.getElementById(`dialogue-line-${idx}`);
+          if (row) {
+            row.classList.toggle("playing", idx === activeIdx && mode !== "your-turn");
+            row.classList.toggle("your-turn", idx === activeIdx && mode === "your-turn");
+          }
+        });
+      });
+    },
+
+    async toggleVoicePractice(user) {
+      if (!window.voiceStudio) return;
+      if (window.voiceStudio.isRecording && window.voiceStudio.activeUser === user) {
+        window.voiceStudio.stop();
+        setTimeout(() => renderLessonModal(), 250);
+        return;
+      }
+
+      await window.voiceStudio.start(user, () => {
+        // Si terminó de grabar, re-renderizar para mostrar el reproductor <audio>
+        if (!window.voiceStudio.isRecording) {
+          renderLessonModal();
+          return;
+        }
+        // Mientras graba, actualizar el texto en vivo sin destruir el foco del modal
+        const box = document.getElementById(`voice-transcript-box-${user}`);
+        const txt = document.getElementById(`voice-transcript-text-${user}`);
+        const hitsEl = document.getElementById(`voice-vocab-hits-${user}`);
+        const recTranscript = window.voiceStudio.transcripts[user] || "";
+        if (box) box.classList.remove("hidden");
+        if (txt) txt.textContent = recTranscript ? `"${recTranscript}"` : "Escuchando en inglés... habla al micrófono.";
+        if (hitsEl && appState.selectedDay) {
+          const tLower = recTranscript.toLowerCase();
+          const vocab = (appState.selectedDay[user] && appState.selectedDay[user].vocab) || [];
+          hitsEl.innerHTML = vocab.map(v => {
+            const cleanTerm = String(v.term || "").toLowerCase().replace(/[^a-z\s']/g, "").trim();
+            const mainWords = cleanTerm.split(/\s+/).filter(w => w.length > 2);
+            const hit = recTranscript && (tLower.includes(cleanTerm) || (mainWords.length > 0 && mainWords.every(w => tLower.includes(w))));
+            return `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${
+              hit ? "bg-emerald-100 border-emerald-400 text-emerald-900" : "bg-slate-50 border-slate-200 text-slate-500"
+            }">${hit ? "✅" : "⬜"} ${escapeHtml(v.term)}</span>`;
+          }).join("");
+        } else {
+          renderLessonModal();
+        }
+      });
+      renderLessonModal();
+    },
+
+    async saveAsyncMessage(user, dayNum) {
+      const input = document.getElementById(`async-msg-input-${user}`);
+      const asyncMsg = input ? input.value.trim() : "";
+      await window.syncManager.saveDayProgress(user, dayNum, { asyncMsg });
+      renderLessonModal();
+    },
+
+    async shareAsyncViaWhatsApp(user, dayNum) {
+      const input = document.getElementById(`async-msg-input-${user}`);
+      const asyncMsg = input ? input.value.trim() : "";
+      if (asyncMsg) {
+        await window.syncManager.saveDayProgress(user, dayNum, { asyncMsg });
+      }
+      const sender = user === "ana" ? "Ana" : "Fabi";
+      const receiver = user === "ana" ? "Fabi" : "Ana";
+      const dayTitle = appState.selectedDay ? appState.selectedDay.title : `Day ${dayNum}`;
+      const msg = asyncMsg
+        ? `Hi ${receiver}! 🇬🇧✨ Just finished Day ${dayNum} (${dayTitle}). Here's my English question/message for you:\n\n"${asyncMsg}"`
+        : `Hi ${receiver}! 🇬🇧✨ I just finished Day ${dayNum} (${dayTitle}) on our English app! Sending you a quick voice note in English 🎙️`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     },
 
     answerDailyQuiz(dayNum, user, qIdx, optIdx) {
@@ -1376,6 +1598,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     appState.activeProfile = window.syncManager.syncConfig.activeProfile || "ana";
     appState.examTrack = appState.activeProfile;
+    appState.lessonViewMode = appState.activeProfile;
 
     window.syncManager.onUpdate(() => {
       renderHeaderAndSummary();
