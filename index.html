@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ana & Fabi · 60-Day Conversational English</title>
+  <meta name="description" content="Plan interactivo de 60 días de inglés conversacional (30 min diarios) para Ana (B2 · Informática) y Fabiana (A1 · Periodismo) con progreso compartido." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Barra Superior Principal -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-rose-600 text-white flex items-center justify-center font-extrabold text-base shadow-sm">
+          AF
+        </div>
+        <div>
+          <h1 class="font-extrabold text-slate-900 text-sm sm:text-lg leading-tight">Ana & Fabi · 60-Day English</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500">30 min diarios · Informática (B2) + Periodismo (A1) · Fe & Conversación</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div id="profile-switcher" class="flex items-center gap-1.5"></div>
+        <button id="sync-status-btn" onclick="window.appActions.openSyncModal()"></button>
+      </div>
+    </div>
+
+    <!-- Barra de Cronómetro Guiado de 30 Minutos -->
+    <div class="bg-slate-50 border-t border-slate-200/80">
+      <div id="timer-bar-content" class="max-w-6xl mx-auto px-3 sm:px-6 py-2"></div>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main class="max-w-6xl w-full mx-auto px-3 sm:px-6 py-6 flex-1 space-y-6">
+    <!-- Tarjetas de Progreso Ana / Fabi / Mapa de 60 Días -->
+    <section id="dashboard-summary"></section>
+
+    <!-- Pestañas: Plan 60 Días | Exámenes | Diario Compartido -->
+    <nav id="main-nav-tabs" class="flex flex-wrap items-center gap-2"></nav>
+
+    <!-- Contenedor Dinámico -->
+    <section id="main-view-container"></section>
+  </main>
+
+  <!-- Pie de Página -->
+  <footer class="border-t border-slate-200 bg-white mt-12 py-5 text-center text-xs text-slate-500 px-4">
+    <p class="font-semibold text-slate-700">"Step by step, with faith and friendship." — Hecho a medida para Ana (B2) & Fabiana (A1)</p>
+    <p class="mt-1">Materiales integrados + enlaces verificados a British Council, BBC Learning English, freeCodeCamp, VOA, Vatican News & YouGlish.</p>
+  </footer>
+
+  <!-- Modal de Lección Diaria -->
+  <div id="lesson-modal" class="hidden"></div>
+
+  <!-- Modal de Configuración de Sincronización con PIN -->
+  <div id="sync-modal" class="hidden"></div>
+
+  <!-- Datos de los 60 Días y 5 Exámenes -->
+  <script src="js/config.js"></script>
+  <script src="js/data/phase1.js"></script>
+  <script src="js/data/phase2.js"></script>
+  <script src="js/data/phase3.js"></script>
+  <script src="js/data/phase4.js"></script>
+  <script src="js/data/exams.js"></script>
+
+  <!-- Motores de Audio, Sincronización en Tiempo Real y UI -->
+  <script src="js/audio.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
