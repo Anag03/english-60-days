@@ -23,22 +23,16 @@
     };
   }
 
-  // Convierte el PIN secreto en un identificador hash SHA-256 para que nadie pueda adivinar la sala
+  // Convierte el PIN secreto en un identificador hash SHA-256 completo (256 bits)
   async function hashPinToRoomId(pin) {
-    const normalized = ("anafabi-60days-v1::" + String(pin).trim().toLowerCase());
+    const normalized = ("anafabi-60days-v2::" + String(pin).trim());
     if (window.crypto && window.crypto.subtle) {
       const msgBuffer = new TextEncoder().encode(normalized);
       const hashBuffer = await window.crypto.subtle.digest("SHA-256", msgBuffer);
       const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return "room_" + hashArray.map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
+      return "room_" + hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
     }
-    // Fallback simple si se abre en contexto no-HTTPS local sin subtle crypto
-    let hash = 0;
-    for (let i = 0; i < normalized.length; i++) {
-      hash = ((hash << 5) - hash) + normalized.charCodeAt(i);
-      hash |= 0;
-    }
-    return "room_fallback_" + Math.abs(hash).toString(16);
+    throw new Error("Tu navegador requiere HTTPS o localhost para cifrar el PIN con SHA-256.");
   }
 
   // Fusión inteligente sin pérdida de progreso: si Ana marca su check y Fabi el suyo al mismo tiempo, ambos se conservan
@@ -201,7 +195,7 @@
 
     isCloudConfigured() {
       const cfg = this.syncConfig;
-      if (!cfg.pin || String(cfg.pin).trim().length < 3) return false;
+      if (!cfg.pin || String(cfg.pin).trim().length < 6) return false;
       if (cfg.provider === "firebase" && cfg.firebaseUrl) return true;
       if (cfg.provider === "supabase" && cfg.supabaseUrl && cfg.supabaseKey) return true;
       return false;
@@ -310,13 +304,18 @@
         return await res.json();
       } else if (this.syncConfig.provider === "supabase") {
         const base = this.cleanSupabaseBaseUrl();
-        const url = `${base}/rest/v1/study_rooms?room_id=eq.${encodeURIComponent(this.roomId)}&select=payload`;
+        // Usa función RPC segura (SECURITY DEFINER): la tabla study_rooms tiene acceso directo revocado
+        const url = `${base}/rest/v1/rpc/get_study_room`;
         const res = await fetch(url, {
-          headers: this.buildSupabaseHeaders()
+          method: "POST",
+          headers: this.buildSupabaseHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify({ p_room_id: this.roomId })
         });
-        if (!res.ok) throw new Error(`Supabase respondió HTTP ${res.status}. ¿Ejecutaste el SQL para crear la tabla 'study_rooms'?`);
-        const rows = await res.json();
-        return (rows && rows[0] && rows[0].payload) ? rows[0].payload : null;
+        if (!res.ok) {
+          throw new Error(`Supabase respondió HTTP ${res.status}. Asegúrate de haber ejecutado el SQL de blindaje (funciones RPC).`);
+        }
+        const data = await res.json();
+        return data || null;
       }
       return null;
     }
@@ -335,17 +334,13 @@
         if (!res.ok) throw new Error(`Error al guardar en Firebase (HTTP ${res.status})`);
       } else if (this.syncConfig.provider === "supabase") {
         const base = this.cleanSupabaseBaseUrl();
-        const url = `${base}/rest/v1/study_rooms?on_conflict=room_id`;
+        const url = `${base}/rest/v1/rpc/save_study_room`;
         const res = await fetch(url, {
           method: "POST",
-          headers: this.buildSupabaseHeaders({
-            "Content-Type": "application/json",
-            "Prefer": "resolution=merge-duplicates"
-          }),
+          headers: this.buildSupabaseHeaders({ "Content-Type": "application/json" }),
           body: JSON.stringify({
-            room_id: this.roomId,
-            payload: this.state,
-            updated_at: this.state.updatedAt
+            p_room_id: this.roomId,
+            p_payload: this.state
           })
         });
         if (!res.ok) throw new Error(`Error al guardar en Supabase (HTTP ${res.status})`);

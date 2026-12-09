@@ -1007,7 +1007,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Modal de Sincronización Real con PIN (Firebase RTDB / Supabase)
+  // Modal Limpio de Sincronización con Clave Secreta / PIN (Sin exponer URLs ni SQL)
   // ---------------------------------------------------------------------------
   function renderSyncModal(show = false) {
     const modal = document.getElementById("sync-modal");
@@ -1019,17 +1019,16 @@
     modal.classList.remove("hidden");
 
     const cfg = window.syncManager.syncConfig;
-    const provider = cfg.provider === "none" ? (cfg.supabaseUrl ? "supabase" : "firebase") : cfg.provider;
     const err = window.syncManager.lastError;
     const status = window.syncManager.status;
 
     modal.innerHTML = `
       <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 overflow-y-auto p-3 sm:p-6 flex items-center justify-center">
-        <div class="max-w-xl w-full bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+        <div class="max-w-md w-full bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
           <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
             <div>
-              <h3 class="font-extrabold text-base sm:text-lg">🔐 Sincronización Real Gratuita con PIN</h3>
-              <p class="text-xs text-slate-300">Conecta tu dispositivo con el de Fabi en tiempo real (100% gratis)</p>
+              <h3 class="font-extrabold text-base sm:text-lg">🔐 Sincronizar Progreso (Ana & Fabi)</h3>
+              <p class="text-xs text-slate-300">Ingresa la clave compartida para conectar ambos dispositivos</p>
             </div>
             <button onclick="window.appActions.closeSyncModal()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">✕</button>
           </div>
@@ -1037,7 +1036,7 @@
           <div class="p-5 space-y-4 text-xs sm:text-sm">
             ${
               status === "synced"
-                ? `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold">🟢 ¡Conectadas y sincronizando en tiempo real! Cualquier avance tuyo o de Fabi se actualiza automáticamente.</div>`
+                ? `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold">🟢 ¡Sincronización activa! Tu avance y el de Fabi están conectados en tiempo real.</div>`
                 : ""
             }
             ${
@@ -1047,92 +1046,34 @@
             }
 
             <div>
-              <label class="block font-bold text-slate-800 mb-1">1. Elige la base de datos gratuita:</label>
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="window.appActions.switchSyncProviderUI('firebase')"
-                  id="btn-prov-firebase"
-                  class="p-2.5 rounded-xl border font-bold text-xs ${provider === "firebase" ? "border-indigo-600 bg-indigo-50 text-indigo-800" : "border-slate-200 text-slate-600"}">
-                  🔥 Firebase Realtime DB (Recomendado · 1 URL)
-                </button>
-                <button type="button" onclick="window.appActions.switchSyncProviderUI('supabase')"
-                  id="btn-prov-supabase"
-                  class="p-2.5 rounded-xl border font-bold text-xs ${provider === "supabase" ? "border-indigo-600 bg-indigo-50 text-indigo-800" : "border-slate-200 text-slate-600"}">
-                  ⚡ Supabase Free Tier
-                </button>
-              </div>
-              <input type="hidden" id="sync-provider-input" value="${escapeHtml(provider)}" />
-            </div>
-
-            <!-- Campos Firebase -->
-            <div id="sync-firebase-fields" class="${provider === "firebase" ? "" : "hidden"} space-y-2">
-              <label class="block font-bold text-slate-800">URL de tu Firebase Realtime Database:</label>
-              <input id="sync-firebase-url" type="url" value="${escapeHtml(cfg.firebaseUrl || "")}"
-                placeholder="https://tu-proyecto-default-rtdb.firebaseio.com"
-                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
-              <details class="bg-slate-50 rounded-xl p-2.5 border border-slate-200 text-xs text-slate-600">
-                <summary class="font-bold text-slate-800 cursor-pointer">👩‍💻 Guía rápida para Ana (60 segundos en Firebase Gratis)</summary>
-                <ol class="list-decimal pl-4 mt-2 space-y-1">
-                  <li>Ve a <strong>console.firebase.google.com</strong> → Crea un proyecto gratis → Menú <strong>Realtime Database</strong> → <em>Create Database</em>.</li>
-                  <li>En la pestaña <strong>Rules</strong> pega estas reglas seguras (nadie puede listar salas sin conocer su PIN hash SHA-256):
-                    <pre class="bg-slate-900 text-emerald-300 p-2 rounded-lg mt-1 overflow-x-auto text-[11px]">{
-  "rules": {
-    "rooms": {
-      "$roomHash": { ".read": true, ".write": true }
-    }
-  }
-}</pre>
-                  </li>
-                  <li>Copia la URL que termina en <code>.firebaseio.com</code> (o <code>.firebasedatabase.app</code>) y pégala arriba (o déjala fija en <code>js/config.js</code> antes de subir a <code>anag03</code>).</li>
-                </ol>
-              </details>
-            </div>
-
-            <!-- Campos Supabase -->
-            <div id="sync-supabase-fields" class="${provider === "supabase" ? "" : "hidden"} space-y-2">
-              <label class="block font-bold text-slate-800">Project URL de Supabase:</label>
-              <input id="sync-supabase-url" type="url" value="${escapeHtml(cfg.supabaseUrl || "")}"
-                placeholder="https://xyzcompany.supabase.co"
-                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
-              <label class="block font-bold text-slate-800">Anon Public Key de Supabase:</label>
-              <input id="sync-supabase-key" type="text" value="${escapeHtml(cfg.supabaseKey || "")}"
-                placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..."
-                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
-              <details class="bg-slate-50 rounded-xl p-2.5 border border-slate-200 text-xs text-slate-600">
-                <summary class="font-bold text-slate-800 cursor-pointer">👩‍💻 SQL para crear la tabla en Supabase (SQL Editor)</summary>
-                <pre class="bg-slate-900 text-emerald-300 p-2 rounded-lg mt-2 overflow-x-auto text-[11px]">create table if not exists public.study_rooms (
-  room_id text primary key,
-  payload jsonb not null,
-  updated_at timestamptz default now()
-);
-alter table public.study_rooms enable row level security;
-create policy "Allow room access by hashed PIN" on public.study_rooms
-  for all using (true) with check (true);</pre>
-              </details>
-            </div>
-
-            <!-- PIN Compartido -->
-            <div>
-              <label class="block font-bold text-slate-800 mb-1">2. PIN Secreto Compartido entre Ana y Fabi:</label>
+              <label class="block font-bold text-slate-800 mb-1.5">Clave secreta compartida (mín. 6 caracteres):</label>
               <input id="sync-pin-input" type="password" value="${escapeHtml(cfg.pin || "")}"
-                placeholder="Ej: 2026 o una clave secreta de las dos (mín. 3 caracteres)"
-                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
-              <p class="text-[11px] text-slate-500 mt-1">Tu PIN se transforma con SHA-256 antes de viajar por internet. Tú y Fabi deben ingresar exactamente el mismo PIN.</p>
+                placeholder="Escribe la clave secreta de Ana y Fabi..."
+                onkeydown="if(event.key==='Enter') window.appActions.saveAndConnectSync()"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+              <p class="text-[11px] text-slate-500 mt-1.5">
+                🔒 Tu clave nunca se envía en texto plano: se cifra localmente con <strong>SHA-256 (256 bits)</strong>. Quien no conozca esta clave exacta no puede ver ni modificar su progreso.
+              </p>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-              <button onclick="window.appActions.copyMagicLinkForFabi()"
-                class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 font-bold text-xs">
-                📲 Copiar Enlace Mágico para Fabi
-              </button>
+            <div class="flex items-center justify-between gap-2 pt-2">
+              ${
+                cfg.pin
+                  ? `<button onclick="window.appActions.disconnectPin()"
+                      class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs">
+                      Cerrar sesión en este navegador
+                    </button>`
+                  : `<span></span>`
+              }
               <button onclick="window.appActions.saveAndConnectSync()"
                 class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm shadow-sm">
-                🔄 Guardar y Sincronizar Ahora
+                🔄 Guardar y Sincronizar
               </button>
             </div>
 
             <!-- Respaldo Manual JSON -->
             <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-              <span>Respaldo local en archivo:</span>
+              <span>Respaldo local:</span>
               <div class="flex items-center gap-2">
                 <button onclick="window.syncManager.exportBackupJson()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">⬇ Exportar JSON</button>
                 <label class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold cursor-pointer">
@@ -1374,23 +1315,24 @@ create policy "Allow room access by hashed PIN" on public.study_rooms
       renderSyncModal(false);
     },
 
-    switchSyncProviderUI(prov) {
-      const input = document.getElementById("sync-provider-input");
-      if (input) input.value = prov;
-      document.getElementById("sync-firebase-fields").classList.toggle("hidden", prov !== "firebase");
-      document.getElementById("sync-supabase-fields").classList.toggle("hidden", prov !== "supabase");
-      document.getElementById("btn-prov-firebase").className = `p-2.5 rounded-xl border font-bold text-xs ${prov === "firebase" ? "border-indigo-600 bg-indigo-50 text-indigo-800" : "border-slate-200 text-slate-600"}`;
-      document.getElementById("btn-prov-supabase").className = `p-2.5 rounded-xl border font-bold text-xs ${prov === "supabase" ? "border-indigo-600 bg-indigo-50 text-indigo-800" : "border-slate-200 text-slate-600"}`;
-    },
-
     async saveAndConnectSync() {
-      const provider = document.getElementById("sync-provider-input").value;
-      const firebaseUrl = document.getElementById("sync-firebase-url").value.trim();
-      const supabaseUrl = document.getElementById("sync-supabase-url").value.trim();
-      const supabaseKey = document.getElementById("sync-supabase-key").value.trim();
-      const pin = document.getElementById("sync-pin-input").value.trim();
+      const pinEl = document.getElementById("sync-pin-input");
+      const pin = pinEl ? pinEl.value.trim() : "";
+      if (pin.length < 6) {
+        window.syncManager.lastError = "Por seguridad, usa una clave secreta de al menos 6 caracteres (ej: anafabi2026).";
+        renderSyncModal(true);
+        return;
+      }
 
-      window.syncManager.saveSyncConfig({ provider, firebaseUrl, supabaseUrl, supabaseKey, pin });
+      const supabaseUrl = (window.APP_CONFIG && window.APP_CONFIG.supabaseUrl) || window.syncManager.syncConfig.supabaseUrl;
+      const supabaseKey = (window.APP_CONFIG && window.APP_CONFIG.supabaseAnonKey) || window.syncManager.syncConfig.supabaseKey;
+
+      window.syncManager.saveSyncConfig({
+        provider: "supabase",
+        supabaseUrl,
+        supabaseKey,
+        pin
+      });
       const ok = await window.syncManager.connectCloud();
       renderSyncModal(true);
       renderHeaderAndSummary();
@@ -1399,19 +1341,13 @@ create policy "Allow room access by hashed PIN" on public.study_rooms
       }
     },
 
-    copyMagicLinkForFabi() {
-      const provider = document.getElementById("sync-provider-input").value;
-      const firebaseUrl = document.getElementById("sync-firebase-url").value.trim();
-      const supabaseUrl = document.getElementById("sync-supabase-url").value.trim();
-      const supabaseKey = document.getElementById("sync-supabase-key").value.trim();
-      window.syncManager.saveSyncConfig({ provider, firebaseUrl, supabaseUrl, supabaseKey });
-
-      const link = window.syncManager.buildMagicInviteLink("fabi");
-      navigator.clipboard.writeText(link).then(() => {
-        alert("¡Enlace mágico copiado! Envíalo por WhatsApp a Fabi: al abrirlo ya tendrá la base de datos conectada y solo deberá escribir su PIN secreto.");
-      }).catch(() => {
-        prompt("Copia este enlace para Fabi:", link);
-      });
+    disconnectPin() {
+      window.syncManager.disconnectStreams();
+      window.syncManager.saveSyncConfig({ pin: "" });
+      window.syncManager.status = "local";
+      window.syncManager.lastError = "";
+      renderSyncModal(false);
+      renderHeaderAndSummary();
     },
 
     handleImportFile(event) {
