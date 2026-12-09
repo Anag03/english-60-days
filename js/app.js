@@ -130,23 +130,23 @@
     const el = document.getElementById("timer-bar-content");
     if (!el) return;
     el.innerHTML = `
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">⏱ Sesión 30m:</span>
-          ${blocksHtml}
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 shrink-0 hidden sm:inline">⏱ 30m:</span>
+          <div class="flex items-center gap-1.5 shrink-0">${blocksHtml}</div>
         </div>
-        <div class="flex items-center gap-2">
-          <span class="font-mono text-lg font-extrabold px-3 py-0.5 rounded-lg bg-slate-900 text-white">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="font-mono text-sm sm:text-lg font-extrabold px-2.5 py-0.5 rounded-lg bg-slate-900 text-white">
             ${formatTime(appState.timerRemaining)}
           </span>
           <button onclick="window.appActions.toggleTimer()"
-            class="px-3 py-1.5 rounded-lg text-xs font-bold text-white transition ${
+            class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs font-bold text-white transition ${
               appState.timerRunning ? "bg-amber-600 hover:bg-amber-700" : "bg-emerald-600 hover:bg-emerald-700"
             }">
-            ${appState.timerRunning ? "⏸ Pausar" : "▶ Iniciar"}
+            ${appState.timerRunning ? "⏸" : "▶"}<span class="hidden sm:inline"> ${appState.timerRunning ? "Pausar" : "Iniciar"}</span>
           </button>
           <button onclick="window.appActions.resetTimer()"
-            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300 transition"
+            class="px-2 py-1 sm:py-1.5 rounded-lg text-xs font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300 transition"
             title="Reiniciar bloque">
             ↺
           </button>
@@ -824,7 +824,7 @@
           <textarea id="writing-input-${user}" rows="3"
             oninput="document.getElementById('word-count-${user}').textContent = (this.value.trim() ? this.value.trim().split(/\\s+/).length : 0) + ' palabras'"
             placeholder="${isAna ? 'Write your 40-60 word B2+ reflection here...' : 'Write your 2-3 English sentences here...'}"
-            class="w-full rounded-xl border border-slate-300 p-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">${escapeHtml(currentWriting)}</textarea>
+            class="w-full rounded-xl border border-slate-300 p-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">${escapeHtml(currentWriting)}</textarea>
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <button onclick="window.appActions.saveWritingOnly('${user}', ${dayObj.day})"
@@ -1050,7 +1050,7 @@
               <input id="sync-pin-input" type="password" value="${escapeHtml(cfg.pin || "")}"
                 placeholder="Escribe la clave secreta de Ana y Fabi..."
                 onkeydown="if(event.key==='Enter') window.appActions.saveAndConnectSync()"
-                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
               <p class="text-[11px] text-slate-500 mt-1.5">
                 🔒 Tu clave nunca se envía en texto plano: se cifra localmente con <strong>SHA-256 (256 bits)</strong>. Quien no conozca esta clave exacta no puede ver ni modificar su progreso.
               </p>
@@ -1125,6 +1125,10 @@
       const allDays = getAllDays();
       const found = allDays.find(d => d.day === Number(dayNum));
       if (!found) return;
+      // En celular (< 1024px) abre directo la pestaña de quien está usando el cel para evitar scroll largo
+      if (window.innerWidth < 1024) {
+        appState.lessonViewMode = appState.activeProfile;
+      }
       appState.selectedDay = found;
       renderLessonModal();
     },
