@@ -7,9 +7,10 @@
 
   function createEmptyUserProgress() {
     return {
-      completedDays: {},   // { "1": { completedAt: ISO, writing: "...", quizScore: 3, quizTotal: 3 } }
+      completedDays: {},   // { "1": { completedAt: ISO, writing: "...", quizScore: 3, quizTotal: 3, aiFeedback: {...} } }
       examScores: {},      // { "exam-day-7": { score: 8, total: 8, completedAt: ISO } }
       masteredVocab: {},   // { "1_0": true }
+      freeJournal: [],     // [ { id, createdAt, title, text, feedback } ]
       lastActiveAt: null
     };
   }
@@ -83,6 +84,18 @@
         ...(lUser.masteredVocab || {}),
         ...(rUser.masteredVocab || {})
       };
+
+      const journalMap = new Map();
+      [...(lUser.freeJournal || []), ...(rUser.freeJournal || [])].forEach(entry => {
+        if (!entry || !entry.id) return;
+        const prev = journalMap.get(entry.id);
+        if (!prev || (entry.updatedAt || entry.createdAt || "") >= (prev.updatedAt || prev.createdAt || "")) {
+          journalMap.set(entry.id, entry);
+        }
+      });
+      merged[user].freeJournal = Array.from(journalMap.values())
+        .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")))
+        .slice(0, 100);
 
       merged[user].lastActiveAt =
         (rUser.lastActiveAt || "") > (lUser.lastActiveAt || "") ? rUser.lastActiveAt : lUser.lastActiveAt;
@@ -458,6 +471,81 @@
           this.notify();
         }
       }
+    }
+
+    async saveFreeJournalEntry(user, entry) {
+      if (!Array.isArray(this.state[user].freeJournal)) {
+        this.state[user].freeJournal = [];
+      }
+      const now = new Date().toISOString();
+      const normalized = {
+        id: entry.id || ("jrnl_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7)),
+        createdAt: entry.createdAt || now,
+        updatedAt: now,
+        title: entry.title || "Sobre mi día",
+        text: entry.text || "",
+        feedback: entry.feedback || null
+      };
+
+      const idx = this.state[user].freeJournal.findIndex(x => x.id === normalized.id);
+      if (idx >= 0) {
+        this.state[user].freeJournal[idx] = normalized;
+      } else {
+        this.state[user].freeJournal.unshift(normalized);
+      }
+      this.state[user].freeJournal = this.state[user].freeJournal.slice(0, 100);
+      this.state[user].lastActiveAt = now;
+      this.saveLocalState();
+      this.notify();
+
+      if (this.isCloudConfigured()) {
+        try {
+          await this.pushRemoteState();
+          this.status = "synced";
+          this.notify();
+        } catch (err) {
+          this.status = "error";
+          this.lastError = err.message;
+          this.notify();
+        }
+      }
+      return normalized;
+    }
+
+    async callWritingCoach(profile, text, context = "Free daily journal about my day") {
+      if (!this.isCloudConfigured() || this.syncConfig.provider !== "supabase") {
+        throw new Error("Primero conecta tu clave secreta (PIN) arriba a la derecha para activar el Tutor IA.");
+      }
+      if (!this.roomId) {
+        this.roomId = await hashPinToRoomId(this.syncConfig.pin);
+        await this.pushRemoteState();
+      }
+
+      const base = this.cleanSupabaseBaseUrl();
+      const fnUrl = `${base}/functions/v1/writing-coach`;
+      const res = await fetch(fnUrl, {
+        method: "POST",
+        headers: this.buildSupabaseHeaders({ "Content-Type": "application/json" }),
+        body: JSON.stringify({
+          roomId: this.roomId,
+          profile,
+          text,
+          context
+        })
+      });
+
+      let data = null;
+      try {
+        data = await res.json();
+      } catch (e) {}
+
+      if (!res.ok) {
+        const msg = (data && data.error)
+          ? data.error
+          : `No se pudo contactar la Edge Function 'writing-coach' (HTTP ${res.status}). Verifica haberla desplegado en Supabase.`;
+        throw new Error(msg);
+      }
+      return data.feedback;
     }
 
     exportBackupJson() {

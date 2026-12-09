@@ -33,6 +33,14 @@
     translatorInput: "",
     translatorOutput: "",
     translatorLoading: false,
+    // Tutor IA de Escritura ("Escribir sobre mi día" + Micro-Writing)
+    freeDraftTitle: "",
+    freeDraftText: "",
+    freeDraftFeedback: null,
+    freeCoachLoading: false,
+    freeCoachError: "",
+    lessonCoachLoading: {},   // { "ana_1": true }
+    lessonCoachError: {},     // { "ana_1": "..." }
     // Cronómetro de 30 min
     timerBlockIndex: 0,
     timerRemaining: SESSION_BLOCKS[0].seconds,
@@ -341,9 +349,9 @@
     if (!tabsEl) return;
     const tabs = [
       { id: "plan", label: "📅 Plan de 60 Días" },
-      { id: "vocab", label: "🗂️ Vocabulario Extra (Flashcards & Juego)" },
+      { id: "vocab", label: "🗂️ Vocabulario Extra" },
       { id: "exams", label: "🎓 Exámenes (5)" },
-      { id: "journal", label: "📓 Diario & Ping-Pong" }
+      { id: "journal", label: "✍️ Mi Día & Diario (Tutor IA)" }
     ];
     tabsEl.innerHTML = tabs.map(t => `
       <button onclick="window.appActions.setMainTab('${t.id}')"
@@ -994,10 +1002,125 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Vista de Diario Compartido (Micro-Writings de Ana y Fabi)
+  // Tarjeta Visual de Feedback del Tutor IA (Gemini + Supabase Edge Function)
+  // ---------------------------------------------------------------------------
+  function renderAiFeedbackCard(fb, isAna = true) {
+    if (!fb) return "";
+    const corrections = Array.isArray(fb.corrections) ? fb.corrections : [];
+    const strengths = Array.isArray(fb.strengthsEs) ? fb.strengthsEs : [];
+    const upgrades = Array.isArray(fb.upgradeVocabulary) ? fb.upgradeVocabulary : [];
+
+    return `
+      <div class="mt-3 rounded-2xl border-2 ${isAna ? "border-indigo-300 bg-indigo-50/40" : "border-rose-300 bg-rose-50/40"} p-4 space-y-3.5 text-xs sm:text-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200/80">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">✨</span>
+            <div>
+              <h5 class="font-extrabold text-slate-900">Evaluación de tu Tutor IA</h5>
+              <p class="text-[11px] text-slate-500">Nivel observado: <strong>${escapeHtml(fb.cefrObserved || (isAna ? "B2+" : "A1+"))}</strong></p>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full font-extrabold text-xs ${isAna ? "bg-indigo-600 text-white" : "bg-rose-600 text-white"}">
+            🏅 ${escapeHtml(fb.score || "Muy bien")}
+          </span>
+        </div>
+
+        ${fb.encouragementEs ? `<p class="text-slate-800 font-medium leading-relaxed">${escapeHtml(fb.encouragementEs)}</p>` : ""}
+
+        ${
+          strengths.length > 0
+            ? `
+              <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+                <p class="text-xs font-extrabold uppercase text-emerald-800 mb-1">✅ Lo que hiciste súper bien</p>
+                <ul class="list-disc pl-4 space-y-1 text-xs text-emerald-950">
+                  ${strengths.map(s => `<li>${escapeHtml(s)}</li>`).join("")}
+                </ul>
+              </div>
+            `
+            : ""
+        }
+
+        <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2">
+          <p class="text-xs font-extrabold uppercase text-slate-700">🔧 Correcciones y Ajustes</p>
+          ${
+            corrections.length === 0
+              ? `<p class="text-xs text-emerald-700 font-semibold">🎉 ¡Excelente! No se detectaron errores gramaticales en tu texto.</p>`
+              : corrections.map(c => `
+                <div class="rounded-lg bg-slate-50 p-2.5 border border-slate-200/80 space-y-1 text-xs">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="line-through text-red-600 bg-red-50 px-1.5 py-0.5 rounded">${escapeHtml(c.original)}</span>
+                    <span>→</span>
+                    <span class="font-bold text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded">${escapeHtml(c.fixed)}</span>
+                  </div>
+                  <p class="text-slate-600">💡 ${escapeHtml(c.explanationEs)}</p>
+                </div>
+              `).join("")
+          }
+        </div>
+
+        ${
+          fb.nativeRewriteEn
+            ? `
+              <div class="bg-white border border-indigo-200 rounded-xl p-3.5 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <p class="text-xs font-extrabold uppercase ${isAna ? "text-indigo-700" : "text-rose-700"}">
+                    🌟 Cómo lo diría un hablante nativo (${isAna ? "Nivel B2+/C1" : "Nivel A2 Natural"})
+                  </p>
+                  <button onclick="window.appActions.speakText(${JSON.stringify(fb.nativeRewriteEn).replace(/"/g, '&quot;')}, ${isAna ? 0.96 : 0.82})"
+                    class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800">
+                    🔊 Escuchar
+                  </button>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-900 italic leading-relaxed">"${escapeHtml(fb.nativeRewriteEn)}"</p>
+              </div>
+            `
+            : ""
+        }
+
+        ${
+          upgrades.length > 0
+            ? `
+              <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3">
+                <p class="text-xs font-extrabold uppercase text-amber-900 mb-1.5">🚀 Expresiones para sonar aún más natural</p>
+                <div class="space-y-1.5">
+                  ${upgrades.map(u => `
+                    <div class="flex items-start justify-between gap-2 text-xs">
+                      <div>
+                        <strong class="text-slate-900">${escapeHtml(u.term)}:</strong>
+                        <span class="text-slate-700">${escapeHtml(u.meaningEs)}</span>
+                      </div>
+                      <button onclick="window.appActions.speakText(${JSON.stringify(u.term).replace(/"/g, '&quot;')}, ${isAna ? 0.96 : 0.82})"
+                        class="px-2 py-0.5 rounded bg-white border border-amber-200 text-[11px] shrink-0">🔊</button>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            `
+            : ""
+        }
+
+        ${
+          fb.followUpQuestionEn
+            ? `
+              <div class="pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2 text-xs text-slate-700">
+                <span>💬 <strong>Para seguir pensando en inglés:</strong> <em>"${escapeHtml(fb.followUpQuestionEn)}"</em></span>
+                <button onclick="window.appActions.speakText(${JSON.stringify(fb.followUpQuestionEn).replace(/"/g, '&quot;')}, 0.92)"
+                  class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] shrink-0">🔊</button>
+              </div>
+            `
+            : ""
+        }
+      </div>
+    `;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Vista de "Escribir sobre mi día" (Tutor IA) + Diario Compartido
   // ---------------------------------------------------------------------------
   function renderJournalView(container) {
     const state = window.syncManager.state;
+    const user = appState.activeProfile;
+    const isAna = user === "ana";
     const allDays = getAllDays();
     const entries = [];
 
@@ -1018,22 +1141,44 @@
       }
     });
 
-    if (entries.length === 0) {
-      container.innerHTML = `
-        <div class="bg-white rounded-2xl p-8 text-center border border-slate-200">
-          <p class="text-3xl mb-2">📓</p>
-          <h3 class="font-bold text-slate-900 text-base mb-1">Aún no hay frases ni mensajes guardados en el Diario</h3>
-          <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
-            Cada una a su ritmo puede dejar sus frases del día y su pregunta en inglés para la otra; todo irá apareciendo aquí conforme avancen.
-          </p>
-        </div>
-      `;
-      return;
-    }
+    const prompts = isAna
+      ? [
+          "How my workday went & a technical challenge I solved",
+          "Something small I am grateful to God for today",
+          "An interesting article, podcast, or conversation from this week",
+          "How my English fluency feels today compared to last week"
+        ]
+      : [
+          "Three simple things I did today",
+          "A nice story or news piece I read today",
+          "My favorite moment or meal today",
+          "One thing I thank God for tonight"
+        ];
 
-    container.innerHTML = `
-      <div class="space-y-4">
-        ${entries.map(item => `
+    const myFreeEntries = (state[user] && state[user].freeJournal) || [];
+    const friendUser = isAna ? "fabi" : "ana";
+    const friendEntries = (state[friendUser] && state[friendUser].freeJournal) || [];
+
+    const freeHistoryHtml = myFreeEntries.length === 0
+      ? `<p class="text-xs text-slate-400 italic">Aún no has guardado textos libres sobre tu día. ¡Escribe el primero arriba!</p>`
+      : myFreeEntries.map(item => `
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h5 class="font-bold text-slate-900 text-sm">${escapeHtml(item.title || "Sobre mi día")}</h5>
+              <span class="text-[11px] text-slate-500">${escapeHtml(String(item.createdAt || "").slice(0, 10))}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-800 whitespace-pre-line">${escapeHtml(item.text)}</p>
+            ${item.feedback ? renderAiFeedbackCard(item.feedback, isAna) : ""}
+          </div>
+        `).join("");
+
+    const lessonEntriesHtml = entries.length === 0
+      ? `
+        <div class="bg-white rounded-2xl p-6 text-center border border-slate-200 text-xs sm:text-sm text-slate-500">
+          Aquí también irán apareciendo las frases de cada lección (Días 1–60) y sus mensajes de Ping-Pong asíncrono.
+        </div>
+      `
+      : entries.map(item => `
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
               <h4 class="font-bold text-slate-900 text-sm sm:text-base">Día ${item.day.day}: ${escapeHtml(item.day.title)}</h4>
@@ -1061,7 +1206,92 @@
               </div>
             </div>
           </div>
-        `).join("")}
+        `).join("");
+
+    container.innerHTML = `
+      <div class="space-y-6">
+        <!-- 1. Editor Libre "Escribir sobre mi día" con Tutor IA -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 ${isAna ? "border-indigo-200" : "border-rose-200"} shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold uppercase ${isAna ? "text-indigo-600" : "text-rose-600"}">
+                ✨ Tutor IA Personalizado · ${isAna ? "Modo Ana (B2 → C1)" : "Modo Fabiana (A1 → A2)"}
+              </span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">✍️ Escribir sobre mi día (¿Cómo te fue hoy?)</h2>
+              <p class="text-xs sm:text-sm text-slate-500">
+                Cuéntale en inglés cómo estuvo tu día. El Tutor IA te dirá qué hiciste bien, corregirá tus errores en español y te mostrará cómo lo diría un nativo.
+              </p>
+            </div>
+            <span id="free-journal-word-count" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
+              ${countWords(appState.freeDraftText)} palabras
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-bold text-slate-500 mr-1">💡 Ideas para hoy:</span>
+            ${prompts.map(p => `
+              <button onclick="window.appActions.setFreeJournalIdea(${JSON.stringify(p).replace(/"/g, '&quot;')})"
+                class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition">
+                ${escapeHtml(p)}
+              </button>
+            `).join("")}
+          </div>
+
+          <input id="free-journal-title" type="text" value="${escapeHtml(appState.freeDraftTitle)}"
+            oninput="window.appActions.updateFreeDraft('title', this.value)"
+            placeholder="Título opcional (ej: A busy Wednesday / Coffee after Mass...)"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+
+          <textarea id="free-journal-text" rows="5"
+            oninput="window.appActions.updateFreeDraft('text', this.value); document.getElementById('free-journal-word-count').textContent = (this.value.trim() ? this.value.trim().split(/\\s+/).length : 0) + ' palabras';"
+            placeholder="${isAna ? 'Write freely about your day, thoughts, work, or something you are grateful for...' : 'Write 3 to 5 simple sentences in English about your day (e.g. Today I woke up early...)'}"
+            class="w-full rounded-2xl border border-slate-300 p-3.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">${escapeHtml(appState.freeDraftText)}</textarea>
+
+          ${
+            appState.freeCoachError
+              ? `<div class="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800">⚠️ ${escapeHtml(appState.freeCoachError)}</div>`
+              : ""
+          }
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button onclick="window.appActions.clearFreeDraft()"
+              class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">
+              🧹 Limpiar borrador
+            </button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="window.appActions.evaluateFreeDraftWithAi()"
+                ${appState.freeCoachLoading ? "disabled" : ""}
+                class="px-4 py-2.5 rounded-xl ${isAna ? "bg-indigo-600 hover:bg-indigo-700" : "bg-rose-600 hover:bg-rose-700"} text-white text-xs sm:text-sm font-extrabold shadow-sm transition disabled:opacity-60">
+                ${appState.freeCoachLoading ? "⏳ Analizando tu inglés..." : "✨ Dame Feedback con IA"}
+              </button>
+              <button onclick="window.appActions.saveFreeDraftEntry()"
+                class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+                💾 Guardar en mi Diario
+              </button>
+            </div>
+          </div>
+
+          ${appState.freeDraftFeedback ? renderAiFeedbackCard(appState.freeDraftFeedback, isAna) : ""}
+        </div>
+
+        <!-- 2. Historial de Textos Libres Guardados -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">
+              📖 Mis Textos Libres Guardados (${isAna ? "Ana" : "Fabiana"}: ${myFreeEntries.length})
+            </h3>
+            <span class="text-xs text-slate-500">${isAna ? `Fabi lleva ${friendEntries.length} textos libres` : `Ana lleva ${friendEntries.length} textos libres`}</span>
+          </div>
+          <div class="space-y-3">
+            ${freeHistoryHtml}
+          </div>
+        </div>
+
+        <!-- 3. Frases Diarias de las 60 Lecciones y Ping-Pong -->
+        <div class="space-y-3">
+          <h3 class="font-extrabold text-slate-800 text-sm sm:text-base">📅 Historial de las Lecciones (Días 1–60) & Ping-Pong Asíncrono</h3>
+          ${lessonEntriesHtml}
+        </div>
       </div>
     `;
   }
@@ -1324,7 +1554,7 @@
           </div>
         </div>
 
-        <!-- Micro-Writing + Botón de Check Sincronizado -->
+        <!-- Micro-Writing + Tutor IA + Botón de Check Sincronizado -->
         <div class="bg-white rounded-xl p-3.5 border border-slate-200 space-y-2.5">
           <div class="flex items-center justify-between">
             <h4 class="text-xs font-extrabold uppercase ${accentText}">📝 Micro-Writing (5 min finales)</h4>
@@ -1336,11 +1566,24 @@
             placeholder="${isAna ? 'Write your 40-60 word B2+ reflection here...' : 'Write your 2-3 English sentences here...'}"
             class="w-full rounded-xl border border-slate-300 p-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">${escapeHtml(currentWriting)}</textarea>
 
+          ${
+            appState.lessonCoachError[`${user}_${dayObj.day}`]
+              ? `<div class="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800">⚠️ ${escapeHtml(appState.lessonCoachError[`${user}_${dayObj.day}`])}</div>`
+              : ""
+          }
+
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <button onclick="window.appActions.saveWritingOnly('${user}', ${dayObj.day})"
-              class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-              💾 Guardar texto
-            </button>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button onclick="window.appActions.saveWritingOnly('${user}', ${dayObj.day})"
+                class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                💾 Guardar texto
+              </button>
+              <button onclick="window.appActions.evaluateLessonWritingWithAi('${user}', ${dayObj.day})"
+                ${appState.lessonCoachLoading[`${user}_${dayObj.day}`] ? "disabled" : ""}
+                class="px-3 py-2 rounded-xl text-xs font-extrabold bg-violet-600 text-white hover:bg-violet-700 transition shadow-xs disabled:opacity-60">
+                ${appState.lessonCoachLoading[`${user}_${dayObj.day}`] ? "⏳ Revisando..." : "✨ Revisar con Tutor IA"}
+              </button>
+            </div>
             <button onclick="window.appActions.toggleCompleteDay('${user}', ${dayObj.day})"
               class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-white transition shadow-sm ${
                 isCompleted
@@ -1350,6 +1593,8 @@
               ${isCompleted ? `✅ Completado por ${isAna ? "Ana" : "Fabi"} (Clic para desmarcar)` : `🎉 Marcar Día ${dayObj.day} Completado (${isAna ? "Ana" : "Fabi"})`}
             </button>
           </div>
+
+          ${savedDay.aiFeedback ? renderAiFeedbackCard(savedDay.aiFeedback, isAna) : ""}
         </div>
       </div>
     `;
@@ -1969,6 +2214,111 @@
       const writing = input ? input.value.trim() : "";
       await window.syncManager.saveDayProgress(user, dayNum, { writing });
       renderLessonModal();
+    },
+
+    async evaluateLessonWritingWithAi(user, dayNum) {
+      const input = document.getElementById(`writing-input-${user}`);
+      const writing = input ? input.value.trim() : "";
+      const key = `${user}_${dayNum}`;
+      if (!writing || writing.length < 8) {
+        appState.lessonCoachError[key] = "Escribe primero tus frases en inglés antes de pedir revisión.";
+        renderLessonModal();
+        return;
+      }
+
+      appState.lessonCoachLoading[key] = true;
+      appState.lessonCoachError[key] = "";
+      renderLessonModal();
+
+      try {
+        const dayObj = getAllDays().find(d => d.day === Number(dayNum));
+        const context = dayObj
+          ? `Day ${dayNum} (${dayObj.title}) - Prompt: ${dayObj[user].writingPrompt}`
+          : `Day ${dayNum} micro-writing`;
+        const feedback = await window.syncManager.callWritingCoach(user, writing, context);
+        await window.syncManager.saveDayProgress(user, dayNum, { writing, aiFeedback: feedback });
+      } catch (err) {
+        appState.lessonCoachError[key] = err.message || "No se pudo conectar con el Tutor IA.";
+      } finally {
+        appState.lessonCoachLoading[key] = false;
+        renderLessonModal();
+      }
+    },
+
+    // Acciones del Diario Libre "Escribir sobre mi día" + Tutor IA
+    updateFreeDraft(field, val) {
+      if (field === "title") appState.freeDraftTitle = val;
+      if (field === "text") appState.freeDraftText = val;
+    },
+
+    setFreeJournalIdea(ideaTitle) {
+      appState.freeDraftTitle = ideaTitle;
+      renderMainContent();
+    },
+
+    clearFreeDraft() {
+      appState.freeDraftTitle = "";
+      appState.freeDraftText = "";
+      appState.freeDraftFeedback = null;
+      appState.freeCoachError = "";
+      renderMainContent();
+    },
+
+    async evaluateFreeDraftWithAi() {
+      const titleEl = document.getElementById("free-journal-title");
+      const textEl = document.getElementById("free-journal-text");
+      if (titleEl) appState.freeDraftTitle = titleEl.value;
+      if (textEl) appState.freeDraftText = textEl.value;
+
+      const text = (appState.freeDraftText || "").trim();
+      if (text.length < 8) {
+        appState.freeCoachError = "Escribe al menos una oración en inglés sobre tu día para que el Tutor IA la revise.";
+        renderMainContent();
+        return;
+      }
+
+      appState.freeCoachLoading = true;
+      appState.freeCoachError = "";
+      renderMainContent();
+
+      try {
+        const context = appState.freeDraftTitle
+          ? `Personal diary entry titled: "${appState.freeDraftTitle}"`
+          : "Personal diary entry about how my day went";
+        const fb = await window.syncManager.callWritingCoach(appState.activeProfile, text, context);
+        appState.freeDraftFeedback = fb;
+      } catch (err) {
+        appState.freeCoachError = err.message || "No se pudo conectar con el Tutor IA.";
+      } finally {
+        appState.freeCoachLoading = false;
+        renderMainContent();
+      }
+    },
+
+    async saveFreeDraftEntry() {
+      const titleEl = document.getElementById("free-journal-title");
+      const textEl = document.getElementById("free-journal-text");
+      if (titleEl) appState.freeDraftTitle = titleEl.value;
+      if (textEl) appState.freeDraftText = textEl.value;
+
+      const text = (appState.freeDraftText || "").trim();
+      if (!text) {
+        appState.freeCoachError = "Escribe tu texto antes de guardarlo en el diario.";
+        renderMainContent();
+        return;
+      }
+
+      await window.syncManager.saveFreeJournalEntry(appState.activeProfile, {
+        title: (appState.freeDraftTitle || "").trim() || "How my day went",
+        text,
+        feedback: appState.freeDraftFeedback
+      });
+
+      appState.freeDraftTitle = "";
+      appState.freeDraftText = "";
+      appState.freeDraftFeedback = null;
+      appState.freeCoachError = "";
+      renderMainContent();
     },
 
     async toggleCompleteDay(user, dayNum) {
