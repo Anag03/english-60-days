@@ -41,9 +41,15 @@
     freeCoachError: "",
     lessonCoachLoading: {},   // { "ana_1": true }
     lessonCoachError: {},     // { "ana_1": "..." }
-    // Cronómetro de 30 min
+    // Audio: velocidad global seleccionable + fragmento subrayado en lecturas
+    speechRate: 0.85,         // 0.65 | 0.85 | 1.0
+    lastSelectedText: "",     // último fragmento subrayado para escuchar solo esa parte
+    readingSentenceMode: {},  // { "ana_1": true } modo oración por oración opcional
+    unsavedDrafts: {},        // preserva borradores escritos aunque se redibuje el modal
+    // Cronómetro de 30 min + tiempo total estudiado
     timerBlockIndex: 0,
     timerRemaining: SESSION_BLOCKS[0].seconds,
+    timerElapsedTotal: 0,
     timerRunning: false,
     timerInterval: null,
     // Mini cronómetro de 90s para el reto B2 de Ana
@@ -131,51 +137,92 @@
     return trimmed.split(/\s+/).length;
   }
 
+  function renderSpeedSelectorHtml() {
+    const speeds = [
+      { rate: 0.65, label: "🐢 0.65x Muy lento" },
+      { rate: 0.85, label: "🚶‍♀️ 0.85x Lento" },
+      { rate: 1.0, label: "⚡ 1.0x Natural" }
+    ];
+    return `
+      <div class="inline-flex items-center rounded-xl bg-slate-100 p-0.5 border border-slate-200" title="Selecciona la velocidad (no reinicia el audio)">
+        ${speeds.map(s => {
+          const active = Math.abs(appState.speechRate - s.rate) < 0.03;
+          return `
+            <button type="button" onclick="window.appActions.setSpeechRate(${s.rate})"
+              class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition ${
+                active ? "bg-slate-900 text-white shadow-xs" : "text-slate-600 hover:text-slate-900"
+              }">
+              ${s.label}
+            </button>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function splitIntoSentences(text) {
+    return String(text || "")
+      .match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [String(text || "")];
+  }
+
   // ---------------------------------------------------------------------------
-  // Cronómetro de 30 minutos por bloques
+  // Cronómetro de 30 minutos por bloques (Visible tanto afuera como DENTRO de la clase)
   // ---------------------------------------------------------------------------
-  function renderTimerBar() {
-    const block = SESSION_BLOCKS[appState.timerBlockIndex];
+  function buildTimerBarMarkup(insideModal = false) {
     const blocksHtml = SESSION_BLOCKS.map((b, idx) => {
       const active = idx === appState.timerBlockIndex;
       return `
         <button onclick="window.appActions.selectTimerBlock(${idx})"
-          class="px-2.5 py-1 rounded-full text-xs font-semibold transition ${
+          class="px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition ${
             active
-              ? "bg-slate-900 text-white shadow-sm"
-              : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+              ? (insideModal ? "bg-indigo-500 text-white shadow-xs" : "bg-slate-900 text-white shadow-sm")
+              : (insideModal ? "bg-slate-800 text-slate-300 hover:bg-slate-700" : "bg-slate-100 text-slate-600 hover:bg-slate-200")
           }">
           ${escapeHtml(b.label)}
         </button>
       `;
     }).join("");
 
-    const el = document.getElementById("timer-bar-content");
-    if (!el) return;
-    el.innerHTML = `
+    return `
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 shrink-0 hidden sm:inline">⏱ 30m:</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider ${insideModal ? "text-slate-400" : "text-slate-500"} shrink-0 hidden sm:inline">⏱ 30m:</span>
           <div class="flex items-center gap-1.5 shrink-0">${blocksHtml}</div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <span class="font-mono text-sm sm:text-lg font-extrabold px-2.5 py-0.5 rounded-lg bg-slate-900 text-white">
+          <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold ${
+            insideModal ? "bg-slate-800 text-emerald-300" : "bg-emerald-50 text-emerald-800 border border-emerald-200"
+          }" title="Tiempo total estudiado hoy">
+            Llevas: ${formatTime(appState.timerElapsedTotal)}
+          </span>
+          <span class="font-mono text-sm sm:text-base font-extrabold px-2.5 py-0.5 rounded-lg ${
+            insideModal ? "bg-black/40 text-amber-300 border border-slate-700" : "bg-slate-900 text-white"
+          }">
             ${formatTime(appState.timerRemaining)}
           </span>
           <button onclick="window.appActions.toggleTimer()"
-            class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs font-bold text-white transition ${
+            class="px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold text-white transition ${
               appState.timerRunning ? "bg-amber-600 hover:bg-amber-700" : "bg-emerald-600 hover:bg-emerald-700"
             }">
             ${appState.timerRunning ? "⏸" : "▶"}<span class="hidden sm:inline"> ${appState.timerRunning ? "Pausar" : "Iniciar"}</span>
           </button>
           <button onclick="window.appActions.resetTimer()"
-            class="px-2 py-1 sm:py-1.5 rounded-lg text-xs font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300 transition"
-            title="Reiniciar bloque">
+            class="px-2 py-1 rounded-lg text-xs font-semibold ${
+              insideModal ? "bg-slate-800 text-slate-300 hover:bg-slate-700" : "bg-slate-200 text-slate-700 hover:bg-slate-300"
+            } transition"
+            title="Reiniciar bloque actual">
             ↺
           </button>
         </div>
       </div>
     `;
+  }
+
+  function renderTimerBar() {
+    const el = document.getElementById("timer-bar-content");
+    if (el) el.innerHTML = buildTimerBarMarkup(false);
+    const modalEl = document.getElementById("modal-timer-bar-content");
+    if (modalEl) modalEl.innerHTML = buildTimerBarMarkup(true);
   }
 
   // ---------------------------------------------------------------------------
@@ -1061,17 +1108,24 @@
         ${
           fb.nativeRewriteEn
             ? `
-              <div class="bg-white border border-indigo-200 rounded-xl p-3.5 space-y-2">
+              <div class="bg-white border border-indigo-200 rounded-xl p-3.5 space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <p class="text-xs font-extrabold uppercase ${isAna ? "text-indigo-700" : "text-rose-700"}">
                     🌟 Cómo lo diría un hablante nativo (${isAna ? "Nivel B2+/C1" : "Nivel A2 Natural"})
                   </p>
-                  <button onclick="window.appActions.speakText(${JSON.stringify(fb.nativeRewriteEn).replace(/"/g, '&quot;')}, ${isAna ? 0.96 : 0.82})"
-                    class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800">
-                    🔊 Escuchar
+                  ${renderSpeedSelectorHtml()}
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" onclick="window.appActions.speakText(${JSON.stringify(fb.nativeRewriteEn).replace(/"/g, '&quot;')}, null, '${isAna ? "Ana" : "Fabi"}')"
+                    class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-bold text-white">
+                    🔊 Escuchar completo (${appState.speechRate}x)
+                  </button>
+                  <button type="button" onmousedown="window.appActions.captureAndSpeakSelection('${isAna ? "Ana" : "Fabi"}')"
+                    class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-bold">
+                    🎯 Escuchar parte subrayada
                   </button>
                 </div>
-                <p class="text-xs sm:text-sm text-slate-900 italic leading-relaxed">"${escapeHtml(fb.nativeRewriteEn)}"</p>
+                <p class="text-xs sm:text-sm text-slate-900 italic leading-relaxed select-text">"${escapeHtml(fb.nativeRewriteEn)}"</p>
               </div>
             `
             : ""
@@ -1259,7 +1313,7 @@
               🧹 Limpiar borrador
             </button>
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick="window.appActions.evaluateFreeDraftWithAi()"
+              <button id="btn-free-ai" onclick="window.appActions.evaluateFreeDraftWithAi()"
                 ${appState.freeCoachLoading ? "disabled" : ""}
                 class="px-4 py-2.5 rounded-xl ${isAna ? "bg-indigo-600 hover:bg-indigo-700" : "bg-rose-600 hover:bg-rose-700"} text-white text-xs sm:text-sm font-extrabold shadow-sm transition disabled:opacity-60">
                 ${appState.freeCoachLoading ? "⏳ Analizando tu inglés..." : "✨ Dame Feedback con IA"}
@@ -1271,7 +1325,9 @@
             </div>
           </div>
 
-          ${appState.freeDraftFeedback ? renderAiFeedbackCard(appState.freeDraftFeedback, isAna) : ""}
+          <div id="free-ai-feedback-anchor">
+            ${appState.freeDraftFeedback ? renderAiFeedbackCard(appState.freeDraftFeedback, isAna) : ""}
+          </div>
         </div>
 
         <!-- 2. Historial de Textos Libres Guardados -->
@@ -1308,15 +1364,15 @@
     const accentBadge = isAna ? "bg-indigo-600 text-white" : "bg-rose-600 text-white";
     const accentText = isAna ? "text-indigo-800" : "text-rose-800";
 
-    // Tarjetas de Vocabulario con botón de pronunciación
+    // Tarjetas de Vocabulario con botón de pronunciación (respeta la velocidad elegida)
     const vocabHtml = (data.vocab || []).map(v => `
       <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm flex flex-col justify-between">
         <div>
           <div class="flex items-start justify-between gap-2">
             <span class="font-bold text-slate-900 text-sm">${escapeHtml(v.term)}</span>
-            <button onclick="window.appActions.speakText(${JSON.stringify(v.term).replace(/"/g, '&quot;')}, ${isAna ? 0.98 : 0.82})"
+            <button onclick="window.appActions.speakText(${JSON.stringify(v.term).replace(/"/g, '&quot;')}, null, '${isAna ? "Ana" : "Fabi"}')"
               class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 shrink-0"
-              title="Escuchar pronunciación">
+              title="Escuchar pronunciación a velocidad ${appState.speechRate}x">
               🔊
             </button>
           </div>
@@ -1324,7 +1380,7 @@
         </div>
         <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
           <p class="text-xs text-slate-600 italic">"${escapeHtml(v.example)}"</p>
-          <button onclick="window.appActions.speakText(${JSON.stringify(v.example).replace(/"/g, '&quot;')}, ${isAna ? 0.98 : 0.82})"
+          <button onclick="window.appActions.speakText(${JSON.stringify(v.example).replace(/"/g, '&quot;')}, null, '${isAna ? "Ana" : "Fabi"}')"
             class="text-[11px] text-slate-500 hover:text-slate-800 shrink-0" title="Escuchar ejemplo">▶</button>
         </div>
       </div>
@@ -1342,7 +1398,10 @@
     const friendUser = isAna ? "fabi" : "ana";
     const friendName = isAna ? "Fabi" : "Ana";
     const friendSavedDay = (state[friendUser].completedDays && state[friendUser].completedDays[String(dayObj.day)]) || {};
-    const myAsyncMsg = savedDay.asyncMsg || "";
+    const draftAsyncKey = `async_${dayObj.day}_${user}`;
+    const myAsyncMsg = appState.unsavedDrafts[draftAsyncKey] !== undefined
+      ? appState.unsavedDrafts[draftAsyncKey]
+      : (savedDay.asyncMsg || "");
     const friendAsyncMsg = friendSavedDay.asyncMsg || "";
 
     const isRecThisUser = window.voiceStudio && window.voiceStudio.isRecording && window.voiceStudio.activeUser === user;
@@ -1497,8 +1556,18 @@
       `;
     }).join("");
 
-    const currentWriting = savedDay.writing || "";
+    const draftWriteKey = `write_${dayObj.day}_${user}`;
+    const currentWriting = appState.unsavedDrafts[draftWriteKey] !== undefined
+      ? appState.unsavedDrafts[draftWriteKey]
+      : (savedDay.writing || "");
     const isCompleted = Boolean(savedDay.completed);
+    const totalQuizCount = (data.quiz || []).length;
+    const sentenceModeKey = `${user}_${dayObj.day}`;
+    const isSentenceMode = Boolean(appState.readingSentenceMode[sentenceModeKey]);
+    const readingSentences = splitIntoSentences(data.reading.text);
+    const snippetPreview = appState.lastSelectedText
+      ? (appState.lastSelectedText.length > 42 ? appState.lastSelectedText.slice(0, 42) + "..." : appState.lastSelectedText)
+      : "";
 
     return `
       <div class="rounded-2xl p-4 border ${accentBg} space-y-4">
@@ -1517,22 +1586,67 @@
 
         <!-- 4 Tarjetas de Vocabulario con Audio -->
         <div>
-          <h4 class="text-xs font-extrabold uppercase ${accentText} mb-2">🗂️ Vocabulario Clave del Día (toca 🔊 para escuchar)</h4>
+          <h4 class="text-xs font-extrabold uppercase ${accentText} mb-2">🗂️ Vocabulario Clave del Día (toca 🔊 para escuchar a ${appState.speechRate}x)</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             ${vocabHtml}
           </div>
         </div>
 
-        <!-- Lectura Completa Integrada -->
-        <div class="bg-white rounded-xl p-4 border border-slate-200">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <!-- Lectura Completa Integrada con Selector de Velocidad + Escuchar Fragmento Seleccionado -->
+        <div class="bg-white rounded-xl p-4 border border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="text-sm font-extrabold text-slate-900">📖 Lectura: ${escapeHtml(data.reading.title)}</h4>
-            <button onclick="window.appActions.speakText(${JSON.stringify(data.reading.text).replace(/"/g, '&quot;')}, ${isAna ? 0.98 : 0.80})"
-              class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">
-              🔊 Escuchar lectura
+            ${renderSpeedSelectorHtml()}
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="window.appActions.speakText(${JSON.stringify(data.reading.text).replace(/"/g, '&quot;')}, null, '${isAna ? "Ana" : "Fabi"}')"
+              class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+              🔊 Escuchar lectura completa (${appState.speechRate}x)
+            </button>
+            <button type="button" onmousedown="window.appActions.captureAndSpeakSelection('${isAna ? "Ana" : "Fabi"}')"
+              class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-extrabold"
+              title="Subraya cualquier palabra o frase del texto y toca aquí para escuchar solo esa parte">
+              🎯 <span class="selection-btn-label">${snippetPreview ? `Escuchar: "${escapeHtml(snippetPreview)}"` : "Escuchar parte subrayada"}</span>
+            </button>
+            <button type="button" onclick="window.appActions.toggleReadingSentenceMode('${sentenceModeKey}')"
+              class="px-2.5 py-1.5 rounded-xl border text-xs font-bold ${
+                isSentenceMode ? "bg-indigo-600 text-white border-indigo-600" : "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200"
+              }">
+              🔍 ${isSentenceMode ? "Ver párrafo normal" : "Tocar frase por frase"}
+            </button>
+            <button type="button" onclick="window.audioPlayer.stop()"
+              class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold" title="Detener audio">
+              ⏹
             </button>
           </div>
-          <p class="text-xs sm:text-sm text-slate-800 leading-relaxed mb-3">${escapeHtml(data.reading.text)}</p>
+
+          ${
+            isSentenceMode
+              ? `
+                <div class="space-y-1.5">
+                  <p class="text-[11px] font-semibold text-indigo-600">👆 Toca cualquier oración para escuchar solo esa frase a velocidad ${appState.speechRate}x:</p>
+                  ${readingSentences.map(sent => {
+                    const cleanS = sent.trim();
+                    if (!cleanS) return "";
+                    return `
+                      <div onclick="window.appActions.speakText(${JSON.stringify(cleanS).replace(/"/g, '&quot;')}, null, '${isAna ? "Ana" : "Fabi"}')"
+                        class="p-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 cursor-pointer flex items-start justify-between gap-2 text-xs sm:text-sm text-slate-800 transition">
+                        <span>${escapeHtml(cleanS)}</span>
+                        <span class="text-xs text-indigo-600 shrink-0">🔊</span>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              `
+              : `
+                <div>
+                  <p class="text-xs sm:text-sm text-slate-800 leading-relaxed select-text">${escapeHtml(data.reading.text)}</p>
+                  <p class="text-[11px] text-slate-400 mt-1.5">💡 Tip: Subraya cualquier palabra o pedacito con el mouse/dedo y toca <strong>"🎯 Escuchar parte subrayada"</strong> (o usa <em>Tocar frase por frase</em>).</p>
+                </div>
+              `
+          }
+
           <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100">
             ${glossaryHtml}
           </div>
@@ -1541,12 +1655,12 @@
         <!-- Bloque de Conversación -->
         ${speakingHtml}
 
-        <!-- Mini-Quiz Autocalificable del Día -->
-        <div>
+        <!-- Mini-Quiz Autocalificable del Día (6 preguntas, sin saltar el scroll) -->
+        <div id="daily-quiz-section-${user}">
           <div class="flex items-center justify-between mb-2">
-            <h4 class="text-xs font-extrabold uppercase ${accentText}">✍️ Mini-Test del Día (Autocalificable)</h4>
+            <h4 class="text-xs font-extrabold uppercase ${accentText}">✍️ Test de la Clase (${totalQuizCount} preguntas · Autocalificable)</h4>
             <span class="text-xs font-bold text-slate-600">
-              ${savedDay.quizScore !== undefined ? `Guardado: ${savedDay.quizScore}/3` : `${quizCorrect}/3`}
+              ${savedDay.quizScore !== undefined ? `Guardado: ${savedDay.quizScore}/${savedDay.quizTotal || totalQuizCount}` : `${quizCorrect}/${totalQuizCount}`}
             </span>
           </div>
           <div class="space-y-2.5">
@@ -1562,7 +1676,7 @@
           </div>
           <p class="text-xs text-slate-600">${escapeHtml(data.writingPrompt)}</p>
           <textarea id="writing-input-${user}" rows="3"
-            oninput="document.getElementById('word-count-${user}').textContent = (this.value.trim() ? this.value.trim().split(/\\s+/).length : 0) + ' palabras'"
+            oninput="window.appActions.cacheLessonDraft('${draftWriteKey}', this.value); document.getElementById('word-count-${user}').textContent = (this.value.trim() ? this.value.trim().split(/\\s+/).length : 0) + ' palabras'"
             placeholder="${isAna ? 'Write your 40-60 word B2+ reflection here...' : 'Write your 2-3 English sentences here...'}"
             class="w-full rounded-xl border border-slate-300 p-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">${escapeHtml(currentWriting)}</textarea>
 
@@ -1574,17 +1688,17 @@
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <div class="flex flex-wrap items-center gap-1.5">
-              <button onclick="window.appActions.saveWritingOnly('${user}', ${dayObj.day})"
+              <button type="button" onclick="window.appActions.saveWritingOnly('${user}', ${dayObj.day})"
                 class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
                 💾 Guardar texto
               </button>
-              <button onclick="window.appActions.evaluateLessonWritingWithAi('${user}', ${dayObj.day})"
+              <button type="button" id="btn-lesson-ai-${user}" onclick="window.appActions.evaluateLessonWritingWithAi('${user}', ${dayObj.day})"
                 ${appState.lessonCoachLoading[`${user}_${dayObj.day}`] ? "disabled" : ""}
                 class="px-3 py-2 rounded-xl text-xs font-extrabold bg-violet-600 text-white hover:bg-violet-700 transition shadow-xs disabled:opacity-60">
-                ${appState.lessonCoachLoading[`${user}_${dayObj.day}`] ? "⏳ Revisando..." : "✨ Revisar con Tutor IA"}
+                ${appState.lessonCoachLoading[`${user}_${dayObj.day}`] ? "⏳ Consultando Tutor IA..." : "✨ Revisar con Tutor IA"}
               </button>
             </div>
-            <button onclick="window.appActions.toggleCompleteDay('${user}', ${dayObj.day})"
+            <button type="button" onclick="window.appActions.toggleCompleteDay('${user}', ${dayObj.day})"
               class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-white transition shadow-sm ${
                 isCompleted
                   ? "bg-emerald-600 hover:bg-emerald-700"
@@ -1594,13 +1708,15 @@
             </button>
           </div>
 
-          ${savedDay.aiFeedback ? renderAiFeedbackCard(savedDay.aiFeedback, isAna) : ""}
+          <div id="ai-feedback-anchor-${user}">
+            ${savedDay.aiFeedback ? renderAiFeedbackCard(savedDay.aiFeedback, isAna) : ""}
+          </div>
         </div>
       </div>
     `;
   }
 
-  function renderLessonModal() {
+  function renderLessonModal(options = {}) {
     const modal = document.getElementById("lesson-modal");
     if (!modal) return;
     const d = appState.selectedDay;
@@ -1608,6 +1724,17 @@
       modal.classList.add("hidden");
       return;
     }
+
+    // Preservar scroll actual y textos escritos sin guardar para que NINGÚN clic salte hacia arriba
+    const prevScroller = document.getElementById("lesson-modal-scroller");
+    const prevScrollTop = (!options.resetScroll && prevScroller) ? prevScroller.scrollTop : 0;
+    ["ana", "fabi"].forEach(u => {
+      const wInput = document.getElementById(`writing-input-${u}`);
+      if (wInput) appState.unsavedDrafts[`write_${d.day}_${u}`] = wInput.value;
+      const aInput = document.getElementById(`async-msg-input-${u}`);
+      if (aInput) appState.unsavedDrafts[`async_${d.day}_${u}`] = aInput.value;
+    });
+
     modal.classList.remove("hidden");
 
     const youglishUrl = `https://youglish.com/pronounce/${encodeURIComponent(d.mediaLinks.youglishPhrase || d.title)}/english`;
@@ -1617,13 +1744,14 @@
       const isAna = line.speaker === "Ana";
       return `
         <div id="dialogue-line-${idx}"
-          onclick="window.appActions.speakText(${JSON.stringify(line.text).replace(/"/g, '&quot;')}, ${isAna ? 0.98 : 0.82}, '${line.speaker}')"
-          class="dialogue-line cursor-pointer rounded-xl p-2.5 border border-slate-200 bg-white hover:bg-slate-50 flex items-start justify-between gap-2">
+          onclick="window.appActions.speakDialogueSingleLine(${idx})"
+          class="dialogue-line cursor-pointer rounded-xl p-2.5 border border-slate-200 bg-white hover:bg-slate-50 flex items-start justify-between gap-2"
+          title="Toca para escuchar SOLO esta línea a la velocidad seleccionada (${appState.speechRate}x)">
           <div class="text-xs sm:text-sm">
             <span class="font-extrabold ${isAna ? "text-indigo-700" : "text-rose-700"} mr-1.5">${escapeHtml(line.speaker)}:</span>
             <span class="text-slate-800">${escapeHtml(line.text)}</span>
           </div>
-          <span class="text-xs text-slate-400 shrink-0">🔊</span>
+          <span class="text-xs text-slate-500 font-semibold shrink-0">🔊 ${appState.speechRate}x</span>
         </div>
       `;
     }).join("");
@@ -1641,22 +1769,27 @@
     }
 
     modal.innerHTML = `
-      <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 overflow-y-auto p-2 sm:p-6">
-        <div class="max-w-6xl mx-auto bg-slate-50 rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-2">
-          <!-- Encabezado de la Lección -->
-          <div class="bg-slate-900 text-white px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div class="flex items-center gap-2 text-xs text-indigo-300 font-bold">
-                <span>DÍA ${d.day} DE 60 · FASE ${d.phase}</span>
-                ${d.isMilestone ? `<span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300">⭐ Hito Conversacional</span>` : ""}
+      <div id="lesson-modal-scroller" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 overflow-y-auto p-2 sm:p-6">
+        <div class="max-w-6xl mx-auto bg-slate-50 rounded-3xl shadow-2xl border border-slate-200 my-2">
+          <!-- Encabezado Fijo (Sticky) de la Lección CON el Cronómetro de 30 Minutos Siempre Visible -->
+          <div class="sticky top-0 z-20 rounded-t-3xl overflow-hidden shadow-md">
+            <div class="bg-slate-900 text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 text-[11px] text-indigo-300 font-bold">
+                  <span>DÍA ${d.day} DE 60 · FASE ${d.phase}</span>
+                  ${d.isMilestone ? `<span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300">⭐ Hito</span>` : ""}
+                </div>
+                <h2 class="text-base sm:text-xl font-extrabold leading-tight">${escapeHtml(d.title)}</h2>
               </div>
-              <h2 class="text-lg sm:text-2xl font-extrabold">${escapeHtml(d.title)}</h2>
-              <p class="text-xs sm:text-sm text-slate-300">${escapeHtml(d.subtitleEs)}</p>
+              <div class="flex items-center gap-1.5">
+                ${d.day > 1 ? `<button onclick="window.appActions.openDay(${d.day - 1})" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold">← Día ${d.day - 1}</button>` : ""}
+                ${d.day < 60 ? `<button onclick="window.appActions.openDay(${d.day + 1})" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold">Día ${d.day + 1} →</button>` : ""}
+                <button onclick="window.appActions.closeDay()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-extrabold">✕ Cerrar</button>
+              </div>
             </div>
-            <div class="flex items-center gap-2">
-              ${d.day > 1 ? `<button onclick="window.appActions.openDay(${d.day - 1})" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold">← Día ${d.day - 1}</button>` : ""}
-              ${d.day < 60 ? `<button onclick="window.appActions.openDay(${d.day + 1})" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold">Día ${d.day + 1} →</button>` : ""}
-              <button onclick="window.appActions.closeDay()" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs sm:text-sm font-extrabold">✕ Cerrar</button>
+            <!-- Barra del Temporizador de 30m integrada dentro de la clase -->
+            <div id="modal-timer-bar-content" class="bg-slate-950/95 border-t border-slate-800 px-4 sm:px-6 py-2">
+              ${buildTimerBarMarkup(true)}
             </div>
           </div>
 
@@ -1667,8 +1800,9 @@
                 <p class="font-serif-quote italic text-slate-900 text-xs sm:text-sm">"${escapeHtml(d.quote.en)}" — <strong>${escapeHtml(d.quote.author)}</strong></p>
                 <p class="text-xs text-slate-500 mt-1">${escapeHtml(d.quote.es)}</p>
               </div>
-              <button onclick="window.appActions.speakText(${JSON.stringify(d.quote.en).replace(/"/g, '&quot;')}, 0.92)"
-                class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold shrink-0">
+              <button onclick="window.appActions.speakText(${JSON.stringify(d.quote.en).replace(/"/g, '&quot;')})"
+                class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold shrink-0"
+                title="Escuchar a velocidad ${appState.speechRate}x">
                 🔊
               </button>
             </div>
@@ -1690,37 +1824,35 @@
                 : ""
             }
 
-            <!-- BLOQUE 1 (0-5 min): Diálogo con Audio Integrado + Simulador Role-Play Individual + Videos -->
+            <!-- BLOQUE 1 (0-5 min): Diálogo con Selector de Velocidad Independiente + Role-Play Individual -->
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
               <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
                 <div>
-                  <span class="text-xs font-extrabold uppercase text-indigo-600">🎧 Bloque 1 (00–05 min) · Listening, Shadowing & Role-Play Individual</span>
-                  <h3 class="font-bold text-slate-900 text-sm sm:text-base">Escucha el diálogo o practícalo tú sola (la web hace la voz de tu amiga)</h3>
+                  <span class="text-xs font-extrabold uppercase text-indigo-600">🎧 Bloque 1 (00–05 min) · Listening, Shadowing & Role-Play</span>
+                  <h3 class="font-bold text-slate-900 text-sm sm:text-base">1° Elige la velocidad · 2° Reproduce todo o toca una sola línea para repetirla</h3>
                 </div>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <button onclick="window.appActions.playCurrentDialogue(0.78)"
-                    class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs">
-                    🐢 Lento (0.78x)
-                  </button>
-                  <button onclick="window.appActions.playCurrentDialogue(1.0)"
-                    class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs">
-                    ⚡ Natural (1.0x)
-                  </button>
-                  <button onclick="window.appActions.playSoloRolePlay('Ana')"
-                    class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs"
-                    title="La app lee a Fabi y te espera en las frases de Ana">
-                    🎭 Practicar sola (Soy Ana)
-                  </button>
-                  <button onclick="window.appActions.playSoloRolePlay('Fabi')"
-                    class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs"
-                    title="La app lee a Ana y te espera en las frases de Fabi">
-                    🎭 Practicar sola (Soy Fabi)
-                  </button>
-                  <button onclick="window.audioPlayer.stop()"
-                    class="px-2.5 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">
-                    ⏹
-                  </button>
-                </div>
+                ${renderSpeedSelectorHtml()}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5 mb-3">
+                <button onclick="window.appActions.playCurrentDialogue()"
+                  class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs">
+                  ▶ Escuchar diálogo completo (${appState.speechRate}x)
+                </button>
+                <button onclick="window.appActions.playSoloRolePlay('Ana')"
+                  class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs"
+                  title="La app lee a Fabi y te espera en las frases de Ana">
+                  🎭 Practicar sola (Soy Ana)
+                </button>
+                <button onclick="window.appActions.playSoloRolePlay('Fabi')"
+                  class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs"
+                  title="La app lee a Ana y te espera en las frases de Fabi">
+                  🎭 Practicar sola (Soy Fabi)
+                </button>
+                <button onclick="window.audioPlayer.stop()"
+                  class="px-2.5 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">
+                  ⏹ Detener
+                </button>
               </div>
 
               <div id="roleplay-live-banner" class="hidden mb-3 rounded-xl px-3.5 py-2 text-xs font-extrabold"></div>
@@ -1771,6 +1903,12 @@
         </div>
       </div>
     `;
+
+    // Restaurar exactamente la posición de scroll para que responder un quiz o botón jamás salte arriba
+    const newScroller = document.getElementById("lesson-modal-scroller");
+    if (newScroller && !options.resetScroll) {
+      newScroller.scrollTop = prevScrollTop;
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -1957,12 +2095,14 @@
     },
 
     async answerVocabGame(qIdx, optIdx, vocabId) {
+      const prevY = window.scrollY;
       appState.vocabGameAnswers[qIdx] = optIdx;
       const q = appState.vocabGameQuestions && appState.vocabGameQuestions[qIdx];
       if (q && optIdx === q.answer) {
-        await window.syncManager.setVocabMastered(appState.activeProfile, vocabId, true);
+        window.syncManager.setVocabMastered(appState.activeProfile, vocabId, true);
       }
       renderMainContent();
+      window.scrollTo(0, prevY);
     },
 
     // Acciones del Traductor Rápido Flotante (Google Translate GTX + Respaldo MyMemory)
@@ -2063,7 +2203,7 @@
       // Abre directo la pestaña del perfil activo (Ana o Fabi) ya que cada una estudia a su ritmo
       appState.lessonViewMode = appState.activeProfile;
       appState.selectedDay = found;
-      renderLessonModal();
+      renderLessonModal({ resetScroll: true });
     },
 
     closeDay() {
@@ -2078,15 +2218,67 @@
       renderLessonModal();
     },
 
-    speakText(text, rate = 0.95, speaker = "Ana") {
-      window.audioPlayer.speakSingle(text, rate, speaker);
+    setSpeechRate(rate) {
+      appState.speechRate = Number(rate) || 0.85;
+      // NO reiniciamos el diálogo: solo actualizamos la velocidad elegida respetando el scroll actual
+      if (appState.selectedDay) {
+        renderLessonModal();
+      }
+      if (appState.mainTab === "journal" || appState.mainTab === "vocab") {
+        const y = window.scrollY;
+        renderMainContent();
+        window.scrollTo(0, y);
+      }
     },
 
-    playCurrentDialogue(rate = 1.0) {
+    speakText(text, rate = null, speaker = "Ana") {
+      const effectiveRate = typeof rate === "number" ? rate : appState.speechRate;
+      window.audioPlayer.speakSingle(text, effectiveRate, speaker);
+    },
+
+    speakDialogueSingleLine(lineIdx) {
+      if (!appState.selectedDay || !appState.selectedDay.dialogue) return;
+      const line = appState.selectedDay.dialogue[lineIdx];
+      if (!line) return;
+      (appState.selectedDay.dialogue || []).forEach((_, idx) => {
+        const row = document.getElementById(`dialogue-line-${idx}`);
+        if (row) {
+          row.classList.remove("your-turn");
+          row.classList.toggle("playing", idx === lineIdx);
+        }
+      });
+      window.audioPlayer.speakSingle(line.text, appState.speechRate, line.speaker);
+    },
+
+    captureAndSpeakSelection(speaker = "Ana") {
+      let sel = "";
+      try {
+        sel = (window.getSelection && window.getSelection().toString() || "").trim();
+      } catch (e) {}
+      const toSpeak = sel || appState.lastSelectedText;
+      if (!toSpeak) {
+        alert("Primero subraya con el mouse o el dedo la palabra o frase de la lectura que quieras escuchar.");
+        return;
+      }
+      appState.lastSelectedText = toSpeak;
+      window.audioPlayer.speakSingle(toSpeak, appState.speechRate, speaker);
+    },
+
+    toggleReadingSentenceMode(key) {
+      appState.readingSentenceMode[key] = !appState.readingSentenceMode[key];
+      renderLessonModal();
+    },
+
+    cacheLessonDraft(draftKey, val) {
+      appState.unsavedDrafts[draftKey] = val;
+    },
+
+    playCurrentDialogue(rate = null) {
       if (!appState.selectedDay) return;
+      const effectiveRate = typeof rate === "number" ? rate : appState.speechRate;
       const banner = document.getElementById("roleplay-live-banner");
       if (banner) banner.classList.add("hidden");
-      window.audioPlayer.playDialogue(appState.selectedDay.dialogue || [], rate, (activeIdx) => {
+      window.audioPlayer.playDialogue(appState.selectedDay.dialogue || [], effectiveRate, (activeIdx) => {
         (appState.selectedDay.dialogue || []).forEach((_, idx) => {
           const row = document.getElementById(`dialogue-line-${idx}`);
           if (row) {
@@ -2212,6 +2404,7 @@
     async saveWritingOnly(user, dayNum) {
       const input = document.getElementById(`writing-input-${user}`);
       const writing = input ? input.value.trim() : "";
+      delete appState.unsavedDrafts[`write_${dayNum}_${user}`];
       await window.syncManager.saveDayProgress(user, dayNum, { writing });
       renderLessonModal();
     },
@@ -2226,9 +2419,18 @@
         return;
       }
 
+      // Guardar borrador inmediatamente para que nunca se pierda
+      appState.unsavedDrafts[`write_${dayNum}_${user}`] = writing;
       appState.lessonCoachLoading[key] = true;
       appState.lessonCoachError[key] = "";
       renderLessonModal();
+
+      let elapsed = 0;
+      const tickId = setInterval(() => {
+        elapsed++;
+        const btn = document.getElementById(`btn-lesson-ai-${user}`);
+        if (btn) btn.textContent = `⏳ Consultando Tutor IA... (${elapsed}s)`;
+      }, 1000);
 
       try {
         const dayObj = getAllDays().find(d => d.day === Number(dayNum));
@@ -2236,10 +2438,21 @@
           ? `Day ${dayNum} (${dayObj.title}) - Prompt: ${dayObj[user].writingPrompt}`
           : `Day ${dayNum} micro-writing`;
         const feedback = await window.syncManager.callWritingCoach(user, writing, context);
-        await window.syncManager.saveDayProgress(user, dayNum, { writing, aiFeedback: feedback });
+        clearInterval(tickId);
+
+        // Mostrar en pantalla DE INMEDIATO sin esperar al push secundario a la nube
+        delete appState.unsavedDrafts[`write_${dayNum}_${user}`];
+        appState.lessonCoachLoading[key] = false;
+        window.syncManager.saveDayProgress(user, dayNum, { writing, aiFeedback: feedback });
+        renderLessonModal();
+
+        setTimeout(() => {
+          const anchor = document.getElementById(`ai-feedback-anchor-${user}`);
+          if (anchor) anchor.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }, 60);
       } catch (err) {
+        clearInterval(tickId);
         appState.lessonCoachError[key] = err.message || "No se pudo conectar con el Tutor IA.";
-      } finally {
         appState.lessonCoachLoading[key] = false;
         renderLessonModal();
       }
@@ -2277,21 +2490,41 @@
         return;
       }
 
+      const prevY = window.scrollY;
       appState.freeCoachLoading = true;
       appState.freeCoachError = "";
       renderMainContent();
+      window.scrollTo(0, prevY);
+
+      let elapsed = 0;
+      const tickId = setInterval(() => {
+        elapsed++;
+        const btn = document.getElementById("btn-free-ai");
+        if (btn) btn.textContent = `⏳ Analizando tu inglés... (${elapsed}s)`;
+      }, 1000);
 
       try {
         const context = appState.freeDraftTitle
           ? `Personal diary entry titled: "${appState.freeDraftTitle}"`
           : "Personal diary entry about how my day went";
         const fb = await window.syncManager.callWritingCoach(appState.activeProfile, text, context);
+        clearInterval(tickId);
         appState.freeDraftFeedback = fb;
-      } catch (err) {
-        appState.freeCoachError = err.message || "No se pudo conectar con el Tutor IA.";
-      } finally {
         appState.freeCoachLoading = false;
+        const curY = window.scrollY;
         renderMainContent();
+        window.scrollTo(0, curY);
+        setTimeout(() => {
+          const anchor = document.getElementById("free-ai-feedback-anchor");
+          if (anchor) anchor.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }, 60);
+      } catch (err) {
+        clearInterval(tickId);
+        appState.freeCoachError = err.message || "No se pudo conectar con el Tutor IA.";
+        appState.freeCoachLoading = false;
+        const curY = window.scrollY;
+        renderMainContent();
+        window.scrollTo(0, curY);
       }
     },
 
@@ -2353,8 +2586,10 @@
     },
 
     answerExamQuestion(examId, track, qIdx, optIdx) {
+      const prevY = window.scrollY;
       appState.examAnswers[`${examId}_${track}_${qIdx}`] = optIdx;
       renderMainContent();
+      window.scrollTo(0, prevY);
     },
 
     resetExamAttempt(examId, track) {
@@ -2383,6 +2618,7 @@
       } else {
         appState.timerRunning = true;
         appState.timerInterval = setInterval(() => {
+          appState.timerElapsedTotal++;
           if (appState.timerRemaining > 0) {
             appState.timerRemaining--;
             renderTimerBar();
@@ -2507,10 +2743,29 @@
     appState.activeProfile = window.syncManager.syncConfig.activeProfile || "ana";
     appState.examTrack = appState.activeProfile;
     appState.lessonViewMode = appState.activeProfile;
+    appState.speechRate = appState.activeProfile === "fabi" ? 0.85 : 1.0;
+
+    // Recordar en vivo cualquier texto subrayado en lecturas para poder escuchar solo ese fragmento
+    document.addEventListener("selectionchange", () => {
+      try {
+        const sel = (window.getSelection && window.getSelection().toString() || "").trim();
+        if (sel && sel.length >= 2) {
+          appState.lastSelectedText = sel.slice(0, 600);
+          const preview = appState.lastSelectedText.length > 40
+            ? appState.lastSelectedText.slice(0, 40) + "..."
+            : appState.lastSelectedText;
+          document.querySelectorAll(".selection-btn-label").forEach(el => {
+            el.textContent = `Escuchar: "${preview}"`;
+          });
+        }
+      } catch (e) {}
+    });
 
     window.syncManager.onUpdate(() => {
       renderHeaderAndSummary();
+      const prevY = window.scrollY;
       renderMainContent();
+      window.scrollTo(0, prevY);
     });
 
     renderAll();

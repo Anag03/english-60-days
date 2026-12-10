@@ -139,6 +139,14 @@ Note: If there are zero grammar mistakes, return an empty array [] for "correcti
 
     const callModel = async (modelName: string) => {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`;
+      const genConfig: Record<string, unknown> = {
+        temperature: 0.35,
+        responseMimeType: "application/json"
+      };
+      // Desactivar thinking tokens en modelos 2.5+ para responder en ~2 segundos en vez de 25s
+      if (modelName.includes("2.5")) {
+        genConfig.thinkingConfig = { thinkingBudget: 0 };
+      }
       return await fetch(url, {
         method: "POST",
         headers: {
@@ -147,10 +155,7 @@ Note: If there are zero grammar mistakes, return an empty array [] for "correcti
         },
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            temperature: 0.4,
-            responseMimeType: "application/json"
-          }
+          generationConfig: genConfig
         })
       });
     };

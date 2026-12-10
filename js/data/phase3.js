@@ -71,6 +71,34 @@ window.PHASE_3 = [
           options: ["cancelled", "happening soon", "very old", "forgotten"],
           answer: 1,
           explanation: "'Upcoming' describes an event that is going to happen soon."
+        },
+        {
+          q: "According to 'Fabi's Busy Journalism Week', what is Fabi going to do on Wednesday afternoon?",
+          options: [
+            "Meet her mentor at a quiet cafe near the plaza",
+            "Celebrate with hot chocolate downtown",
+            "Send her finished article to the newspaper desk before noon",
+            "Visit a youth center to take photos and interview two volunteers"
+          ],
+          answer: 3,
+          explanation: "En la lectura se menciona que el miércoles por la tarde Fabi va a visitar un centro juvenil para tomar fotos y entrevistar a dos voluntarios."
+        },
+        {
+          q: "Complete the sentence with the best vocabulary word: 'I called the senior editor to make an ___ for Tuesday at 10:00 a.m.'",
+          options: ["appointment", "umbrella", "celebrate", "glossary"],
+          answer: 0,
+          explanation: "'Appointment' significa cita profesional o médica ('make an appointment' = agendar una cita)."
+        },
+        {
+          q: "Your editor asks about Friday's plan. Choose the correct negative response with 'be going to':",
+          options: [
+            "We not going to publish the draft tonight.",
+            "We are no going to publishing the draft tonight.",
+            "We are not going to publish the draft tonight.",
+            "We don't going to publish the draft tonight."
+          ],
+          answer: 2,
+          explanation: "Para formar el negativo con 'be going to', colocamos 'not' después de 'am / is / are' seguido de 'going to + verbo base'."
         }
       ]
     },
@@ -127,6 +155,39 @@ window.PHASE_3 = [
           ],
           answer: 0,
           explanation: "'Is slated to + base verb' is standard professional English for scheduled launches or events."
+        },
+        {
+          q: "In 'Anticipating Bottlenecks Before Launch Day', why is stating that a module 'is slated to roll out in phases next Wednesday' preferable to saying it 'will ship soon'?",
+          options: [
+            "Because vague promises allow developers to skip staging tests entirely",
+            "Because stakeholders prefer technical jargon they cannot verify",
+            "Because precise timeline framing communicates clear accountability and builds stakeholder trust",
+            "Because phased rollouts guarantee zero edge cases in production"
+          ],
+          answer: 2,
+          explanation: "The passage contrasts vague 'will ship soon' phrasing with 'is slated to roll out in phases...', showing how specificity fosters accountability and trust."
+        },
+        {
+          q: "Complete the stand-up update: 'Hold off on merging that pull request for five minutes—DevOps ___ trigger the production database migration.'",
+          options: [
+            "is in the pipeline",
+            "rolls out to",
+            "is bound for",
+            "is about to"
+          ],
+          answer: 3,
+          explanation: "'Be about to + base verb' expresses an imminent action happening in the next few moments."
+        },
+        {
+          q: "Which status-email sentence combines nuanced B2+/C1 future expressions with the right register and logic?",
+          options: [
+            "Our OAuth patch is slated to roll out tomorrow morning, though minor caching edge cases are bound to surface if staging tests are skipped.",
+            "Our OAuth patch is bound to roll out tomorrow morning, whereas edge cases are slated to surface by accident.",
+            "Our OAuth patch is in the pipeline to crashing tomorrow unless we are about rolling it out.",
+            "Our OAuth patch is about to roll out next quarter, so bottlenecks are slated to panic."
+          ],
+          answer: 0,
+          explanation: "'Slated to' fits an officially scheduled release, whereas 'bound to' logically predicts an inevitable risk if testing is skipped."
         }
       ]
     }
@@ -213,6 +274,34 @@ window.PHASE_3 = [
           ],
           answer: 1,
           explanation: "'Abroad' means in or to a foreign country."
+        },
+        {
+          q: "According to 'Voices That Bring Hope', which of these goals is on Fabi's personal bucket list?",
+          options: [
+            "Hosting a weekly radio program in Spanish and English about community heroes",
+            "Opening an Italian restaurant in downtown Rome",
+            "Becoming a software architect for a bank",
+            "Moving permanently away from her family"
+          ],
+          answer: 0,
+          explanation: "La lectura explica que su primera gran meta en su 'bucket list' es conducir un programa semanal de radio bilingüe sobre héroes comunitarios."
+        },
+        {
+          q: "Choose the correct vocabulary word: 'For Fabi, honest journalism is more than a job; it is a ___ to serve truth and kindness.'",
+          options: ["notebook", "weekend", "pilgrimage", "vocation"],
+          answer: 3,
+          explanation: "'Vocation' (vocación) expresa un llamado profundo de servicio a través del trabajo."
+        },
+        {
+          q: "In a job interview, how can you politely express a future professional goal using 'hope to'?",
+          options: [
+            "I hope writing stories about rural teachers next year.",
+            "I am hope to write stories about rural teachers next year.",
+            "I hope to write stories about rural teachers next year.",
+            "I would hope write stories about rural teachers next year."
+          ],
+          answer: 2,
+          explanation: "'Hope to' va seguido directamente del verbo en forma base ('I hope to write...'), sin '-ing' y sin 'am'."
         }
       ]
     },
@@ -264,6 +353,34 @@ window.PHASE_3 = [
           options: ["tedious", "fulfilling", "superficial", "redundant"],
           answer: 1,
           explanation: "'Fulfilling' describes an experience or vocation that makes one feel satisfied and purposeful."
+        },
+        {
+          q: "In 'Code as Craft and Calling', what elevates software engineering from a lucrative career into a genuine calling?",
+          options: [
+            "Designing accessible, privacy-respecting tools and mentoring newcomers in service to the common good",
+            "Maximizing equity packages and climbing the corporate ladder faster than peers",
+            "Avoiding commercial applications altogether",
+            "Measuring personal worth strictly by job titles"
+          ],
+          answer: 0,
+          explanation: "The reading highlights stewardship, user privacy, accessible tools for underserved communities, and patient mentorship as hallmarks of coding lived as a calling."
+        },
+        {
+          q: "Complete the reflection with the most fitting term: 'Discovering where your technical talent meets the world's real needs helps clarify your ___.'",
+          options: ["equity package", "corporate ladder", "output", "calling"],
+          answer: 3,
+          explanation: "'Calling' refers to an inner vocation where personal gifts align with meaningful service to others."
+        },
+        {
+          q: "Select the sentence that seamlessly pairs Present Perfect with 'have yet to' and 'aspire to' in C1 register:",
+          options: [
+            "I've shipped several enterprise APIs, yet I have yet to lead an open-source accessibility initiative—a goal I genuinely aspire to pursue.",
+            "I shipped several APIs since five years, and I have yet leading an initiative I aspire pursuing.",
+            "I've always aspired for lead an accessibility team, so I haven't yet to do it.",
+            "I have yet shipped an enterprise API, whereas I aspire to built one yesterday."
+          ],
+          answer: 0,
+          explanation: "Option A combines Present Perfect ('I've shipped'), 'have yet to + base verb' ('have yet to lead'), and 'aspire to + base verb' ('aspire to pursue') accurately."
         }
       ]
     }
@@ -345,6 +462,34 @@ window.PHASE_3 = [
           options: ["gooder", "more good", "better", "best"],
           answer: 2,
           explanation: "'Good' becomes 'better (than)' in the comparative and 'the best' in the superlative."
+        },
+        {
+          q: "According to 'Two Ways to Work and Live', what takes longer for Fabi in her calmer new neighborhood?",
+          options: [
+            "Buying fruit at the local market",
+            "Finding a quiet desk by the window",
+            "Walking to the small church plaza",
+            "Commuting downtown to television studios"
+          ],
+          answer: 3,
+          explanation: "El texto señala que el centro está más cerca de los estudios de televisión, por lo que viajar ('commuting') desde su nuevo barrio toma veinte minutos más."
+        },
+        {
+          q: "Complete the sentence: 'A small paper notebook is more ___ than a heavy laptop during a street interview.'",
+          options: ["convenient", "crowded", "highway", "noisy"],
+          answer: 0,
+          explanation: "'Convenient' significa práctico o conveniente; como tiene tres sílabas, forma el comparativo como 'more convenient than'."
+        },
+        {
+          q: "You are comparing two places to record audio at work. Choose the correct sentence:",
+          options: [
+            "The parish library is more quieter than the subway station.",
+            "The parish library is quietter that the subway station.",
+            "The parish library is quieter than the subway station.",
+            "The parish library is more quiet as the subway station."
+          ],
+          answer: 2,
+          explanation: "El comparativo correcto es 'quieter than' (nunca se mezcla 'more' con '-er', y siempre se usa 'than' para comparar desigualdad)."
         }
       ]
     },
@@ -401,6 +546,39 @@ window.PHASE_3 = [
           ],
           answer: 1,
           explanation: "A 'trade-off' means accepting a disadvantage in one dimension (e.g., complexity) to gain an advantage in another (e.g., scalability)."
+        },
+        {
+          q: "In 'Evaluating Tech Stacks and Human Pace', why might a senior engineer hesitate to adopt a sleek, cutting-edge JavaScript library for financial transactions?",
+          options: [
+            "Because its ecosystem may be nowhere near as stable as a battle-tested backend framework",
+            "Because senior engineers refuse to learn modern syntax",
+            "Because older frameworks always use zero server memory",
+            "Because financial transactions do not care about server latency"
+          ],
+          answer: 0,
+          explanation: "The reading contrasts superficial sleekness with operational stability, noting a new library's ecosystem can be 'nowhere near as stable' for mission-critical workloads."
+        },
+        {
+          q: "Complete the benchmark report: 'In concurrent read queries, the indexed PostgreSQL cluster outperformed our legacy setup ___.'",
+          options: [
+            "nowhere near as",
+            "trade-off",
+            "settling for less",
+            "by a wide margin"
+          ],
+          answer: 3,
+          explanation: "'By a wide margin' is an idiomatic adverbial phrase meaning by a large, decisive difference."
+        },
+        {
+          q: "Select the sentence that uses C1 comparative degree modifiers with grammatical precision:",
+          options: [
+            "Option A is substantially more resilient under peak load, while consuming only marginally more RAM than Option B.",
+            "Option A is marginally resilient than Option B, and far more faster under peak load.",
+            "Option A is nowhere near as costlier than Option B by a wide margin.",
+            "Option A is substantially better as Option B, though slightly more cheap."
+          ],
+          answer: 0,
+          explanation: "'Substantially more resilient' (large difference) and 'only marginally more RAM' (tiny trade-off) exemplify precise C1 technical evaluation."
         }
       ]
     }
@@ -477,6 +655,34 @@ window.PHASE_3 = [
           options: ["the kindest", "kinder", "most kindest", "the more kind"],
           answer: 0,
           explanation: "'Kind' is a one-syllable adjective, so its superlative is 'the kindest'."
+        },
+        {
+          q: "In 'The Best Story of the Semester', why did some of Fabi's classmates choose celebrity gossip or sports rumors?",
+          options: [
+            "Because the professor ordered everyone to write about sports",
+            "Because those stories were the most inspiring in the neighborhood",
+            "Because those topics were the easiest to find online",
+            "Because celebrity interviews required visiting a soup kitchen"
+          ],
+          answer: 2,
+          explanation: "La lectura dice que algunos compañeros eligieron chismes de celebridades o rumores deportivos porque eran los temas más fáciles ('the easiest') de encontrar en internet."
+        },
+        {
+          q: "Choose the best vocabulary expression: 'Short, honest sentences create ___ news reports for radio listeners.'",
+          options: ["gossip", "the clearest", "rumors", "crowded"],
+          answer: 1,
+          explanation: "'The clearest' significa 'los más claros', el superlativo del adjetivo corto 'clear'."
+        },
+        {
+          q: "How do you express a superlative opinion correctly during an editorial meeting?",
+          options: [
+            "This community profile is most inspiring story of the month.",
+            "This community profile is the more inspiring story of the month.",
+            "This community profile is the inspiringest story of the month.",
+            "This community profile is the most inspiring story of the month."
+          ],
+          answer: 3,
+          explanation: "Con adjetivos largos como 'inspiring', el superlativo siempre lleva 'the most + adjetivo' ('the most inspiring')."
         }
       ]
     },
@@ -528,6 +734,34 @@ window.PHASE_3 = [
           options: ["marginally", "hands down", "on the fence", "in hindsight"],
           answer: 1,
           explanation: "'Hands down' means easily, decisively, and without doubt."
+        },
+        {
+          q: "According to 'Choosing Excellence Over Comfort', which engineers earn the deepest respect on software teams in hindsight?",
+          options: [
+            "Lone geniuses who hoard tribal knowledge so nobody can replace them",
+            "Developers who skip code reviews and accessibility rules to close Friday tickets faster",
+            "Humble, generous problem-solvers who document thoroughly, admit mistakes promptly, and elevate teammates",
+            "Engineers who avoid teamwork projects altogether"
+          ],
+          answer: 2,
+          explanation: "The essay contrasts short-term shortcut-takers and lone geniuses with humble, generous engineers whose integrity elevates everyone around them."
+        },
+        {
+          q: "Complete the endorsement: 'Their open-source security guide remains the industry ___ for clarity and thoroughness.'",
+          options: ["shortcut", "hindsight", "comfort", "benchmark"],
+          answer: 3,
+          explanation: "A 'benchmark' is a standard or point of reference against which excellence is measured."
+        },
+        {
+          q: "Choose the C1 peer-review sentence that reinforces a superlative idiomatically without grammatical error:",
+          options: [
+            "Elena's mentorship stands out as by far the most impactful contribution to our engineering culture this year.",
+            "Elena's mentorship stands out as hands down more impactful contribution of all.",
+            "Elena's debugging rigor is second to none best than every other developer.",
+            "That was by far one of the most clearest post-mortems I've ever read."
+          ],
+          answer: 0,
+          explanation: "'Stands out as by far the most impactful contribution' pairs the phrasal verb 'stand out' with the superlative intensifier 'by far' cleanly."
         }
       ]
     }
@@ -609,6 +843,34 @@ window.PHASE_3 = [
           options: ["deadline", "headline", "schedule", "glossary"],
           answer: 1,
           explanation: "A 'headline' is the title printed at the top of a news story."
+        },
+        {
+          q: "In 'Inside an Afternoon Newsroom', what golden rule does Fabi remember when the 6:00 p.m. deadline is near?",
+          options: [
+            "Longer headlines always sell more newspapers",
+            "Photos are more important than accurate names",
+            "Speed is good, but truth is better",
+            "Never ask an editor to check your draft"
+          ],
+          answer: 2,
+          explanation: "Incluso con poco tiempo, Fabi recuerda la regla de oro de su profesor de ética: la rapidez es buena, pero la verdad es mejor ('speed is good, but truth is better')."
+        },
+        {
+          q: "Complete the workplace sentence: 'Strong ___ between reporters and editors helps the paper go out on time without mistakes.'",
+          options: ["exaggeration", "rumor", "burnout", "teamwork"],
+          answer: 3,
+          explanation: "'Teamwork' significa trabajo en equipo, clave para cumplir los cierres de edición con calidad."
+        },
+        {
+          q: "Which sentence correctly uses Present Simple with a time clause to describe how you handle work pressure?",
+          options: [
+            "When a deadline arrives, I take a breath and check every date twice.",
+            "When a deadline arriving, I am check every date twice.",
+            "When arrives a deadline, I checking every date twice.",
+            "I check every date twice when a deadline will arrives."
+          ],
+          answer: 0,
+          explanation: "En cláusulas de tiempo para hábitos profesionales ('When a deadline arrives...'), ambas partes usan Present Simple con sujeto + verbo conjugado."
         }
       ]
     },
@@ -665,6 +927,34 @@ window.PHASE_3 = [
           ],
           answer: 2,
           explanation: "'Streamline' means removing unnecessary friction or steps to improve efficiency."
+        },
+        {
+          q: "According to 'Sustainable Sprints and Human-Centered Engineering', what happens when chronic 'crunch time' goes unchecked?",
+          options: [
+            "Code quality automatically improves under constant pressure",
+            "Steep learning curves disappear overnight",
+            "Developers require zero automated deployment tools",
+            "Cognitive fatigue erodes code quality, introduces subtle security bugs, and leads to team burnout"
+          ],
+          answer: 3,
+          explanation: "The reading notes that relentless tight deadlines accumulate cognitive fatigue, degrading software quality/security and causing burnout."
+        },
+        {
+          q: "Fill in the retrospective note: 'Sustainable sprint pacing and realistic scope boundaries protect engineers from chronic ___.'",
+          options: ["burnout", "templates", "stand-ups", "checklists"],
+          answer: 0,
+          explanation: "'Burnout' is physical and mental exhaustion caused by prolonged, unsustainable workplace stress."
+        },
+        {
+          q: "Select the sentence that combines 'due to' and a 'thereby + -ing' result clause accurately in B2+/C1 register:",
+          options: [
+            "Due to we had a tight deadline, we automated linting, thereby saved three hours.",
+            "Due to a tight deadline, we automated schema validation, thereby eliminating manual review bottlenecks.",
+            "Due to a tight deadline, thereby automating schema validation eliminated bottlenecks.",
+            "We automated schema validation due to tight deadline occurs, thereby to eliminate bottlenecks."
+          ],
+          answer: 1,
+          explanation: "'Due to' must be followed by a noun phrase ('a tight deadline'), and 'thereby' takes a present participle clause ('thereby eliminating...')."
         }
       ]
     }
@@ -751,6 +1041,34 @@ window.PHASE_3 = [
           ],
           answer: 1,
           explanation: "Pope Francis highlighted 'wisdom of the heart' in his message on AI and social communications."
+        },
+        {
+          q: "According to both today's dialogue and 'Can Robots Write the News?', what serious error can AI tools sometimes make?",
+          options: [
+            "They walk too slowly through rural neighborhoods",
+            "They feel too much human sadness during interviews",
+            "They refuse to check spelling or sports scores",
+            "They invent false facts and details that never happened"
+          ],
+          answer: 3,
+          explanation: "Tanto Ana en el diálogo ('hallucinate false details') como la lectura ('invent false facts') advierten que la IA puede inventar datos falsos."
+        },
+        {
+          q: "Complete the sentence with the right vocabulary word: 'Smart software is a useful tool, but machines can never ___ honest journalists who care about people.'",
+          options: ["replace", "translate", "organize", "print"],
+          answer: 0,
+          explanation: "'Replace' significa reemplazar o sustituir; una máquina nunca puede reemplazar el corazón y la conciencia humana."
+        },
+        {
+          q: "In an editorial meeting about AI, which response uses 'can' and 'cannot' accurately?",
+          options: [
+            "AI can translates fast, but it cannot to verify human truth.",
+            "AI cans translate fast, although it not can feel empathy.",
+            "AI can translate fast, but it cannot verify human truth with compassion.",
+            "Can AI translates fast? Yes, but cannot empathy."
+          ],
+          answer: 2,
+          explanation: "Después de 'can' y 'cannot' el verbo principal siempre va en forma base sin 'to' y sin '-s' ('can translate', 'cannot verify')."
         }
       ]
     },
@@ -807,6 +1125,39 @@ window.PHASE_3 = [
           ],
           answer: 1,
           explanation: "'Guardrails' are protective constraints, audits, and policies designed to prevent harmful or false AI outputs."
+        },
+        {
+          q: "In 'Algor-Ethics: Where Silicon Valley Meets Catholic Social Teaching', what danger arises when technical brilliance is divorced from 'wisdom of the heart'?",
+          options: [
+            "Human beings are reduced to mere data points to be monetized",
+            "Large language models lose their ability to synthesize boilerplate code",
+            "Newsrooms spend too much time verifying primary sources",
+            "Open-source compilers stop running on cloud servers"
+          ],
+          answer: 0,
+          explanation: "Echoing Pope Francis, the text warns that technical capability detached from moral wisdom reduces people to monetizable data points."
+        },
+        {
+          q: "Complete the ethics audit note: 'When models are trained on uncurated historical datasets, they can inadvertently ___ against underrepresented groups.'",
+          options: [
+            "outsource judgment",
+            "safeguard dignity",
+            "amplify bias",
+            "weave together"
+          ],
+          answer: 2,
+          explanation: "'Amplify bias' is a standard AI-ethics collocation describing how algorithms magnify existing prejudices present in training data."
+        },
+        {
+          q: "Select the sentence that pairs C1 impersonal passive voice with an ethical modal verb accurately:",
+          options: [
+            "Training pipelines are often obscured by proprietary vendors, yet moral accountability must never be outsourced to an algorithm.",
+            "Training pipelines often obscured proprietary vendors, so accountability must never outsourced to algorithms.",
+            "Algorithms are training on historical datasets, whereas accountability cannot outsourcing.",
+            "Proprietary datasets are be audited, must safeguarding human dignity."
+          ],
+          answer: 0,
+          explanation: "'Are often obscured' (present passive) paired with 'must never be outsourced' (modal passive) exemplifies formal C1 analytical prose."
         }
       ]
     }
@@ -888,6 +1239,34 @@ window.PHASE_3 = [
           options: ["more easy", "easiest", "easier", "easy than"],
           answer: 2,
           explanation: "Two-syllable adjectives ending in '-y' change '-y' to '-ier' in the comparative ('easier than')."
+        },
+        {
+          q: "According to today's dialogue and 'Project Charter: Luz & Voz', what is the total starting budget for the sisters' digital magazine?",
+          options: [
+            "Over five thousand dollars a month",
+            "Exactly five hundred dollars for television cameras",
+            "Zero dollars because domains are illegal",
+            "Under twenty dollars total (about twelve dollars a year for the domain)"
+          ],
+          answer: 3,
+          explanation: "En el diálogo Ana explica que el dominio cuesta unos 12 dólares al año, y la lectura confirma que el presupuesto total es menor a 20 dólares."
+        },
+        {
+          q: "Complete the project-planning sentence: 'Let's agree on a clear ___ so we publish our first issue in four weeks.'",
+          options: ["timeline", "microphone", "audience", "gossip"],
+          answer: 0,
+          explanation: "'Timeline' significa cronograma o calendario de fechas clave en un proyecto."
+        },
+        {
+          q: "During your project role-play, which sentence combines a future hope and a comparative correctly?",
+          options: [
+            "I'd like recording audio stories because mobile pages are convenienter than desktops.",
+            "I hope to record short audio interviews because mobile pages are more convenient than desktop-only sites.",
+            "I am going record interviews because phones are the most convenient than laptops.",
+            "I would like to records audio because mobile is more easy."
+          ],
+          answer: 1,
+          explanation: "'I hope to record' usa la estructura correcta de meta futura y 'more convenient than' forma adecuadamente el comparativo de un adjetivo largo."
         }
       ]
     },
@@ -944,6 +1323,39 @@ window.PHASE_3 = [
           ],
           answer: 0,
           explanation: "Option A accurately pairs 'nowhere near as + adj' with 'in the pipeline'."
+        },
+        {
+          q: "In 'Bridging Engineering and Editorial Vision', when do pitfalls typically arise between software developers and creative partners?",
+          options: [
+            "Whenever they agree on Phase 1 deliverables early",
+            "Whenever static websites load faster on mobile devices",
+            "When technologists drown creative partners in obscure jargon instead of explaining trade-offs transparently",
+            "When journalists guard factual rigor and narrative warmth"
+          ],
+          answer: 2,
+          explanation: "The reading points out that collaboration falters when engineers use opaque jargon rather than framing architectural trade-offs around shared goals like budget and speed."
+        },
+        {
+          q: "Complete the architecture pitch: '___, decoupling the Markdown content repository from the frontend makes our magazine far easier to maintain.'",
+          options: [
+            "In hindsight of",
+            "Hands down to",
+            "By a wide margin of",
+            "From a technical standpoint"
+          ],
+          answer: 3,
+          explanation: "'From a technical standpoint' is a crisp C1 discourse marker used to introduce an engineering perspective in cross-functional meetings."
+        },
+        {
+          q: "Which project-kickoff statement best demonstrates B2+/C1 register for scoping Phase 1 vs. Phase 2?",
+          options: [
+            "Our clickable prototype is slated for review this Sunday, providing a scalable foundation while keeping interactive search in the pipeline for Version 2.",
+            "Our scalable prototype is bound for review last Sunday, and interactive search is about to pipeline in Version 2.",
+            "From a technical standpoint, our deliverables is nowhere near expensive than building a custom database.",
+            "We aspire launching a prototype this Sunday, thereby scalable deliverables."
+          ],
+          answer: 0,
+          explanation: "Option A integrates 'slated for', 'scalable foundation', and 'in the pipeline' with clean participial subordination."
         }
       ]
     }
@@ -1020,6 +1432,34 @@ window.PHASE_3 = [
           ],
           answer: 0,
           explanation: "Good financial stewardship means managing resources thoughtfully and avoiding waste."
+        },
+        {
+          q: "In 'The Envelope Notebook Method', what does Fabi separate the first ten percent of her monthly income for?",
+          options: [
+            "Buying delivery snacks every evening",
+            "Paying for three movie-streaming subscriptions",
+            "Purchasing an expensive studio mixer on credit",
+            "Helping her family and supporting the parish food pantry"
+          ],
+          answer: 3,
+          explanation: "La lectura cuenta que primero separa el diez por ciento para ayudar a su familia y apoyar la despensa solidaria de la parroquia ('parish food pantry')."
+        },
+        {
+          q: "Choose the correct vocabulary word: 'Good stewardship means avoiding waste and being ___ with neighbors in need.'",
+          options: ["crowded", "noisy", "generous", "expensive"],
+          answer: 2,
+          explanation: "'Generous' (generoso/a) describe la actitud de compartir con alegría lo que tenemos."
+        },
+        {
+          q: "Which sentence uses 'save for', 'spend on', and 'afford to' with ZERO grammar mistakes?",
+          options: [
+            "I save for a microphone, so I don't spend money in snacks I cannot afford buying.",
+            "I save for a good microphone, so I don't spend money on things I cannot afford to buy.",
+            "I save to a microphone, and I afford buy books.",
+            "I am saving on a microphone because I spend for bus tickets."
+          ],
+          answer: 1,
+          explanation: "Las combinaciones correctas en inglés son: 'save FOR + meta', 'spend money ON + algo' y 'afford TO + verbo base'."
         }
       ]
     },
@@ -1076,6 +1516,39 @@ window.PHASE_3 = [
           ],
           answer: 1,
           explanation: "'Lifestyle creep' happens when former luxuries quietly become perceived necessities whenever income grows."
+        },
+        {
+          q: "According to 'Digital Minimalism and Christian Stewardship', how is modern consumer software engineered to encourage overspending?",
+          options: [
+            "By forcing users to mail paper checks for every online purchase",
+            "By warning shoppers whenever their monthly savings stagnate",
+            "Through frictionless checkouts, recurring micro-subscriptions, and targeted upgrade nudges",
+            "By blocking hardware ads during working hours"
+          ],
+          answer: 2,
+          explanation: "The passage explains that one-click checkouts, micro-subscriptions, and targeted ads remove friction so users splurge on unneeded upgrades."
+        },
+        {
+          q: "Complete the reflection: 'Viewed through the lens of Christian ___, our time, technical skills, and income are gifts entrusted to serve the common good.'",
+          options: [
+            "lifestyle creep",
+            "checkout",
+            "urgency",
+            "stewardship"
+          ],
+          answer: 3,
+          explanation: "'Stewardship' is the responsible, generous management of resources and talents entrusted to one's care."
+        },
+        {
+          q: "Select the sentence that uses a contrastive 'while / whereas' clause with C1 precision and parallel structure:",
+          options: [
+            "While continuing education is undeniably a worthwhile investment, splurging on annual smartphone upgrades rarely improves day-to-day productivity.",
+            "Whereas continuing education is a worthwhile investment; however, splurging in smartphones rarely pays off.",
+            "Continuing education is worthwhile, while to splurge on gadgets making ends meet harder.",
+            "While splurged on micro-subscriptions, ergonomic gear is whereas a worthwhile investment."
+          ],
+          answer: 0,
+          explanation: "'While [Clause A], [Clause B]' contrasts two parallel clauses cleanly without redundant connectors like 'however' in the same sentence."
         }
       ]
     }
@@ -1162,6 +1635,34 @@ window.PHASE_3 = [
           ],
           answer: 1,
           explanation: "'Screen time' is the total duration spent using devices with screens."
+        },
+        {
+          q: "According to 'Carlo Acutis and Intentional Technology', how did Carlo use his computer and web skills?",
+          options: [
+            "He built an international website in many languages to document Eucharistic miracles",
+            "He spent twelve hours a day scrolling social media aimlessly",
+            "He told young people never to touch a computer or smartphone",
+            "He worked as a commercial bank programmer in New York"
+          ],
+          answer: 0,
+          explanation: "La lectura destaca que Carlo Acutis usó sus habilidades de programación para crear un sitio web internacional sobre los milagros eucarísticos."
+        },
+        {
+          q: "Complete the sentence: 'When Fabi gets a story idea on the bus, she records a quick ___ on her phone.'",
+          options: ["screen time", "miracle", "voice memo", "charger"],
+          answer: 2,
+          explanation: "'Voice memo' significa nota de voz, muy útil para periodistas cuando quieren guardar una idea rápida."
+        },
+        {
+          q: "Choose the sentence that correctly explains WHY a journalist uses a tool (Infinitive of Purpose):",
+          options: [
+            "She puts her phone in another room for focus on her draft.",
+            "She puts her phone in another room for focusing on her draft.",
+            "She puts her phone in another room to focusing on her draft.",
+            "She puts her phone in another room to focus on her draft."
+          ],
+          answer: 3,
+          explanation: "El infinitivo de propósito ('para concentrarse') siempre se construye con 'to + verbo base' ('to focus'), nunca con 'for + verbo'."
         }
       ]
     },
@@ -1218,6 +1719,39 @@ window.PHASE_3 = [
           ],
           answer: 1,
           explanation: "The 'attention economy' treats human attention as a scarce commodity to be captured and monetized through ads and engagement loops."
+        },
+        {
+          q: "In 'Designing Beyond the Attention Economy', what concrete UX practices characterize humane software?",
+          options: [
+            "Calm defaults, transparent privacy settings, and tools that give users back their time",
+            "Infinite scroll paired with variable-reward notification loops",
+            "Autoplay feeds designed to fragment deep work and contemplation",
+            "Removing offline modes so users must stay permanently connected"
+          ],
+          answer: 0,
+          explanation: "The essay contrasts addictive variable-reward interfaces with humane design: calm defaults, transparent privacy, and respect for user focus."
+        },
+        {
+          q: "Complete the product review: 'Starting the morning with offline scripture readings before opening Slack notifications has been a total ___ for my mental clarity.'",
+          options: [
+            "autoplay loop",
+            "boilerplate",
+            "variable reward",
+            "game-changer"
+          ],
+          answer: 3,
+          explanation: "A 'game-changer' is a habit, tool, or innovation that transforms an experience or outcome dramatically for the better."
+        },
+        {
+          q: "Select the B2+/C1 sentence that evaluates everyday technology using a participial modifier and balanced register:",
+          options: [
+            "Engineered for seamless cloud synchronization, modern collaboration suites are a game-changer for remote teams, yet they become a double-edged sword without notification boundaries.",
+            "Engineering for seamless sync, modern apps is a double-edged sword because game-changer.",
+            "Seamless cloud sync is a double-edged sword, thereby game-changing attention economy.",
+            "Having seamless synchronized, Slacksteals focus unless attention economy."
+          ],
+          answer: 0,
+          explanation: "'Engineered for seamless cloud synchronization' is a well-anchored past participial modifier modifying 'modern collaboration suites', followed by a balanced concessive contrast."
         }
       ]
     }
@@ -1299,6 +1833,39 @@ window.PHASE_3 = [
           ],
           answer: 0,
           explanation: "St. Francis de Sales (1567–1622) was named patron saint of journalists and writers for his clear, charitable writing."
+        },
+        {
+          q: "In today's dialogue, why does Ana advise Fabi NOT to memorize full paragraphs for her bilingual panel?",
+          options: [
+            "Because reading in English is not allowed at conferences",
+            "Because audiences dislike prepared hosts",
+            "Because memorized paragraphs can sound stiff, whereas short bullet points sound natural",
+            "Because Fabi does not have index cards"
+          ],
+          answer: 2,
+          explanation: "Ana le explica que memorizar párrafos enteros puede sonar rígido ('stiff') y le sugiere usar puntos clave breves ('short bullet points')."
+        },
+        {
+          q: "Complete the encouraging tip: 'Right before your radio microphone goes live, ___ and smile warmly.'",
+          options: [
+            "memorize paragraphs",
+            "worry a lot",
+            "shout loudly",
+            "take a deep breath"
+          ],
+          answer: 3,
+          explanation: "'Take a deep breath' significa respirar profundo para calmar los nervios antes de hablar en público."
+        },
+        {
+          q: "A junior reporter feels anxious about her accent. Choose the best advice using 'shouldn't':",
+          options: [
+            "You shouldn't worry if your accent isn't perfect—clarity and kindness matter most.",
+            "You shouldn't to worry if your accent isn't perfect.",
+            "You don't should worry about your accent.",
+            "Why don't you shouldn't worry about your accent?"
+          ],
+          answer: 0,
+          explanation: "Para aconsejar qué evitar, usamos 'You shouldn't + verbo base' ('You shouldn't worry...'), nunca 'shouldn't to' ni 'don't should'."
         }
       ]
     },
@@ -1355,6 +1922,39 @@ window.PHASE_3 = [
           ],
           answer: 1,
           explanation: "Tactful phrasing maintains rigorous technical standards while encouraging ownership rather than defensiveness."
+        },
+        {
+          q: "How does 'The Art of Humane Code Reviews and Mentoring' apply St. Francis de Sales's 'spoonful of honey' wisdom to software teams?",
+          options: [
+            "Engineers should approve buggy pull requests without commenting",
+            "Managers should avoid setting acceptance criteria before refactoring",
+            "Junior developers never need integration tests",
+            "Empathetic, question-based feedback invites curiosity and ownership far better than blunt commands"
+          ],
+          answer: 3,
+          explanation: "Just as honey attracts more hearts than vinegar, respectful mentoring questions ('Have you considered...?') uphold high standards without triggering defensiveness."
+        },
+        {
+          q: "Complete the mentoring reflection: 'Even accomplished developers wrestle with ___ when stepping into a staff-engineer or public-speaking role.'",
+          options: [
+            "imposter syndrome",
+            "helper functions",
+            "acceptance criteria",
+            "pull requests"
+          ],
+          answer: 0,
+          explanation: "'Imposter syndrome' is the internal doubt that one's competence is undeserved despite clear evidence of skill."
+        },
+        {
+          q: "Which rewrite best transforms the blunt PR comment 'Fix this slow query!' into diplomatic B2+/C1 mentoring register?",
+          options: [
+            "Have you considered to index this column? If I was in your shoes, I fix it.",
+            "It might be worth indexing `user_id` here—have you considered checking the query execution plan for full-table scans?",
+            "You should fixing this query because it might be worth to optimize.",
+            "If I were in your shoes, I'd refactored this slow query yesterday."
+          ],
+          answer: 1,
+          explanation: "Option B pairs 'It might be worth + -ing' ('indexing') and 'have you considered + -ing' ('checking') tactfully while pointing to concrete technical evidence."
         }
       ]
     }
@@ -1436,6 +2036,34 @@ window.PHASE_3 = [
           options: ["On", "In", "At", "For"],
           answer: 1,
           explanation: "The standard prepositional phrase is 'In my opinion'."
+        },
+        {
+          q: "In today's dialogue, why does Fabi believe Sunday printed newspapers will survive?",
+          options: [
+            "Because Sunday print editions help families and older readers read slowly without distractions",
+            "Because printing paper and delivery trucks are becoming completely free",
+            "Because nobody under forty owns a smartphone anymore",
+            "Because digital news websites are closing next month"
+          ],
+          answer: 0,
+          explanation: "Fabi explica en el diálogo que las ediciones impresas dominicales ayudan a leer con calma y sin distracciones, especialmente en familia."
+        },
+        {
+          q: "Complete the journalism sentence: 'When covering a community debate, an honest reporter listens carefully to every ___.'",
+          options: ["shouting", "luxury", "delivery", "point of view"],
+          answer: 3,
+          explanation: "'Point of view' significa punto de vista o perspectiva; escuchar cada postura con respeto es esencial en el periodismo."
+        },
+        {
+          q: "During an editorial meeting, a colleague says long articles are useless. Choose the most respectful A2 response:",
+          options: [
+            "You are wrong! Short videos are terrible for journalism.",
+            "I am agree that videos are fast, but you don't know news.",
+            "I agree that short videos attract viewers, although I see it differently about long articles because deep stories build real understanding.",
+            "In on my opinion, we never listen to your idea."
+          ],
+          answer: 2,
+          explanation: "Primero validamos un punto verdadero ('I agree that...') y luego discrepamos con amabilidad y una razón clara ('although I see it differently... because...')."
         }
       ]
     },
@@ -1492,6 +2120,39 @@ window.PHASE_3 = [
           ],
           answer: 1,
           explanation: "Option B uses 'Fair point on...; that said,...' idiomatically and persuasively."
+        },
+        {
+          q: "In 'Disagreeing Without Being Disagreeable in Tech', what delicate balance does the idiom 'thread that needle' describe?",
+          options: [
+            "Writing multi-threaded C++ code without using mutex locks",
+            "Avoiding all architectural debates so meetings end in five minutes",
+            "Speaking up with objective evidence without either shutting colleagues down bluntly or staying timidly silent",
+            "Letting flawed assumptions reach production so teammates learn the hard way"
+          ],
+          answer: 2,
+          explanation: "'Threading that needle' refers to navigating deftly between blunt dismissal (which kills trust) and passive silence (which ships design flaws)."
+        },
+        {
+          q: "Complete the technical trade-off statement: 'Serverless functions eliminate idle compute costs; ___, cold-start latency may degrade our real-time checkout flow.'",
+          options: [
+            "that said",
+            "in essentials",
+            "unchallenged",
+            "I am agree"
+          ],
+          answer: 0,
+          explanation: "'That said' (or 'that being said') is an idiomatic C1 discourse pivot introducing an important qualification after a true statement."
+        },
+        {
+          q: "Which Slack reply best executes the 3-step diplomatic pushback cushion (Validate -> Pivot -> Evidence-based counterproposal)?",
+          options: [
+            "Skipping QA tests is reckless, so I refuse to deploy your branch on Friday.",
+            "That said, I see where you're coming from, so let's skip all automated tests.",
+            "Fair point, though I am agree that shipping two days early is impossible.",
+            "I see where you're coming from on hitting Friday's demo; that said, bypassing integration tests risks payment regressions—what if we ship the core flow tomorrow and flag beta features?"
+          ],
+          answer: 3,
+          explanation: "Option D validates the stakeholder's goal ('I see where you're coming from...'), pivots cleanly ('that said,...'), and offers a constructive alternative."
         }
       ]
     }
@@ -1573,6 +2234,34 @@ window.PHASE_3 = [
           options: ["would had", "will", "am", "going"],
           answer: 1,
           explanation: "'Will + base verb' (or 'can + base verb') completes a real First Conditional result."
+        },
+        {
+          q: "According to 'Always Carry a Plan B', what will Fabi do if traffic is heavy on the main avenue?",
+          options: [
+            "Cancel the interview and stay home",
+            "Wait on the highway for three hours",
+            "Ask her guest to walk across the city",
+            "Take the metro instead so she arrives on time"
+          ],
+          answer: 3,
+          explanation: "La lectura dice que si hay mucho tráfico en la avenida principal, Fabi tomará el metro para llegar puntual ('arrive on time')."
+        },
+        {
+          q: "Choose the best vocabulary word: 'If we stay ___ with twenty minutes of practice every day, our English will grow steadily.'",
+          options: ["noisy", "heavy", "consistent", "indoors"],
+          answer: 2,
+          explanation: "'Consistent' significa constante o perseverante en un hábito diario."
+        },
+        {
+          q: "Your co-host worries about rain before Saturday's outdoor plaza interview. Choose the best First Conditional response:",
+          options: [
+            "If it rains on Saturday, we can record inside the quiet parish hall.",
+            "If it will rain on Saturday, we record inside the parish hall.",
+            "If it rains on Saturday, we would recorded inside the hall.",
+            "If it raining on Saturday, we will to move indoors."
+          ],
+          answer: 0,
+          explanation: "En el First Conditional usamos Present Simple después de 'if' ('If it rains') y 'will' o 'can + verbo base' en el resultado ('we can record')."
         }
       ]
     },
@@ -1629,6 +2318,39 @@ window.PHASE_3 = [
           ],
           answer: 1,
           explanation: "'Provided that' (or 'providing that') introduces a necessary stipulation or condition ('siempre y cuando')."
+        },
+        {
+          q: "In 'Risk Modeling, Post-Mortems, and Grace Under Pressure', how do healthy engineering cultures respond after a production outage?",
+          options: [
+            "They hunt for a convenient scapegoat to blame publicly",
+            "They delete staging environments to save cloud costs",
+            "They examine systemic causes with intellectual humility rather than treating mistakes as personal attacks",
+            "They forbid developers from writing retrospective conditionals"
+          ],
+          answer: 2,
+          explanation: "The passage contrasts immature scapegoating with blame-free post-mortems that analyze systemic gaps (like staging data parity) constructively."
+        },
+        {
+          q: "Complete the deployment checklist item: 'Every database schema migration must include an automated rollback ___ in case write latency spikes.'",
+          options: [
+            "scapegoat",
+            "retrospect",
+            "holiday sale",
+            "contingency"
+          ],
+          answer: 3,
+          explanation: "A 'contingency' is a prepared provision or fallback plan for an unforeseen event or technical failure."
+        },
+        {
+          q: "Select the formal C1 inverted Third Conditional suitable for a written engineering post-mortem:",
+          options: [
+            "Would our staging cluster mirror production traffic, we had caught the memory leak early.",
+            "Unless we had mirrored production traffic, we caught the memory leak yesterday.",
+            "Had our staging cluster mirrored real production traffic volumes, we would have caught that memory leak prior to launch.",
+            "Provided that we had mirrored traffic last month, we will catch the leak yesterday."
+          ],
+          answer: 2,
+          explanation: "In C1 formal prose, 'If our staging cluster had mirrored...' can be inverted to 'Had our staging cluster mirrored..., we would have caught...'."
         }
       ]
     }
@@ -1715,6 +2437,34 @@ window.PHASE_3 = [
           ],
           answer: 0,
           explanation: "'Integrity' is steadfast adherence to honesty, truth, and moral principles."
+        },
+        {
+          q: "In 'Clicks or Conscience? A Newsroom Dilemma', whom did Clara call to check whether the rumor about the principal was true?",
+          options: [
+            "Two celebrity bloggers on social media",
+            "A rival website editor",
+            "The school and the police desk",
+            "Nobody—she just waited quietly at her desk"
+          ],
+          answer: 2,
+          explanation: "La lectura indica que Clara llamó a la escuela y a la oficina de policía ('the school and the police desk') y comprobó que el rumor era totalmente falso."
+        },
+        {
+          q: "Complete the sentence with the right vocabulary word: 'Publishing a false story online can seriously hurt an innocent family's ___.'",
+          options: ["schedule", "clicks", "keyboard", "reputation"],
+          answer: 3,
+          explanation: "'Reputation' significa reputación o buen nombre, algo que el periodismo ético siempre debe proteger."
+        },
+        {
+          q: "An editor asks you to post an unverified rumor immediately. Choose the best professional response using 'instead of' and 'should':",
+          options: [
+            "Instead of posting an unverified rumor now, we should call two official sources first because truth protects our readers.",
+            "Instead of post a rumor, we should to call two sources.",
+            "Instead posting rumors, we are should verify first.",
+            "We should posting it fast instead of to verify."
+          ],
+          answer: 0,
+          explanation: "'Instead of + verbo con -ing' ('Instead of posting') seguido de 'we should + verbo base' ('we should call') y 'because' expresa una postura ética clara y profesional."
         }
       ]
     },
@@ -1771,6 +2521,39 @@ window.PHASE_3 = [
           ],
           answer: 1,
           explanation: "'Cut corners' always carries a negative connotation of sacrificing safety, quality, or ethics for speed/cost."
+        },
+        {
+          q: "According to 'Fidelity in Small Lines of Code', what does quiet moral courage usually look like in a software company?",
+          options: [
+            "Documenting risks transparently in writing and proposing an honest user-flow alternative",
+            "Staging a loud theatrical confrontation during a client demo",
+            "Concealing edge-case bugs until after the quarterly contract is signed",
+            "Treating personal conscience as part of the employer's intellectual property"
+          ],
+          answer: 0,
+          explanation: "The essay emphasizes calm fidelity: documenting risks transparently, offering ethical UX alternatives, and guarding one's conscience."
+        },
+        {
+          q: "Complete the case-study sentence: 'When pressured to hide a billing dark pattern, the UX lead politely ___ and presented a clear opt-in design.'",
+          options: [
+            "cut corners",
+            "concealed optics",
+            "stood her ground",
+            "leaked rumors"
+          ],
+          answer: 2,
+          explanation: "'Stood her ground' (from 'stand one's ground') means holding firm to ethical or technical principles under pressure."
+        },
+        {
+          q: "Select the sentence that uses C1 past modals ('must have' / 'should have') with exact logical and ethical precision:",
+          options: [
+            "Whoever hardcoded those API keys must had cut corners, so leadership should disclosed the breach earlier.",
+            "Internal logs prove the vendor must have detected the breach in May; ethically, they should have been transparent with affected users immediately.",
+            "The vendor should have detect the leak in May, and hackers must to have exploited an unpatched endpoint.",
+            "Management could had been transparent, whereas engineers must have standing their ground tomorrow."
+          ],
+          answer: 1,
+          explanation: "'Must have detected' expresses evidence-based deduction about a past event, while 'should have been transparent' evaluates unfulfilled moral obligation."
         }
       ]
     }
@@ -1857,6 +2640,34 @@ window.PHASE_3 = [
           ],
           answer: 1,
           explanation: "'Welcome to the show! Thanks so much for joining us today' is natural, warm broadcast English."
+        },
+        {
+          q: "According to 'Secrets of a Memorable Radio Interview', what is even more important than reading your prepared question list during a live recording?",
+          options: [
+            "Speaking louder than the guest at all times",
+            "Finishing all six questions in less than thirty seconds",
+            "Turning the interview into a strict police interrogation",
+            "Listening closely so you can react naturally and ask a short follow-up question"
+          ],
+          answer: 3,
+          explanation: "La lectura destaca que escuchar con atención durante la grabación es aún más importante que leer la lista, porque permite reaccionar con calidez y repreguntar."
+        },
+        {
+          q: "Complete the closing radio line: 'Thank you to all our ___ for tuning in to today's episode of Luz & Voz!'",
+          options: ["listeners", "headlines", "interrogations", "chargers"],
+          answer: 0,
+          explanation: "'Listeners' significa oyentes, la audiencia que escucha un programa de radio o pódcast."
+        },
+        {
+          q: "Your podcast guest just mentioned a tough coding deadline. Choose the smoothest journalist bridge + open follow-up question:",
+          options: [
+            "Did you finish? Yes or no?",
+            "Why you had a deadline?",
+            "That's fascinating! How do you and your team stay calm when a deadline feels tight?",
+            "Stop talking, next question is number four."
+          ],
+          answer: 2,
+          explanation: "'That's fascinating! How do you and your team stay calm...?' conecta con calidez y hace una pregunta abierta correcta con auxiliar 'do'."
         }
       ]
     },
@@ -1913,6 +2724,39 @@ window.PHASE_3 = [
           ],
           answer: 1,
           explanation: "'Hold someone back' means hindering, restraining, or preventing someone from progressing."
+        },
+        {
+          q: "In 'Speaking About Tech to a General Audience', why is sharing brief personal vulnerability (like overcoming imposter syndrome) effective on a podcast?",
+          options: [
+            "Because general listeners prefer hearing raw Kubernetes YAML files",
+            "Because hosts forbid guests from mentioning any technical successes",
+            "Because relatable human honesty builds far deeper audience trust than reciting an impressive résumé",
+            "Because it allows the guest to avoid answering the host's question"
+          ],
+          answer: 2,
+          explanation: "The reading notes that relatable everyday stories and honest vulnerability connect with general listeners far better than jargon or résumé-reciting."
+        },
+        {
+          q: "Complete the podcast soundbite: 'Frameworks become obsolete every few years, whereas a well-formed ___ guides your decisions across a lifetime.'",
+          options: [
+            "ethical compass",
+            "compiler flag",
+            "stand-up ticket",
+            "boilerplate"
+          ],
+          answer: 0,
+          explanation: "An 'ethical compass' is an internal moral framework that guides principled choices when technologies and pressures shift."
+        },
+        {
+          q: "A podcast host asks: 'Will AI replace junior developers?' Which opening best demonstrates C1 broadcast bridging and structured framing?",
+          options: [
+            "No, compilers flags and neural weights don't AST-parse production monoliths.",
+            "I am agree that juniors are scared, however maybe yes or no.",
+            "Hold me back a second while I recite my résumé.",
+            "That's a timely question—if we step back and look at the bigger picture, there are really two sides to that coin."
+          ],
+          answer: 3,
+          explanation: "Bridging warmly ('That's a timely question—if we step back and look at the bigger picture...') and signposting ('two sides to that coin') exemplifies poised C1 live-interview fluency."
         }
       ]
     }
@@ -1999,6 +2843,39 @@ window.PHASE_3 = [
           ],
           answer: 0,
           explanation: "'Are going to + base verb' expresses a decided future plan for 'Ana and I' ('we')."
+        },
+        {
+          q: "According to '45 Days of Growing Confidence', what important truth did Fabi discover about sharing opinions in English?",
+          options: [
+            "She must memorize dictionary words of six syllables before speaking",
+            "Only native speakers can host a six-question podcast interview",
+            "She doesn't need complicated words to share deep truth—clarity, an honest reason, a real example, and respect make her voice shine",
+            "Journalists should avoid giving examples when they speak"
+          ],
+          answer: 2,
+          explanation: "La lectura subraya que Fabi descubrió que no necesita palabras complicadas para expresar verdades profundas: una opinión clara, una razón honesta, un ejemplo real y respeto hacen brillar su voz."
+        },
+        {
+          q: "Complete the balanced opinion: 'Smartphones help us read breaking news quickly; ___, turning them off during dinner protects family conversation.'",
+          options: [
+            "for example of",
+            "confident",
+            "in opinion",
+            "on the other hand"
+          ],
+          answer: 3,
+          explanation: "'On the other hand' ('por otro lado') permite contrastar de forma equilibrada una ventaja con otro aspecto importante."
+        },
+        {
+          q: "Which 2-sentence mini-opinion follows Fabi's 'OREF' checkpoint formula cleanly with zero grammar errors?",
+          options: [
+            "In my opinion, studying in the morning is better than studying late at night because my mind feels fresher. For example, I remember new English words faster at 7:00 a.m., so students should protect their sleep.",
+            "In my opinion, morning study is more better that night because fresher. For example, students should to sleep early.",
+            "I am agree morning is best. On the other hand, for example to sleep.",
+            "If we will study in the morning, we are more confidentest than night."
+          ],
+          answer: 0,
+          explanation: "Incluye Opinión + comparativo ('better than') + Razón ('because...') + Ejemplo ('For example,...') + Consejo ('should protect') sin errores gramaticales."
         }
       ]
     },
@@ -2055,6 +2932,39 @@ window.PHASE_3 = [
           ],
           answer: 0,
           explanation: "Option A combines 'Granted,...; that said,...', an inverted 3rd/Mixed conditional ('had we cut corners..., rebuilding... would be... today'), 'guardrails', and 'nowhere near as + adj'."
+        },
+        {
+          q: "According to 'The Hallmark of an Articulate Mind: Gentleness and Rigor', what defines true C1 communicative maturity?",
+          options: [
+            "Memorizing obscure idioms to intimidate colleagues in polarized debates",
+            "Avoiding strong convictions whenever ethical governance is discussed",
+            "Holding complexity with clarity, humility, and conviction—pairing intellectual rigor with charitable grace",
+            "Replacing all human architectural reviews with automated scripts"
+          ],
+          answer: 2,
+          explanation: "Inspired by 1 Peter 3:15, the essay defines C1 mastery as combining nuanced intellectual rigor with gentleness, humility, and reverence."
+        },
+        {
+          q: "Complete the architectural trade-off argument: 'The minor latency overhead of end-to-end encryption ___ the catastrophic reputational cost of a user data breach.'",
+          options: [
+            "grants to",
+            "holds back on",
+            "splurges on",
+            "pales in comparison to"
+          ],
+          answer: 3,
+          explanation: "'Pale in comparison to' emphasizes that a minor drawback seems trivial when weighed against a much larger risk or priority."
+        },
+        {
+          q: "Which passage best executes the 4-move C1 debate synthesis (Concession -> Pivot/Counterweight -> Conditional Guardrail -> Principled Conclusion)?",
+          options: [
+            "On balance, fully remote teams fail, whereas granted hybrid is nowhere near good unless offices.",
+            "Granted, fully remote setups eliminate commuting; that said, junior mentorship can suffer without intentional touchpoints—so on balance, a flexible hybrid model works best, provided that deep-focus days remain meeting-free.",
+            "Granted that commuting is tiring, however hybrid pales to comparison unless we must have met.",
+            "Provided that we will work remotely, granted mentorship is second to none better."
+          ],
+          answer: 1,
+          explanation: "Option B moves smoothly through Concession ('Granted,...'), Diplomatic Counterweight ('that said,...'), Conclusion ('on balance,...'), and Prerequisite ('provided that...')."
         }
       ]
     }

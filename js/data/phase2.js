@@ -66,6 +66,29 @@ window.PHASE_2 = [
           options: ["last", "yesterday", "before", "ago"],
           answer: 3,
           explanation: "'Ago' se coloca después de una cantidad de tiempo ('three hours ago' = hace tres horas)."
+        },
+        {
+          q: "In Fabi's Sunday reading, where were she and Clara after morning Mass?",
+          options: [
+            "At a small bakery across from the square",
+            "At a noisy train station",
+            "Inside the radio newsroom",
+            "At a museum in Valencia"
+          ],
+          answer: 0,
+          explanation: "La lectura cuenta que después de la Misa matutina estuvieron en una pequeña panadería frente a la plaza ('at a small bakery across from the square')."
+        },
+        {
+          q: "Thankfully, our morning bus to the historic center was ___, so I arrived early for my interview.",
+          options: ["two days", "last night", "ago", "on time"],
+          answer: 3,
+          explanation: "'On time' significa puntual o a tiempo, una expresión esencial para viajes y coberturas."
+        },
+        {
+          q: "— Were the streets crowded at nine in the morning? — No, they ___. Everything was quiet.",
+          options: ["wasn't", "aren't", "weren't", "didn't"],
+          answer: 2,
+          explanation: "Como 'the streets' es plural ('they'), respondemos en pasado negativo con 'No, they weren't'."
         }
       ]
     },
@@ -107,6 +130,34 @@ window.PHASE_2 = [
           options: ["meanwhile", "as it turned out", "all of sudden", "regardless"],
           answer: 0,
           explanation: "'Meanwhile' conecta dos acciones que ocurren durante el mismo lapso en escenarios distintos."
+        },
+        {
+          q: "In Ana's Saturday incident story, why did the priority alerts actually turn out to be a 'false alarm'?",
+          options: [
+            "The Frankfurt server had lost power during a storm.",
+            "A payment microservice had crashed under real user traffic.",
+            "Her phone was displaying old notifications from Friday.",
+            "A colleague had accidentally pointed the alert webhook to a sandbox cluster."
+          ],
+          answer: 3,
+          explanation: "En la lectura se descubre que producción no sufrió ningún impacto porque el webhook apuntaba por error a un 'sandbox cluster'."
+        },
+        {
+          q: "Our staging build failed twice, the VPN dropped, and ___, my laptop charger sparked and died.",
+          options: ["to top it all off", "in the meantime", "by the time", "on the contrary"],
+          answer: 0,
+          explanation: "'To top it all off' ('para colmo / por si fuera poco') introduce el detalle culminante de una cadena de contratiempos."
+        },
+        {
+          q: "Which sentence uses B2+/C1 spoken narrative connectors with accurate syntax and logic?",
+          options: [
+            "Out of nowhere of the meeting, the client meanwhile approved the budget.",
+            "Meanwhile I was patching the server, my teammate updated the docs.",
+            "I braced for a tense post-mortem; as it turned out, the client simply wanted to thank our QA team.",
+            "The release went smoothly; to top it all off, nothing went wrong and we logged off on time."
+          ],
+          answer: 2,
+          explanation: "'As it turned out' contrasta con naturalidad el temor inicial con el desenlace real; además, 'meanwhile' es un adverbio conector (no equivale a la conjunción 'while' seguida de sujeto sin pausa)."
         }
       ]
     }
@@ -178,6 +229,34 @@ window.PHASE_2 = [
           options: ["checked", "checking", "checks", "check"],
           answer: 3,
           explanation: "Después del auxiliar 'Did', el verbo principal siempre va en su forma base sin '-ed'."
+        },
+        {
+          q: "According to Fabi's reading, what did Maria open near the neighborhood chapel?",
+          options: [
+            "A small community library with twenty donated books",
+            "A big bakery on the main avenue",
+            "A television studio for students",
+            "A souvenir shop for tourists"
+          ],
+          answer: 0,
+          explanation: "La lectura dice que María era voluntaria y abrió una pequeña biblioteca comunitaria con veinte libros donados."
+        },
+        {
+          q: "During my trip to Cusco, I ___ a local artisan and the magazine ___ my article the next week.",
+          options: [
+            "interview / publish",
+            "interviewing / publishing",
+            "interviews / publishes",
+            "interviewed / published"
+          ],
+          answer: 3,
+          explanation: "Ambos son verbos regulares del vocabulario del día en Past Simple afirmativo: 'interviewed' y 'published'."
+        },
+        {
+          q: "— Did the professor like your first radio story? — Yes! He ___ carefully and smiled.",
+          options: ["listen", "listened", "did listened", "was listen"],
+          answer: 1,
+          explanation: "En una respuesta afirmativa en Past Simple no repetimos 'did', sino que agregamos '-ed' al verbo regular ('listened')."
         }
       ]
     },
@@ -224,6 +303,39 @@ window.PHASE_2 = [
           options: ["debug", "negotiate", "know", "present"],
           answer: 2,
           explanation: "'Know' es un verbo de estado (stative verb), por lo que usamos 'I knew' y no 'I was knowing'."
+        },
+        {
+          q: "In 'Baptism by Code', what caused every dashboard chart to vanish during the final dry run?",
+          options: [
+            "An expired SSL certificate on the charity server",
+            "A campus-wide power outage at midnight",
+            "A missing semicolon in the login button",
+            "A hardcoded local URL left inside an environment file"
+          ],
+          answer: 3,
+          explanation: "Al revisar las peticiones de red en la consola del navegador, Ana encontró una URL local fija ('hardcoded local URL') en un archivo de configuración."
+        },
+        {
+          q: "Migrating legacy services had a ___, especially when we had to ___ a memory leak right in the middle of launch week.",
+          options: [
+            "flat curve / spot on",
+            "tall learning line / look down",
+            "steep learning curve / track down",
+            "hardcoded curve / run dry"
+          ],
+          answer: 2,
+          explanation: "'A steep learning curve' (curva de aprendizaje exigente) y 'track down (a bug/leak)' (rastrear hasta localizar un fallo) son colocaciones clave en ingeniería."
+        },
+        {
+          q: "Which opening sentence best demonstrates B2+/C1 atmospheric scene-setting before a sudden turning point?",
+          options: [
+            "Rain was drumming against the lab windows and the test suite was still running when the screen suddenly went blank.",
+            "Rain drummed against the lab windows while the screen was suddenly going blank.",
+            "While rain had drummed on the windows, the screen goes blank.",
+            "The screen was going blank every second while I was realizing the bug."
+          ],
+          answer: 0,
+          explanation: "Combinar acciones simultáneas en Past Continuous ('was drumming', 'was still running') crea el telón de fondo perfecto para la interrupción en Past Simple ('went blank')."
         }
       ]
     }
@@ -295,6 +407,29 @@ window.PHASE_2 = [
           options: ["wrote", "writed", "written", "write"],
           answer: 0,
           explanation: "'Wrote' es el Past Simple afirmativo de 'write'."
+        },
+        {
+          q: "Who did Fabi meet inside the small stone church in the mountain village?",
+          options: [
+            "A famous chef from the capital",
+            "Her journalism professor",
+            "A tour bus driver",
+            "An old sacristan who told her about the bell tower"
+          ],
+          answer: 3,
+          explanation: "En la lectura Fabi relata: 'Inside, I met an old sacristan. We spoke for fifteen minutes about the history of the bell tower.'"
+        },
+        {
+          q: "From the bus window on Saturday morning, we ___ green valleys and small stone houses.",
+          options: ["seed", "saw", "seen", "see"],
+          answer: 1,
+          explanation: "'Saw' es el pasado irregular de 'see' (ver)."
+        },
+        {
+          q: "— Did you go to the museum yesterday? — No, we ___ go there because it was closed.",
+          options: ["weren't", "don't", "didn't", "not"],
+          answer: 2,
+          explanation: "En oraciones negativas en Past Simple usamos 'didn't' seguido del verbo irregular en su forma base ('go')."
         }
       ]
     },
@@ -346,6 +481,39 @@ window.PHASE_2 = [
           ],
           answer: 2,
           explanation: "'Fabi had already left' deja claro que Fabi se marchó ANTES de que yo llegara (a diferencia de 'Fabi left', donde se va al verme llegar)."
+        },
+        {
+          q: "Why did Ana and her developer friends lose the main path during their morning hike to the hermitage?",
+          options: [
+            "They ignored the farmer's advice at the entrance.",
+            "Their offline map file was corrupted.",
+            "They tried to race another group of hikers.",
+            "Heavy rain earlier that week had washed away one of the wooden trail markers."
+          ],
+          answer: 3,
+          explanation: "La lectura explica mediante Past Perfect que la lluvia intensa de días previos había arrastrado una señal de madera del sendero ('had washed away')."
+        },
+        {
+          q: "Leaving at dawn helped us ___ at the basilica, though ___ we should have packed rain jackets too.",
+          options: [
+            "cut the crowds / out of sight",
+            "beat the crowds / in hindsight",
+            "miss the crowds / by the time",
+            "pass the crowds / at first sight"
+          ],
+          answer: 1,
+          explanation: "'Beat the crowds' (adelantarse al gentío) e 'in hindsight' (en retrospectiva) son dos expresiones muy naturales para evaluar un viaje."
+        },
+        {
+          q: "The hotfix failed on staging because the updated environment secrets ___ beforehand.",
+          options: [
+            "hadn't been loaded",
+            "weren't loading",
+            "haven't loaded",
+            "didn't loaded"
+          ],
+          answer: 0,
+          explanation: "'Hadn't been loaded' (Past Perfect Passive) expresa una causa omitida con anterioridad a otro evento pasado ('failed')."
         }
       ]
     }
@@ -417,6 +585,34 @@ window.PHASE_2 = [
           options: ["sang", "singed", "sung", "sing"],
           answer: 0,
           explanation: "'Sang' es el Past Simple de 'sing' (cantar)."
+        },
+        {
+          q: "In Fabi's childhood reading, what gift did her grandfather give her when she was nine years old?",
+          options: [
+            "A broken radio to explore",
+            "A red bicycle for the plaza",
+            "A camera for family trips",
+            "A small blue notebook"
+          ],
+          answer: 3,
+          explanation: "La lectura dice: 'When I was nine years old, my grandfather gave me a small blue notebook', donde anotaba relatos de sus tíos."
+        },
+        {
+          q: "We lived in a lively ___ where all the kids played soccer in the afternoon.",
+          options: ["notebook", "neighborhood", "newspaper", "grandparent"],
+          answer: 1,
+          explanation: "'Neighborhood' significa barrio o vecindario."
+        },
+        {
+          q: "Which sentence correctly shares a childhood memory in English?",
+          options: [
+            "When I had eight years, I lived near a big plaza.",
+            "When I was child, my mom cooks sweet plantains.",
+            "When I was a child, my family visited my grandparents every Sunday.",
+            "When I were ten years old, I loved storybooks."
+          ],
+          answer: 2,
+          explanation: "Usamos 'When I was a child' (con el artículo 'a' y 'was') seguido de verbos en Past Simple ('visited')."
         }
       ]
     },
@@ -463,6 +659,39 @@ window.PHASE_2 = [
           options: ["used to", "use to", "would", "using to"],
           answer: 1,
           explanation: "Con el auxiliar 'Did', la expresión pierde la '-d' final: 'Did you use to...?'."
+        },
+        {
+          q: "In 'Dial-Up Modems and Cinnamon Tea', why did Ana and her cousin have to negotiate just thirty minutes online on Friday evenings?",
+          options: [
+            "Because connecting via dial-up occupied the household phone line",
+            "Because the desktop computer ran on a thirty-minute battery",
+            "Because the neighborhood internet café closed at dusk",
+            "Because fiber-optic Wi-Fi had a strict nightly curfew"
+          ],
+          answer: 0,
+          explanation: "Con los módems 'dial-up', conectarse a internet dejaba ocupada la línea telefónica fija de la casa ('before the phone line was needed again')."
+        },
+        {
+          q: "___, we didn't carry smartphones everywhere, and I still ___ trading stories on the sidewalk during Holy Week.",
+          options: [
+            "In the back day / vividly fond",
+            "Out of the day / make memories of",
+            "By the old day / keep fond of",
+            "Back in the day / have fond memories of"
+          ],
+          answer: 3,
+          explanation: "'Back in the day' (en aquellos tiempos) y 'have fond memories of + -ing' (guardar gratos recuerdos de) son expresiones idiomáticas de altísima frecuencia."
+        },
+        {
+          q: "Choose the sentence that combines 'used to' and nostalgic 'would' with C1 accuracy:",
+          options: [
+            "There would be a bulky desktop computer in the corner of our dining room.",
+            "I didn't used to enjoy low-level debugging, though later I grew to love it.",
+            "We used to live near the coast, and on breezy evenings my grandfather would buy us mango ice cream after Mass.",
+            "My older cousin would know every command-line shortcut in MS-DOS."
+          ],
+          answer: 2,
+          explanation: "'Used to live' establece el estado permanente pasado (donde 'would live/be/know' no es válido), mientras que 'would buy' describe un ritual repetido dentro de un marco temporal."
         }
       ]
     }
@@ -534,6 +763,29 @@ window.PHASE_2 = [
           options: ["turn", "go to", "cross", "take to"],
           answer: 0,
           explanation: "Para indicar giros usamos 'turn left' o 'turn right'."
+        },
+        {
+          q: "In Fabi's Lisbon reading, where was St. Anthony's Church located according to the kiosk seller?",
+          options: [
+            "Inside Rossio Train Station",
+            "Right next to the cathedral, across from a yellow tram stop",
+            "Behind a modern airport hotel",
+            "Outside the city on a highway"
+          ],
+          answer: 1,
+          explanation: "El vendedor del quiosco le explicó: 'It is right next to the cathedral, across from a yellow tram stop.'"
+        },
+        {
+          q: "There is a quiet bakery ___ the corner, right ___ to the pharmacy.",
+          options: ["in / across", "at / front", "by / between", "on / next"],
+          answer: 3,
+          explanation: "Decimos 'on the corner' (en la esquina) y 'next to' (al lado de)."
+        },
+        {
+          q: "— Excuse me, ___ a metro station near here? — Yes! Go straight ahead for two blocks.",
+          options: ["is there", "are there", "have you", "where has"],
+          answer: 0,
+          explanation: "'Excuse me, is there a ... near here?' es la pregunta cortés esencial para saber si hay un lugar cerca."
         }
       ]
     },
@@ -585,6 +837,39 @@ window.PHASE_2 = [
           ],
           answer: 1,
           explanation: "'Off the beaten track' describe lugares poco transitados por el turismo masivo y con encanto auténtico."
+        },
+        {
+          q: "According to Ana's Dublin reflection, what happens when travelers stare only at a GPS blue dot every ten steps?",
+          options: [
+            "They reach the pin efficiently, yet they never truly get their bearings or form a living mental map.",
+            "They discover more hidden bookshops than locals do.",
+            "They avoid every tourist area automatically.",
+            "Their tram tickets stop working near the river."
+          ],
+          answer: 0,
+          explanation: "El texto subraya que depender únicamente del GPS te lleva al destino, pero te impide ubicarte espacialmente ('get your bearings') usando puntos de referencia."
+        },
+        {
+          q: "Thankfully, the summit venue is ___ of our guesthouse—especially if we ___ the university courtyard.",
+          options: [
+            "on walking range / cut across to",
+            "in foot distance / break through",
+            "at walking steps / pass off",
+            "within walking distance / cut through"
+          ],
+          answer: 3,
+          explanation: "'Within walking distance' (a poca distancia a pie) y 'cut through' (atajar cruzando por un lugar) son expresiones urbanas imprescindibles."
+        },
+        {
+          q: "Rewrite 'What time does the last tram leave?' as a natural B2+/C1 indirect question:",
+          options: [
+            "Would you mind telling me what time does the last tram leave?",
+            "Could you tell me what time leave the last tram?",
+            "Would you mind telling me what time the last tram leaves?",
+            "Do you happen to know at what time is leaving the last tram?"
+          ],
+          answer: 2,
+          explanation: "En las preguntas indirectas desaparece el auxiliar 'does' y mantenemos el orden sujeto + verbo conjugado: '...what time the last tram leaves?'."
         }
       ]
     }
@@ -661,6 +946,39 @@ window.PHASE_2 = [
           options: ["Expensive", "Crowded", "Warm and hospitable", "Very modern"],
           answer: 2,
           explanation: "'Welcoming' describe un lugar o persona cálida y hospitalaria."
+        },
+        {
+          q: "In Fabi's postcard from Santiago de Compostela, what is she doing right now in the café?",
+          options: [
+            "Drinking hot chocolate and writing notes about kind strangers",
+            "Buying a train ticket to Lisbon",
+            "Cleaning her muddy boots outside the hotel",
+            "Recording a studio radio show"
+          ],
+          answer: 0,
+          explanation: "Al cierre de la postal Fabi cuenta en presente continuo: 'Today I am sitting in a welcoming café, drinking hot chocolate, and writing notes about the kind strangers we met.'"
+        },
+        {
+          q: "After praying in the quiet and ___ stone cloister in Assisi, I bought a ___ for my grandmother.",
+          options: [
+            "muddy / stranger",
+            "crowded / forest",
+            "noisy / boot",
+            "peaceful / postcard"
+          ],
+          answer: 3,
+          explanation: "'Peaceful' (tranquilo / lleno de paz) y 'postcard' (postal) son palabras clave de nuestra lectura cultural."
+        },
+        {
+          q: "Yesterday we ___ the ancient cathedral, and today I ___ in a sunny square.",
+          options: [
+            "visited / am sitting",
+            "visit / sat",
+            "visiting / sit",
+            "were visit / sitting"
+          ],
+          answer: 0,
+          explanation: "Una buena crónica corta o postal combina Past Simple para lo vivido ayer ('visited') con Present Continuous para el momento actual ('am sitting')."
         }
       ]
     },
@@ -707,6 +1025,34 @@ window.PHASE_2 = [
           ],
           answer: 1,
           explanation: "'Soak up the atmosphere' significa disfrutar y absorber sin prisa el espíritu y ambiente de un lugar."
+        },
+        {
+          q: "According to 'Pilgrims vs. Sightseers', how does a pilgrim's mindset contrast with a conventional sightseer's?",
+          options: [
+            "A pilgrim tries to photograph twice as many landmarks before noon.",
+            "A pilgrim relies strictly on algorithmic forty-eight-hour schedules.",
+            "Whereas a sightseer demands efficiency and predictability, a pilgrim expects to be changed by the road itself.",
+            "A pilgrim avoids historic basilicas altogether."
+          ],
+          answer: 2,
+          explanation: "El ensayo resume la diferencia esencial así: 'Whereas a sightseer demands efficiency and predictability, a pilgrim expects to be changed by the road itself.'"
+        },
+        {
+          q: "Skipping that overpriced ___ on the main boulevard was easy, and choosing to ___ with a six-kilo pack renewed our sense of wonder.",
+          options: [
+            "pilgrim trap / walk light",
+            "checklist spot / pack thin",
+            "sightseer box / carry soft",
+            "tourist trap / travel light"
+          ],
+          answer: 3,
+          explanation: "'Tourist trap' (trampa para turistas) y 'travel light' (viajar ligero de equipaje) son expresiones idiomáticas muy naturales en crónicas de viaje."
+        },
+        {
+          q: "___ racing through five basilicas before lunch, slow travelers linger on a stone bench to pray or sketch.",
+          options: ["Whereas", "Despite that", "Rather than", "Far from to"],
+          answer: 2,
+          explanation: "'Rather than + -ing' ('En vez de correr por cinco basílicas...') articula un contraste de actitud con estilo fluido de nivel B2+/C1."
         }
       ]
     }
@@ -788,6 +1134,34 @@ window.PHASE_2 = [
           options: ["receive", "received", "receiving", "were receive"],
           answer: 1,
           explanation: "'Two weeks ago' indica una acción completada en el pasado: 'received'."
+        },
+        {
+          q: "In the Milestone Rome mission, what unexpected problem happens at the convent guesthouse?",
+          options: [
+            "The guesthouse is closed for construction.",
+            "Fabi left her passport on the airport train.",
+            "There is no fountain near the pharmacy.",
+            "The receptionist says their reservation is for tomorrow night instead of tonight."
+          ],
+          answer: 3,
+          explanation: "En el escenario de Roma, el recepcionista afirma que la reserva figura para el día siguiente, por lo que muestran su correo de confirmación impreso."
+        },
+        {
+          q: "Outside Termini Station, Fabi asks politely: 'Excuse me, ___ bus goes to Via della Conciliazione?'",
+          options: ["which", "where", "who", "how many"],
+          answer: 0,
+          explanation: "'Which bus / metro goes to...?' es la estructura exacta para preguntar qué línea o autobús lleva a un destino."
+        },
+        {
+          q: "— Go straight ahead and turn left across from the fountain. — Thank you! ___ on the map, please?",
+          options: [
+            "Could you show me",
+            "Did you showed me",
+            "Are you show me",
+            "Showed you to me"
+          ],
+          answer: 0,
+          explanation: "'Could you show me on the map, please?' es una respuesta conversacional cortés y muy práctica para confirmar direcciones."
         }
       ]
     },
@@ -844,6 +1218,39 @@ window.PHASE_2 = [
           ],
           answer: 1,
           explanation: "'Meet someone halfway' significa ceder ambas partes para llegar a un acuerdo razonable."
+        },
+        {
+          q: "In Ana's 'Overbooked Convent Guesthouse' scenario, why had several October reservations shifted forward by twenty-four hours?",
+          options: [
+            "Because their booking system had migrated to a new platform the previous month",
+            "Because Fabi typed the wrong month on the voucher",
+            "Because Termini Station trains arrived after midnight",
+            "Because the guesthouse canceled all international bookings"
+          ],
+          answer: 0,
+          explanation: "La lectura explica que una migración de plataforma el mes anterior desplazó varias reservas de octubre por veinticuatro horas."
+        },
+        {
+          q: "Since no twin rooms are open until check-out tomorrow, what would be the best way for us to ___ for tonight?",
+          options: [
+            "beat around this",
+            "cut through this",
+            "dawn on this",
+            "work around this"
+          ],
+          answer: 3,
+          explanation: "'Work around this' plantea de forma constructiva buscar una alternativa práctica para superar el inconveniente."
+        },
+        {
+          q: "Why is 'There seems to have been a slight mix-up with our dates' far more effective than 'You messed up our reservation'?",
+          options: [
+            "Because passive grammar automatically guarantees a free luxury suite",
+            "Because it admits the traveler forgot to pay",
+            "Because impersonal diplomatic hedging removes personal accusation and unlocks goodwill to solve the issue",
+            "Because 'mix-up' is a legal term used only by airlines"
+          ],
+          answer: 2,
+          explanation: "Las fórmulas impersonales ('There seems to have been...') evitan poner al recepcionista a la defensiva y facilitan soluciones inmediatas."
         }
       ]
     }
@@ -915,6 +1322,34 @@ window.PHASE_2 = [
           options: ["isn't", "aren't", "hasn't", "don't"],
           answer: 0,
           explanation: "'Water' es incontable, por lo que usamos singular: 'there isn't any hot water'."
+        },
+        {
+          q: "In Fabi's Bogotá reading, what happened five minutes after she called reception from Room 402?",
+          options: [
+            "She changed to another hotel near the airport.",
+            "The receptionist brought her a new suitcase.",
+            "She missed her flight at Gate A8.",
+            "They reset the router and fixed the Wi-Fi."
+          ],
+          answer: 3,
+          explanation: "La lectura cuenta que llamó con amabilidad diciendo 'the Wi-Fi isn't connecting in Room 402' y cinco minutos después reiniciaron el router."
+        },
+        {
+          q: "I traveled with only one small ___ backpack, and tomorrow morning ___ is at eleven o'clock.",
+          options: [
+            "carry-on / check-out",
+            "boarding / gate-out",
+            "router / check-up",
+            "towel / pass-out"
+          ],
+          answer: 0,
+          explanation: "'Carry-on' (equipaje de mano) y 'check-out' (entrega de la habitación) son términos esenciales en aeropuertos y hoteles."
+        },
+        {
+          q: "Excuse me, I'm in Room 210 and there ___ any clean towels in the bathroom. Could someone bring two, please?",
+          options: ["isn't", "don't", "haven't", "aren't"],
+          answer: 3,
+          explanation: "Como 'clean towels' es plural contable, usamos 'there aren't any clean towels'."
         }
       ]
     },
@@ -961,6 +1396,39 @@ window.PHASE_2 = [
           options: ["accommodated", "sorted", "upgraded to", "boarded"],
           answer: 0,
           explanation: "La colocación formal en hotelería y atención al cliente es 'accommodate a request'."
+        },
+        {
+          q: "According to Ana's Madrid-Barajas reading, why does treating stressed gate agents as allies make a practical difference?",
+          options: [
+            "Because gate agents can cancel headwinds on international routes",
+            "Because airlines fine travelers who speak without an appointment",
+            "Because lounge Wi-Fi only works with a paper ticket",
+            "Because agents often have discretion to rebook onto partner carriers, issue meal vouchers, or grant lounge access"
+          ],
+          answer: 3,
+          explanation: "El texto explica que los agentes cuentan con margen de decisión ('discretion') para reubicar en aerolíneas socias, emitir vales o dar acceso a salas tranquilas."
+        },
+        {
+          q: "After the front desk helped me ___ the router issue, they offered a ___ to a quiet corner room.",
+          options: [
+            "sort out / complimentary upgrade",
+            "cut through / tight connection",
+            "turn out / steep voucher",
+            "track down / boarding pass"
+          ],
+          answer: 0,
+          explanation: "'Sort out' (resolver/aclarar un inconveniente) y 'complimentary upgrade' (mejora de categoría de cortesía) encajan perfectamente en este contexto."
+        },
+        {
+          q: "Which sentence uses diplomatic B2+/C1 modal hedging accurately at a hotel reception desk?",
+          options: [
+            "Would there be any chance to getting a room far of the elevator?",
+            "I was wondering can you move me to a quieter floor for my calls?",
+            "Would there be any chance of getting a quiet room away from the elevator so I can take a client call?",
+            "Might you able to give me a late checkout tomorrow?"
+          ],
+          answer: 2,
+          explanation: "La fórmula cortés 'Would there be any chance of + -ing...?' exige gerundio ('getting') tras la preposición 'of'."
         }
       ]
     }
@@ -1042,6 +1510,39 @@ window.PHASE_2 = [
           ],
           answer: 1,
           explanation: "'Twice a day' significa dos veces al día."
+        },
+        {
+          q: "In Fabi's pharmacy reading, what did the pharmacist give her for her sore throat and slight cough?",
+          options: [
+            "Strong sleeping pills",
+            "Cold lemon soda",
+            "Eye drops for her camera work",
+            "Honey throat drops to take three times a day with warm water"
+          ],
+          answer: 3,
+          explanation: "En 'A Quick Stop at the Green Cross Pharmacy', la farmacéutica le recomendó 'honey throat drops' tres veces al día con agua tibia."
+        },
+        {
+          q: "I can't go out in the chilly wind tonight because I ___ and need to take this tablet ___.",
+          options: [
+            "have cold / twice after meal",
+            "have a cold / twice a day after meals",
+            "am cold fever / two times meal",
+            "have the headache / after twice meals"
+          ],
+          answer: 1,
+          explanation: "Decimos 'I have a cold' (con el artículo 'a') y 'twice a day after meals' (dos veces al día después de comer)."
+        },
+        {
+          q: "At the pharmacy counter, which question asks how frequently you need to take a medicine?",
+          options: [
+            "How often should I take it?",
+            "Where was the pharmacy sign?",
+            "How many fever do I have?",
+            "Who has a sore throat?"
+          ],
+          answer: 0,
+          explanation: "'How often should I take it?' ('¿Cada cuánto debo tomarlo?') es la pregunta clave para confirmar la frecuencia de la dosis."
         }
       ]
     },
@@ -1083,6 +1584,39 @@ window.PHASE_2 = [
           options: ["under weather", "drowsily", "lightheaded", "sore-headed"],
           answer: 2,
           explanation: "'Lightheaded' describe con exactitud esa sensación breve de mareo o debilidad en la cabeza al levantarse o deshidratarse."
+        },
+        {
+          q: "According to Ana's reading on travel health and remote work, how do experienced remote workers handle early signs of exhaustion or illness?",
+          options: [
+            "They push through midnight sprints without telling anyone until they burn out.",
+            "They share every medical detail on public channels.",
+            "They ignore drug interactions whenever they have code reviews.",
+            "They communicate proactively with brief, healthy boundaries and take offline rest early so they bounce back quickly."
+          ],
+          answer: 3,
+          explanation: "La lectura destaca que avisar con cortesía y límites claros ('without oversharing') permite descansar a tiempo y recuperarse rápido ('bounce back quickly')."
+        },
+        {
+          q: "Heads-up, team: I'm ___ this morning after yesterday's red-eye flight, so I'll share my stand-up update asynchronously and rest for a few hours.",
+          options: [
+            "feeling a bit under the weather",
+            "coming down under the clouds",
+            "feeling out of the weather",
+            "standing below the bug"
+          ],
+          answer: 0,
+          explanation: "'Feeling (a bit) under the weather' es la expresión idiomática estándar y profesional para indicar una indisposición leve."
+        },
+        {
+          q: "Which sentence models clear, natural B2+/C1 register during an over-the-counter pharmacy consultation abroad?",
+          options: [
+            "My throat has pain and I avoid pills that give me sleepiness.",
+            "Give me a medicine without dream because I have code reviews.",
+            "I am having a throat bug and feel head-light since morning.",
+            "I've had a dry cough since last night, and I'd prefer a non-drowsy formula that won't interact with ibuprofen."
+          ],
+          answer: 3,
+          explanation: "Especificar el tipo de síntoma ('a dry cough'), la fórmula deseada ('non-drowsy') y posibles interacciones ('interact with...') demuestra precisión comunicativa B2+/C1."
         }
       ]
     }
@@ -1159,6 +1693,39 @@ window.PHASE_2 = [
           options: ["Check-out bar", "Lost and Found", "Duty Free", "Gate pass"],
           answer: 1,
           explanation: "'Lost and Found' (o 'Lost Property' en el Reino Unido) es la oficina de objetos perdidos."
+        },
+        {
+          q: "In Fabi's story 'The Little Red Notebook at the Café', why did losing that notebook give her such a big scare?",
+          options: [
+            "Because all her interview quotes were inside it",
+            "Because her passport and flight tickets were inside it",
+            "Because it belonged to the bus driver",
+            "Because her hotel room key was taped to the back"
+          ],
+          answer: 0,
+          explanation: "En la lectura Fabi explica por qué era tan valioso: 'All my interview quotes were inside.'"
+        },
+        {
+          q: "My navy-blue camera bag has a press badge on the ___ and two front ___.",
+          options: [
+            "chair / waiters",
+            "quote / covers",
+            "office / leathers",
+            "strap / zippers"
+          ],
+          answer: 3,
+          explanation: "'Strap' (correa) y 'zippers' (cierres / cremalleras) permiten describir con detalle cualquier bolso o mochila extraviada."
+        },
+        {
+          q: "Excuse me, I left ___ on the 10:15 train from Florence.",
+          options: [
+            "a small black leather wallet",
+            "a leather black small wallet",
+            "a black wallet small leather",
+            "a wallet small leather black"
+          ],
+          answer: 0,
+          explanation: "Aplicamos la regla Tamaño ('small') + Color ('black') + Material ('leather') + Objeto ('wallet')."
         }
       ]
     },
@@ -1215,6 +1782,39 @@ window.PHASE_2 = [
           ],
           answer: 1,
           explanation: "'Keep a level head' significa conservar la calma y pensar con lucidez bajo presión."
+        },
+        {
+          q: "In 'Incident Response IRL', what did the developer do within sixty seconds of realizing someone had grabbed his laptop sleeve on the train?",
+          options: [
+            "He tethered to his phone hotspot to lock the laptop remotely and have his active session tokens revoked.",
+            "He waited until reaching Milan the next week to check his backpack.",
+            "He canceled his train ticket and walked back to Reggio Emilia.",
+            "He posted his corporate password on a passenger forum."
+          ],
+          answer: 0,
+          explanation: "Actuando con cabeza fría, se conectó de inmediato a los datos de su teléfono ('tethered to his phone hotspot') para bloquear el portátil e invalidar sus tokens."
+        },
+        {
+          q: "To claim reimbursement from your travel insurer after theft, you usually need to ___ within twenty-four hours.",
+          options: [
+            "freeze a token",
+            "tether a claim",
+            "file an official report",
+            "revoke a step"
+          ],
+          answer: 2,
+          explanation: "'File an official report' (levantar un reporte o denuncia oficial) es la colocación exacta para gestiones policiales y de seguro."
+        },
+        {
+          q: "Which sentence demonstrates accurate B2+/C1 causative grammar and chronological clarity for an incident report?",
+          options: [
+            "I have already revoked to my corporate credentials by the IT desk.",
+            "I already had the bank to freeze my corporate card at 14:10.",
+            "I have had frozen my session tokens as soon as I got off.",
+            "I last had the device in my possession at 14:10, and I've already had my active session tokens revoked."
+          ],
+          answer: 3,
+          explanation: "'I've already had my active session tokens revoked' usa impecablemente la estructura causativa 'have + objeto + participio pasado'."
         }
       ]
     }
@@ -1291,6 +1891,39 @@ window.PHASE_2 = [
           options: ["boring", "moving", "noisy", "empty"],
           answer: 1,
           explanation: "'Moving' significa conmovedor o emotivo."
+        },
+        {
+          q: "In Fabi's movie review of 'The Way', who is Tom?",
+          options: [
+            "A Spanish baker living in Madrid",
+            "A young student studying radio in France",
+            "An American eye doctor who walks eight hundred kilometers to Santiago de Compostela",
+            "A train conductor working in Rome"
+          ],
+          answer: 2,
+          explanation: "La lectura explica que Tom es un médico oftalmólogo estadounidense ('an American eye doctor') que decide recorrer el Camino de Santiago."
+        },
+        {
+          q: "The ___ in this book is a brave reporter, and her true story is really ___.",
+          options: [
+            "landscape / noisy",
+            "spoiler / empty",
+            "subtitle / sleepy",
+            "main character / inspiring"
+          ],
+          answer: 3,
+          explanation: "'Main character' (personaje principal) e 'inspiring' (inspiradora) son palabras esenciales para recomendar un libro o documental."
+        },
+        {
+          q: "— What is that new documentary ___? — ___ three rescue volunteers in the Andes!",
+          options: [
+            "in / It sets",
+            "for / It has",
+            "about / It is about",
+            "with / It was set to"
+          ],
+          answer: 2,
+          explanation: "Para preguntar y contar de qué trata una historia usamos 'What is it about?' -> 'It is about...'."
         }
       ]
     },
@@ -1337,6 +1970,34 @@ window.PHASE_2 = [
           ],
           answer: 1,
           explanation: "'Without giving anything away' ('sin adelantar ni revelar detalles clave') es la frase nativa clásica anti-spoilers."
+        },
+        {
+          q: "In Ana's reading on cinema and documentaries, which two works did she watch on consecutive evenings that sparked a rich contrast?",
+          options: [
+            "Two loud summer action blockbusters with heavy CGI",
+            "A silent comedy and a tutorial on database indexing",
+            "A travel vlog in Dublin and a cooking competition",
+            "A documentary on how social platforms compete for human attention and a biographical film about St. Philip Neri in Rome"
+          ],
+          answer: 3,
+          explanation: "Ana contrasta un documental sobre la economía de la atención en redes con un filme biográfico sobre la vida comunitaria de San Felipe Neri en la Roma del siglo XVI."
+        },
+        {
+          q: "While the hyped streaming sequel felt ___ to me, the quiet documentary on AI and human dignity was deeply ___.",
+          options: [
+            "underrated / drowsy",
+            "slightly overrated / thought-provoking",
+            "off script / lightheaded",
+            "steeped / grippingly"
+          ],
+          answer: 1,
+          explanation: "'Slightly overrated' (un tanto sobrevalorada) y 'thought-provoking' (que invita a la reflexión profunda) expresan criterio cultural con elegancia."
+        },
+        {
+          q: "___ against the backdrop of sixteenth-century Rome, the film explores friendship and joy without ever lecturing the audience.",
+          options: ["Set", "Setting", "Having setting", "Being setted"],
+          answer: 0,
+          explanation: "Abrir una reseña con el participio 'Set against the backdrop of...' ('Ambientada en el trasfondo de...') es un sello estilístico propio del nivel B2+/C1."
         }
       ]
     }
@@ -1408,6 +2069,34 @@ window.PHASE_2 = [
           options: ["gather", "gathering", "gathered", "were gather"],
           answer: 2,
           explanation: "'Last Easter' requiere el verbo regular 'gather' en Past Simple: 'gathered'."
+        },
+        {
+          q: "In Fabi's Christmas reading, what did her family do on Christmas Eve before sharing dinner at midnight?",
+          options: [
+            "They went to parish Mass to give thanks for the year and hugged their neighbors",
+            "They traveled by train to another country",
+            "They went shopping for a new radio",
+            "They painted forty wooden desks"
+          ],
+          answer: 0,
+          explanation: "La lectura cuenta: 'On Christmas Eve, we went to parish Mass to give thanks for the year, hugged our neighbors outside the church, and shared dinner together at midnight.'"
+        },
+        {
+          q: "Every September, visitors come to our town to celebrate our ___'s ___ with music and prayer.",
+          options: [
+            "carol / midnight",
+            "basket / radio",
+            "kitchen / cousin",
+            "patron saint / feast day"
+          ],
+          answer: 3,
+          explanation: "'Patron saint' (santo patrono) y 'feast day' (día de fiesta patronal o litúrgica) permiten compartir nuestras tradiciones en inglés."
+        },
+        {
+          q: "___ December, we set up our nativity scene and ___ traditional carols with our neighbors.",
+          options: ["In / sang", "On / singed", "At / sung", "In / sing"],
+          answer: 0,
+          explanation: "Para meses usamos 'In' ('In December') y narramos la celebración pasada en Past Simple ('sang')."
         }
       ]
     },
@@ -1459,6 +2148,39 @@ window.PHASE_2 = [
           options: ["soaked up", "steeped", "tightened", "wrapped to"],
           answer: 1,
           explanation: "La colocación idiomática exacta es 'steeped in tradition / history'."
+        },
+        {
+          q: "In Ana's December stand-up story, why did her Filipino QA colleague immediately relate to her mention of 5 a.m. 'Misas de Aguinaldo'?",
+          options: [
+            "Because he had lived in Caracas during college",
+            "Because Canadian companies hold stand-ups at 5 a.m.",
+            "Because he was writing an app for Latin American choirs",
+            "Because the Philippines celebrates 'Simbang Gabi', a remarkably similar nine-day novena of dawn Masses"
+          ],
+          answer: 3,
+          explanation: "La lectura relata que el ingeniero filipino intervino riendo porque en Filipinas celebran 'Simbang Gabi', una novena de misas de madrugada muy parecida."
+        },
+        {
+          q: "In our grandparents' town, December weekends ___ hospitality and shared cooking, nurturing a truly ___.",
+          options: [
+            "turn out / steep community",
+            "revolve around / tight-knit community",
+            "cut through / hardcoded community",
+            "come down with / passed-down community"
+          ],
+          answer: 1,
+          explanation: "'Revolve around' (girar en torno a) y 'tight-knit community' (comunidad muy unida) transmiten calidez y precisión cultural."
+        },
+        {
+          q: "Which sentence uses C1 appositive framing most naturally to explain a local tradition to international colleagues?",
+          options: [
+            "We make hallacas, that has no word in English so it is difficult.",
+            "Hallacas is a food which dates back and translates roughly as corn.",
+            "Seven churches is when people are walking in Holy Thursday since old centuries.",
+            "Our Holy Thursday custom—visiting seven historic churches on foot, a devotional tradition dating back centuries—fills the streets with families."
+          ],
+          answer: 3,
+          explanation: "Insertar una aposición explicativa clara entre rayas ('—visiting seven historic churches on foot, a devotional tradition dating back centuries—') tiende un puente cultural inmediato."
         }
       ]
     }
@@ -1535,6 +2257,39 @@ window.PHASE_2 = [
           options: ["do", "make", "take", "put"],
           answer: 1,
           explanation: "En inglés la colocación fija siempre es 'make a difference' (nunca 'do a difference')."
+        },
+        {
+          q: "In Fabi's reading 'Forty Wooden Desks Made With Love', what special detail was on each desk?",
+          options: [
+            "A painted soccer ball",
+            "A metal bell",
+            "A printed photo of Bogotá",
+            "A small carved star"
+          ],
+          answer: 3,
+          explanation: "El relato menciona ese detalle lleno de cariño: 'they built forty bright desks, each with a small carved star.'"
+        },
+        {
+          q: "A ___ teacher opened a free reading club in our parish, and all the parents were deeply ___.",
+          options: [
+            "carved / muddy",
+            "wooden / noisy",
+            "retired / grateful",
+            "broken / sleepy"
+          ],
+          answer: 2,
+          explanation: "'Retired' (jubilado/a) y 'grateful' (agradecidos/as) forman parte esencial del vocabulario de historias humanas."
+        },
+        {
+          q: "Choose the best connectors to order a short news story: '___, Don Mateo bought pine wood. ___, two young neighbors joined him. ___, forty children had new desks.'",
+          options: [
+            "Ago / Yesterday / Before",
+            "Never / Meanwhile of / Last",
+            "Because / Across / Next to",
+            "First / Soon after / In the end"
+          ],
+          answer: 3,
+          explanation: "'First' (primero), 'Soon after' (poco después) e 'In the end' (al final) dan orden cronológico claro a una nota periodística A2."
         }
       ]
     },
@@ -1581,6 +2336,39 @@ window.PHASE_2 = [
           options: ["whispered", "emphasized", "mumbled", "guessed"],
           answer: 1,
           explanation: "'Emphasized' transmite con precisión que la entrevistada recalcó o puso especial énfasis en una idea clave."
+        },
+        {
+          q: "In 'Servers in Backpacks', who did Elena credit as the true 'unsung heroes' of the offline digital library project?",
+          options: [
+            "Silicon Valley hardware sponsors",
+            "The city telecom providers",
+            "The dedicated village teachers whose perseverance sparked a lasting ripple effect for students",
+            "International airline crews"
+          ],
+          answer: 2,
+          explanation: "Elena recalcó que la tecnología era solo el medio y que los verdaderos héroes anónimos ('unsung heroes') eran los maestros rurales."
+        },
+        {
+          q: "Three engineers ___ to install solar-powered local servers, creating a ___ across eighteen highland schools.",
+          options: [
+            "retraced an initiative / plot twist",
+            "accommodated an odds / tight curve",
+            "steeped a server / dry run",
+            "spearheaded an initiative / ripple effect"
+          ],
+          answer: 3,
+          explanation: "'Spearhead an initiative' (encabezar/impulsar una iniciativa) y 'ripple effect' (efecto multiplicador positivo) elevan de inmediato el registro narrativo."
+        },
+        {
+          q: "Which sentence uses expressive B2+/C1 reporting verbs with accurate grammar?",
+          options: [
+            "Elena emphasized me that offline servers worked without fibre.",
+            "Elena pointed to that the boards were refurbished Raspberry Pis.",
+            "Elena recalled how highland teachers used to walk for hours to print encyclopedia pages, and pointed out that local Wi-Fi worked right away.",
+            "Elena admitted to teachers walked hours every weekend."
+          ],
+          answer: 2,
+          explanation: "'Recalled how...' y 'pointed out that...' evitan repetir 'said' con sintaxis impecable (recuerda que 'emphasize' es transitivo directo: nunca *'emphasized me'*)."
         }
       ]
     }
@@ -1667,6 +2455,34 @@ window.PHASE_2 = [
           ],
           answer: 1,
           explanation: "'Visited' (regular) y 'met' (irregular de 'meet') mantienen toda la crónica coherentemente en Past Simple."
+        },
+        {
+          q: "In today's podcast dialogue, why did Fabi and Ana's regional train stop between two olive groves?",
+          options: [
+            "Because of a heavy snowstorm",
+            "Because the driver forgot the map",
+            "Because a flock of sheep had wandered onto the tracks",
+            "Because the station in Assisi was closed"
+          ],
+          answer: 2,
+          explanation: "En el diálogo Ana cuenta el giro inesperado: 'As it turned out, a flock of sheep had wandered onto the tracks!'."
+        },
+        {
+          q: "To close the podcast episode with a warm lesson, Fabi says: '___, we learned that kind people are everywhere!'",
+          options: ["In the end", "At first of", "Suddenly ago", "Across from"],
+          answer: 0,
+          explanation: "'In the end, we learned that...' ('Al final, aprendimos que...') es la expresión clave para cerrar un relato o programa."
+        },
+        {
+          q: "Which opening sentence is natural and accurate for Fabi as host of an English travel show?",
+          options: [
+            "Welcome in program! Last week Ana and I travel to Rome.",
+            "Hello listeners! Yesterday we are going in Assisi.",
+            "Good evening! Last week we did traveled to Italy.",
+            "Hello everyone, and welcome to today's program! Last week, Ana and I traveled to Assisi."
+          ],
+          answer: 3,
+          explanation: "'Welcome to today's program! Last week, Ana and I traveled to...' combina la frase profesional de bienvenida con Past Simple correcto."
         }
       ]
     },
@@ -1723,6 +2539,39 @@ window.PHASE_2 = [
           ],
           answer: 0,
           explanation: "'Go off script' es una metáfora periodística y cotidiana ideal para planes que toman un rumbo improvisado."
+        },
+        {
+          q: "According to 'Mastering the Art of Co-Hosted Storytelling', what does real C1 fluency look like when co-hosting with someone at a different proficiency level?",
+          options: [
+            "Speaking as fast as possible so there is never a second of silence",
+            "Showing off obscure vocabulary that leaves your partner behind",
+            "Interrupting your co-host to fix minor pronunciation slips",
+            "Creating generous conversational rhythm, reacting warmly to your co-host's cues, and painting crisp, engaging scenes"
+          ],
+          answer: 3,
+          explanation: "El texto enfatiza que la fluidez C1 auténtica construye ritmo conversacional generoso, reacciona con calidez a las señales de la compañera y pinta escenas claras."
+        },
+        {
+          q: "Thanks, Fabi—___, there we were in carriage three while my laptop battery blinked at twelve percent!",
+          options: [
+            "leaving off where you picked",
+            "picking up right where you left off",
+            "cutting off where you stepped",
+            "turning out where you left"
+          ],
+          answer: 1,
+          explanation: "'Picking up right where you left off' ('retomando justo donde te quedaste') enlaza dos intervenciones con total naturalidad."
+        },
+        {
+          q: "Choose the sentence that uses C1 dramatic negative inversion ('Hardly...') accurately:",
+          options: [
+            "Hardly we had opened our notebooks when the baker shared warm focaccia.",
+            "Hardly did we had sat down than the train stopped.",
+            "Hardly had we sat down that the train was stopping.",
+            "Hardly had we sat down in the carriage when the train came to a stop between two olive groves."
+          ],
+          answer: 3,
+          explanation: "La inversión negativa con 'Hardly' sigue el patrón 'Hardly + had + sujeto + participio pasado ... when + Past Simple'."
         }
       ]
     }
@@ -1799,6 +2648,39 @@ window.PHASE_2 = [
           options: ["next", "across", "front", "between"],
           answer: 1,
           explanation: "'Across from' (frente a / cruzando) es la preposición exacta que lleva 'from'."
+        },
+        {
+          q: "In the Day 30 reading 'Thirty Days of Courage and Consistency', what is learning to speak English every day compared to?",
+          options: [
+            "Walking a long Camino step by step with faithfulness and gratitude",
+            "Running a hundred-meter sprint alone",
+            "Memorizing an entire dictionary in one night",
+            "Fixing an airplane engine"
+          ],
+          answer: 0,
+          explanation: "La lectura compara estos primeros treinta días con avanzar fielmente en una peregrinación ('felt like step one of a long Camino')."
+        },
+        {
+          q: "___, my English is stronger every week, and our halfway celebration is truly ___!",
+          options: [
+            "Across from / muddy",
+            "Twice a day / broken",
+            "On the corner / sleepy",
+            "Step by step / unforgettable"
+          ],
+          answer: 3,
+          explanation: "'Step by step' (paso a paso) y 'unforgettable' (inolvidable) celebran el crecimiento constante de Fabi en estos 30 días."
+        },
+        {
+          q: "Which short story combines Phase 2 time expressions and Past Simple verbs 100% accurately?",
+          options: [
+            "Two months ago I am in Bogotá, interview a baker, and feel happy.",
+            "Yesterday ago we went to Mass, see the choir, and were grateful.",
+            "Last month we visited an ancient church, met a kind volunteer, and felt deeply grateful.",
+            "In last Sunday I was went to the plaza and writed a note."
+          ],
+          answer: 2,
+          explanation: "'Last month' (sin preposición 'in') junto con 'visited', 'met' y 'felt' demuestra un manejo sólido del relato en pasado de nivel A2."
         }
       ]
     },
@@ -1855,6 +2737,39 @@ window.PHASE_2 = [
           ],
           answer: 1,
           explanation: "'There seems to have been a mix-up' es la fórmula diplomática por excelencia para resolver errores de reserva sin confrontación."
+        },
+        {
+          q: "In 'Halfway Up the Mountain', what software analogy describes moving from knowing B2 grammar rules to owning a C1 voice?",
+          options: [
+            "Compiling binary machine code by hand",
+            "Overloading a server until latency spikes",
+            "Refactoring working code into clean, expressive architecture built on precision, rhythm, and emotional resonance",
+            "Replacing every human conversation with automated scripts"
+          ],
+          answer: 2,
+          explanation: "La lectura compara la fluidez C1 con refactorizar código funcional para volverlo limpio, preciso y expresivo ('refactoring working code into clean, expressive architecture')."
+        },
+        {
+          q: "___, pairing technical scenarios with meaningful travel stories is why we've ___ over these first thirty days.",
+          options: [
+            "Out of nowhere / beat our stride",
+            "Under the impression / cut a long way",
+            "Off the beaten track / hit a mix-up",
+            "In retrospect / come a long way"
+          ],
+          answer: 3,
+          explanation: "'In retrospect' (en retrospectiva) y 'have come a long way' (haber avanzado muchísimo) sintetizan el progreso de este hito."
+        },
+        {
+          q: "Which sentence seamlessly combines negative inversion, Past Perfect flashback, and idiomatic Phase 2 storytelling?",
+          options: [
+            "Little did I know when our train stopped—after I had spent weeks planning every transfer—that the delay would prove a blessing in disguise.",
+            "Little I knew when our train stopped—after I spent weeks planning—that it would turn out a tourist trap in disguise.",
+            "Hardly had our train stopped than I was knowing we had come a long way.",
+            "In retrospect of the trip, I used to realize that the hotel had frozen our mix-up."
+          ],
+          answer: 0,
+          explanation: "Integra inversión negativa C1 ('Little did I know...'), Past Perfect para acción previa ('after I had spent...') y el modismo 'a blessing in disguise'."
         }
       ]
     }

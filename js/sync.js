@@ -523,16 +523,30 @@
 
       const base = this.cleanSupabaseBaseUrl();
       const fnUrl = `${base}/functions/v1/writing-coach`;
-      const res = await fetch(fnUrl, {
-        method: "POST",
-        headers: this.buildSupabaseHeaders({ "Content-Type": "application/json" }),
-        body: JSON.stringify({
-          roomId: this.roomId,
-          profile,
-          text,
-          context
-        })
-      });
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 30000);
+
+      let res;
+      try {
+        res = await fetch(fnUrl, {
+          method: "POST",
+          headers: this.buildSupabaseHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify({
+            roomId: this.roomId,
+            profile,
+            text,
+            context
+          }),
+          signal: controller.signal
+        });
+      } catch (fetchErr) {
+        clearTimeout(timeoutId);
+        if (fetchErr && fetchErr.name === "AbortError") {
+          throw new Error("El Tutor IA tardó más de 30 segundos en responder. Intenta de nuevo en unos segundos.");
+        }
+        throw new Error("Error de red al conectar con el Tutor IA. Revisa tu conexión a internet.");
+      }
+      clearTimeout(timeoutId);
 
       let data = null;
       try {

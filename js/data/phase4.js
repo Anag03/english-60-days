@@ -76,6 +76,39 @@ window.PHASE_4 = [
           ],
           answer: 2,
           explanation: "'I have never + past participle' expresses that something has not happened in your life up to the present."
+        },
+        {
+          q: "According to Fabi's reading, what risk did she once take for a great journalism story?",
+          options: [
+            "She flew to London without a hotel reservation.",
+            "She interrupted a live television broadcast.",
+            "She moved abroad for two years after college.",
+            "She traveled five hours by bus to interview a rural choir."
+          ],
+          answer: 3,
+          explanation: "En la lectura, Fabi cuenta que viajó cinco horas en autobús para entrevistar a un coro rural y salir de su zona de confort."
+        },
+        {
+          q: "Choose the vocabulary phrase that best completes the sentence: '___ my hands were shaking during the interview, but after two minutes I felt calm.'",
+          options: [
+            "At first",
+            "Abroad",
+            "Unforgettable",
+            "Have you ever"
+          ],
+          answer: 0,
+          explanation: "'At first' significa 'Al principio' y sirve para contrastar cómo te sentías al comenzar una experiencia frente a lo que pasó después."
+        },
+        {
+          q: "Your friend says, 'Yes, I have lived abroad!' Which spontaneous follow-up question uses the correct tense?",
+          options: [
+            "Awesome! Where have you lived in 2021?",
+            "Awesome! Where did you live, and what did you like most about it?",
+            "Awesome! Have you ever live there last year?",
+            "Awesome! When have you moved back home?"
+          ],
+          answer: 1,
+          explanation: "Al pedir detalles específicos sobre una experiencia pasada ya mencionada (dónde, cuándo, cómo fue), cambiamos de Present Perfect a Past Simple ('Where did you live?')."
         }
       ]
     },
@@ -132,6 +165,39 @@ window.PHASE_4 = [
           ],
           answer: 0,
           explanation: "'Crossed paths with' naturally expresses meeting someone unexpectedly or memorably along one's journey."
+        },
+        {
+          q: "According to Ana's reading, how does surviving high-stakes spontaneous exchanges permanently change learners?",
+          options: [
+            "They memorize longer lists of irregular verbs before speaking.",
+            "They avoid unscripted meetings unless slides are translated first.",
+            "They realize formal grammar rules no longer exist in C1 English.",
+            "They stop treating grammar as a fragile museum piece and start using it as a resilient toolkit."
+          ],
+          answer: 3,
+          explanation: "The reading highlights that stretch experiences rewire our cognitive relationship with English from fragile perfectionism into practical, resilient agility."
+        },
+        {
+          q: "Which sentence uses 'step out of one's comfort zone' in a polished professional register?",
+          options: [
+            "Volunteering to moderate the international post-mortem forced me to step out of my comfort zone, yet it accelerated my confidence enormously.",
+            "I stepped out from the comfort zone of mine when the server had errors.",
+            "Stepping outside comfort zones is once in a lifetime every Monday.",
+            "She comforted out of her step zone during the keynote."
+          ],
+          answer: 0,
+          explanation: "'Step out of [one's] comfort zone' is the idiomatic collocation for deliberately taking on an unfamiliar, growth-inducing challenge."
+        },
+        {
+          q: "Select the response that executes the full C1 3-step experiential arc (Present Perfect headline -> Past Simple/Continuous scene -> Present Perfect takeaway):",
+          options: [
+            "I debugged a live outage last Friday. It was stressful while traffic spiked, so yesterday I wrote a runbook.",
+            "I've encountered zero-day vulnerabilities twice in my career; the hairiest one hit while we were deploying on a Friday evening, and ever since then I've championed automated canary rollbacks.",
+            "Have I ever seen an outage? I had seen two so far when we deployed last Friday, and since then I championed rollbacks.",
+            "I have deployed on a Friday evening last November, and while traffic was spiking, I have learned a huge lesson."
+          ],
+          answer: 1,
+          explanation: "Option B opens with Present Perfect ('I've encountered... twice'), sets the specific scene with Past Simple/Continuous ('hit while we were deploying'), and extracts present relevance with Present Perfect ('ever since then I've championed')."
         }
       ]
     }
@@ -208,6 +274,39 @@ window.PHASE_4 = [
           options: ["because", "so", "but", "for"],
           answer: 2,
           explanation: "'Used to' describes a past habit that is no longer true, so 'but' naturally introduces the contrast with 'now'."
+        },
+        {
+          q: "In today's dialogue, what personal victory did Fabi share from yesterday?",
+          options: [
+            "She understood the main idea of a short English news clip without subtitles.",
+            "She wrote a twenty-page magazine article in one hour.",
+            "She gave a programming lecture at Ana's university.",
+            "She memorized five hundred phrasal verbs overnight."
+          ],
+          answer: 0,
+          explanation: "En el diálogo, Fabi cuenta con alegría que ayer escuchó un clip corto de noticias en inglés y entendió la idea principal sin subtítulos."
+        },
+        {
+          q: "Complete the sentence with today's vocabulary: 'Practicing aloud with a good friend helps you ___ of making mistakes.'",
+          options: [
+            "step by step",
+            "make progress",
+            "keep practicing",
+            "overcome fear"
+          ],
+          answer: 3,
+          explanation: "'Overcome fear' significa 'superar el miedo' (en este caso, el miedo a equivocarse al hablar)."
+        },
+        {
+          q: "Choose the grammatically correct sentence to celebrate your current confidence:",
+          options: [
+            "Now I feel much more confident about asking spontaneous questions in English!",
+            "Now I feel much more confident to ask spontaneous questions on English!",
+            "I used to feeling confident, and now I am get better!",
+            "Now I am more confidence for speak without notes!"
+          ],
+          answer: 0,
+          explanation: "Después de 'feel confident about' usamos un sustantivo o un verbo terminado en '-ing' ('asking')."
         }
       ]
     },
@@ -264,6 +363,39 @@ window.PHASE_4 = [
           ],
           answer: 1,
           explanation: "When a practiced habit requires no conscious effort, we say it has 'become second nature'."
+        },
+        {
+          q: "According to Ana's reading, what is actually happening neurologically when an upper-intermediate learner 'hits a plateau'?",
+          options: [
+            "The brain has reached its permanent biological limit for second-language syntax.",
+            "Short-term vocabulary memory is erasing older grammatical rules.",
+            "Conscious grammar monitoring is replacing associative fluency.",
+            "Quiet background consolidation is occurring as the brain prunes slow translation pathways and strengthens faster associative networks."
+          ],
+          answer: 3,
+          explanation: "The reading explains that an apparent plateau is active background consolidation—pruning slow translation routes in favor of direct associative fluency."
+        },
+        {
+          q: "Choose the most natural C1 collocation featuring 'breakthrough':",
+          options: [
+            "Trusting high-frequency chunks instead of monitoring every rule mid-sentence marked a major breakthrough in my spoken fluency.",
+            "I did a big breakthrough on English grammar rules yesterday night.",
+            "She breakthrough-ed the plateau after three Rust tutorials.",
+            "Having a plateau was my favorite breakthrough of stagnation."
+          ],
+          answer: 0,
+          explanation: "'Mark/have/achieve a major breakthrough in...' is the idiomatic upper-register collocation for a decisive leap forward."
+        },
+        {
+          q: "A teammate feels discouraged learning asynchronous Rust and C1 tech English simultaneously. Which response models nuanced C1 encouragement?",
+          options: [
+            "Both are easy if you just study harder and never make mistakes.",
+            "Don't worry, nobody ever hits plateaus in programming or languages.",
+            "Both carry a steep learning curve upfront, so hitting a temporary plateau is par for the course—once you get the hang of the core patterns, though, they'll start feeling like second nature.",
+            "You should quit one of them immediately because plateaus mean total stagnation."
+          ],
+          answer: 2,
+          explanation: "Option C weaves 'steep learning curve', 'hitting a temporary plateau', 'get the hang of', and 'second nature' into diplomatic, natural C1 encouragement."
         }
       ]
     }
@@ -340,6 +472,39 @@ window.PHASE_4 = [
           ],
           answer: 1,
           explanation: "Someone who is 'trustworthy' is dependable and keeps your confidence."
+        },
+        {
+          q: "According to today's dialogue, where did Ana and Fabi first meet?",
+          options: [
+            "At a software engineering hackathon in Madrid",
+            "In a university journalism class",
+            "On an international airplane flight",
+            "At their parish youth group, where they talked for two hours straight"
+          ],
+          answer: 3,
+          explanation: "En el diálogo recuerdan que se conocieron en el grupo juvenil de la parroquia ('parish youth group') y conversaron durante dos horas seguidas."
+        },
+        {
+          q: "Complete the sentence with today's vocabulary: 'Every Sunday, our ___ comes together to pray, serve, and welcome new families.'",
+          options: [
+            "parish community",
+            "profession",
+            "victory",
+            "table"
+          ],
+          answer: 0,
+          explanation: "'Parish community' significa 'comunidad parroquial', el corazón de la lectura y conversación de hoy."
+        },
+        {
+          q: "Which sentence uses a relative clause and phrasal verb accurately to define true friendship?",
+          options: [
+            "A true friend is someone which you can count with every day.",
+            "A true friend is a place where encourages you in difficult days.",
+            "A true friend is someone what gets along well on everybody.",
+            "A true friend is someone who listens with kindness and whom you can count on in every season."
+          ],
+          answer: 3,
+          explanation: "Usamos 'someone who...' para describir cualidades de una persona y el phrasal verb correcto 'count on' (contar con alguien)."
         }
       ]
     },
@@ -396,6 +561,39 @@ window.PHASE_4 = [
           ],
           answer: 1,
           explanation: "'Tight-knit' (or 'closely knit') describes a group of people bound together by strong mutual care and active relationships."
+        },
+        {
+          q: "In Ana's reading, how does C.S. Lewis contrast romantic lovers with true friends?",
+          options: [
+            "Lovers prefer written letters, whereas friends prefer spontaneous debates.",
+            "Lovers avoid shared projects, whereas friends work exclusively in the same profession.",
+            "Lovers stand face to face absorbed in each other, while friends stand side by side absorbed in a common quest.",
+            "Lovers rely on utility, whereas friends rely purely on algorithmic feeds."
+          ],
+          answer: 2,
+          explanation: "The reading cites C.S. Lewis's famous image: friends stand side by side united by a shared mission, faith, or intellectual quest."
+        },
+        {
+          q: "Choose the sentence that uses 'through thick and thin' with accurate C1 nuance:",
+          options: [
+            "We coded the microservice through thick and thin bandwidth cables.",
+            "She sliced the bread through thick and thin pieces for Sunday lunch.",
+            "They hit it off through thick and thin within thirty seconds of meeting.",
+            "Friendships of utility fade when convenience ends, whereas virtue friendships endure through thick and thin."
+          ],
+          answer: 3,
+          explanation: "'Through thick and thin' expresses steadfast loyalty across both prosperous and trying circumstances."
+        },
+        {
+          q: "Which sentence demonstrates polished C1 reciprocal phrasing when describing engineering culture?",
+          options: [
+            "Engineers who cultivate ego-free camaraderie and actively bring out the best in one another consistently outperform isolated lone wolves.",
+            "Engineers which cultivate camaraderie bring the best out on themselves alone.",
+            "Each other of the engineers outperformed lone wolves by thick and thin.",
+            "Remote developers hit off one another's code without any reciprocity."
+          ],
+          answer: 0,
+          explanation: "Combining 'cultivate ego-free camaraderie' with the reciprocal pronoun 'one another' produces idiomatic, high-register prose."
         }
       ]
     }
@@ -482,6 +680,39 @@ window.PHASE_4 = [
           ],
           answer: 2,
           explanation: "Bouncing the conversation back with a follow-up question keeps the dialogue balanced and engaging."
+        },
+        {
+          q: "According to Fabi's reading, what is the real secret behind great small talk?",
+          options: [
+            "Genuine curiosity, a warm smile, and commenting on something you both share right now",
+            "Memorizing long academic words from a dictionary before speaking",
+            "Talking for ten minutes straight without letting the other person speak",
+            "Asking people private questions about their salary right away"
+          ],
+          answer: 0,
+          explanation: "La lectura destaca que el verdadero secreto no es usar vocabulario complicado, sino mostrar curiosidad genuina, sonreír y comentar algo compartido en el momento."
+        },
+        {
+          q: "Before walking to the next conference room, you give your email card to a friendly reporter and say:",
+          options: [
+            "What brings you here?",
+            "How about you?",
+            "Never speak to me again!",
+            "Here is my card—let's stay in touch!"
+          ],
+          answer: 3,
+          explanation: "'Let's stay in touch!' significa '¡Sigamos en contacto!' y es la frase ideal al intercambiar correos o redes al despedirse."
+        },
+        {
+          q: "Someone at an international seminar asks you, 'Is this your first time here?' Which reply uses the complete 3-part Small Talk Formula?",
+          options: [
+            "Yes, it is! I came to learn about digital journalism tools, and the first talk was inspiring. How about you?",
+            "Yes.",
+            "No, second time. Bye.",
+            "Maybe, I am journalist from radio."
+          ],
+          answer: 0,
+          explanation: "La opción A aplica la fórmula completa: responde con calidez ('Yes, it is!'), añade un detalle interesante y devuelve la pelota ('How about you?')."
         }
       ]
     },
@@ -538,6 +769,39 @@ window.PHASE_4 = [
           ],
           answer: 1,
           explanation: "'Speaking of which' smoothly pivots onto a related detail sparked by the previous remark."
+        },
+        {
+          q: "According to Ana's reading, what two moments on international calls or events do remote engineers often find hardest?",
+          options: [
+            "Explaining database schemas and writing pull-request descriptions",
+            "Pronouncing programming acronyms and sharing their screen",
+            "Reading agenda bullet points and muting their microphones",
+            "Navigating the unstructured three minutes before everyone joins a call and executing a graceful exit when a chat needs to end"
+          ],
+          answer: 3,
+          explanation: "The reading notes that open-ended icebreaking before meetings start and wrapping up networking chats gracefully test social fluency far more than technical jargon."
+        },
+        {
+          q: "Choose the sentence that uses 'wrap up' idiomatically in an engineering meeting:",
+          options: [
+            "Before we wrap up today's standup, let's confirm who's on call for Friday's release window.",
+            "Please wrap up the source code inside a paper envelope.",
+            "We wrapped to up the conference keynote at 9:00 AM sharp.",
+            "I don't want to wrap up you from grabbing coffee."
+          ],
+          answer: 0,
+          explanation: "'Wrap up [a meeting/chat/sync]' means to bring a discussion or session to a tidy, purposeful close."
+        },
+        {
+          q: "Two minutes of pre-meeting small talk about Dublin weather have passed, and the product director just joined the Zoom bridge. Which C1 pivot transitions smoothly to business?",
+          options: [
+            "Stop talking about rain immediately because the boss is here.",
+            "On a slightly different note—now that everyone's on the call, shall we dive into the Q3 latency milestones?",
+            "Speaking of rain, latency is wet today.",
+            "I don't want to keep you, goodbye everyone."
+          ],
+          answer: 1,
+          explanation: "'On a slightly different note—now that everyone's on the call, shall we dive into...?' acknowledges the tone shift warmly while taking crisp leadership of the agenda."
         }
       ]
     }
@@ -619,6 +883,39 @@ window.PHASE_4 = [
           ],
           answer: 1,
           explanation: "Use 'that' (or 'which') for things/devices and 'to + base verb' to express purpose."
+        },
+        {
+          q: "In today's dialogue, how did Fabi describe a lapel microphone so Ana could guess it without Spanish?",
+          options: [
+            "She drew a picture on paper and stayed silent.",
+            "She translated the word from a bilingual dictionary.",
+            "She called it a huge wooden musical instrument for concerts.",
+            "She explained it as a small metal or plastic object that journalists put on someone's jacket to record their voice clearly."
+          ],
+          answer: 3,
+          explanation: "En el diálogo, Fabi describe qué es ('a small metal or plastic object') y para qué sirve ('to record their voice clearly'), logrando que Ana adivine 'lapel microphone' al instante."
+        },
+        {
+          q: "You want to explain 'newsletter' using a comparison phrase from today's vocabulary. Which option is best?",
+          options: [
+            "It's similar to a short newspaper, but it arrives directly in your email inbox every week.",
+            "What do you call a kitchen spoon?",
+            "You use it to boil hot water.",
+            "It's a person who drives a bus."
+          ],
+          answer: 0,
+          explanation: "'It's similar to..., but...' te permite explicar cualquier palabra comparándola con algo sencillo que tu oyente ya conoce."
+        },
+        {
+          q: "Mid-conversation, you forget the English word 'deadline' (fecha límite de entrega). Which circumlocution rescue keeps your English flowing?",
+          options: [
+            "Wait, how do you say 'fecha límite' in English?",
+            "I forgot the word so I cannot finish my story.",
+            "It's the exact time or day when a journalist must finish and send an article to the editor.",
+            "It's a tool made of plastic inside my bag."
+          ],
+          answer: 2,
+          explanation: "Usar 'It's the time/day when...' explica la situación con total claridad sin recurrir al español ni frenar la conversación."
         }
       ]
     },
@@ -675,6 +972,39 @@ window.PHASE_4 = [
           ],
           answer: 1,
           explanation: "Launching straight into a crisp functional paraphrase with 'Essentially,...' communicates the exact architectural requirement with zero loss of authority."
+        },
+        {
+          q: "In Ana's reading, what do cognitive linguists call the ability to bypass momentary lexical gaps or audience mismatches without losing conversational rhythm?",
+          options: [
+            "Strategic competence",
+            "Eventual consistency",
+            "Syntactic stagnation",
+            "Literal transliteration"
+          ],
+          answer: 0,
+          explanation: "The reading defines 'strategic competence' as the real-time agility to reframe ideas smoothly whenever a term slips your mind or jargon puzzles an audience."
+        },
+        {
+          q: "Which sentence uses 'In rough terms' naturally to demystify a technical mechanism?",
+          options: [
+            "In rough terms, the developer shouted angrily at the terminal.",
+            "We signed the legal contract in rough terms of exact precision.",
+            "She coded in rough terms syntax errors on line forty.",
+            "In rough terms, a content delivery network works like keeping local copies of a newspaper in twenty cities rather than shipping every issue from headquarters."
+          ],
+          answer: 3,
+          explanation: "'In rough terms' signals an accessible, high-level conceptual analogy before diving into granular implementation details."
+        },
+        {
+          q: "A non-technical editorial director frowns when a teammate mentions 'rate limiting' during a joint media-tech planning call. Which C1 intervention models executive clarity?",
+          options: [
+            "Rate limiting means HTTP 429 token-bucket throttling per IP subnet, obviously.",
+            "Don't worry about it, it's purely backend math.",
+            "Put simply, it's akin to a museum turnstile that lets visitors enter steadily so a sudden crowd never overwhelms the building.",
+            "In other words, rate limiting limits the rate of limits."
+          ],
+          answer: 2,
+          explanation: "Pairing 'Put simply,' with 'it's akin to...' and a vivid everyday analogy translates technical architecture respectfully for cross-functional stakeholders."
         }
       ]
     }
@@ -756,6 +1086,39 @@ window.PHASE_4 = [
           ],
           answer: 0,
           explanation: "A 'witness' (testigo) is someone who gives living testimony to faith, hope, or truth through their life."
+        },
+        {
+          q: "In today's dialogue, which famous reminder from Carlo Acutis does Ana say speaks powerfully to social-media culture?",
+          options: [
+            "Only computer engineers can understand modern media.",
+            "Teenagers should never play soccer or video games.",
+            "Websites should only be written in Latin.",
+            "Everyone is born an original, not a photocopy."
+          ],
+          answer: 3,
+          explanation: "En el diálogo, Ana recuerda la célebre frase de Carlo Acutis de que todos nacemos como originales y no como fotocopias."
+        },
+        {
+          q: "Complete the sentence with today's vocabulary: 'Carlo designed an international ___ about Eucharistic miracles that travelled to parishes worldwide.'",
+          options: [
+            "exhibition",
+            "teenager",
+            "photocopy",
+            "highway"
+          ],
+          answer: 0,
+          explanation: "'Exhibition' significa 'exposición' (tanto física como digital) y es una palabra clave de la lectura de hoy."
+        },
+        {
+          q: "Choose the sentence that uses 'not only..., but also...' correctly for a journalism biography:",
+          options: [
+            "He not only creating websites, also he helps poor people.",
+            "Not only she wrote inspiring articles, or forgot her neighbors.",
+            "He not only used his computer talents to share faith, but also brought hot meals to poor neighbors every evening.",
+            "He used not only websites, therefore sleeping bags."
+          ],
+          answer: 2,
+          explanation: "'Not only... but also...' ('no solo..., sino que también...') une dos acciones paralelas en pasado ('used... brought') para destacar dos facetas admirables de una vida."
         }
       ]
     },
@@ -812,6 +1175,39 @@ window.PHASE_4 = [
           ],
           answer: 1,
           explanation: "'To harness' (originally putting a harness on a horse or river power) means to channel energy or resources constructively toward a goal."
+        },
+        {
+          q: "According to Ana's reading, how do thoughtful Catholic communicators avoid both uncritical techno-optimism and fearful retreat?",
+          options: [
+            "They recognize technologies as amplifiers of human intention, engaging the digital agora from within while anchoring identity in timeless truth.",
+            "They treat all digital algorithms as spiritually neutral and infallible.",
+            "They abandon software engineering entirely in favor of printed pamphlets.",
+            "They measure spiritual fruitfulness solely through viral click metrics."
+          ],
+          answer: 0,
+          explanation: "The reading emphasizes charting a rich third path: recognizing digital tools as amplifiers of human intention while remaining rooted in prayer and truth."
+        },
+        {
+          q: "Which sentence uses 'counterweight' with precise C1 idiomatic nuance?",
+          options: [
+            "We measured the server rack's counterweight in gigabytes.",
+            "She counterweighted the HTML layout with extra CSS files.",
+            "Outrage metrics are a helpful counterweight for becoming a photocopy.",
+            "Daily Eucharistic stillness and face-to-face charity act as a vital counterweight to the relentless pull of algorithmic conformity."
+          ],
+          answer: 3,
+          explanation: "A 'counterweight' (contrapeso) is a balancing stabilizing force that prevents an opposing pressure from dominating."
+        },
+        {
+          q: "Select the cultural-commentary sentence that pairs C1 rhetorical contrast ('Rather than...') with an elevated register:",
+          options: [
+            "Rather than to retreat from modern platforms, ethical builders are force for good.",
+            "Rather than retreating from modern media, principled engineers and journalists collaborate to ensure technology remains a genuine force for good.",
+            "Rather of retreating from platforms, they harnessed clicks.",
+            "Far from rather retreating, digital tools hit home."
+          ],
+          answer: 1,
+          explanation: "'Rather than + -ing' balanced with 'ensure technology remains a genuine force for good' achieves crisp, persuasive C1 essay cadence."
         }
       ]
     }
@@ -898,6 +1294,39 @@ window.PHASE_4 = [
           ],
           answer: 1,
           explanation: "Giving individual digits ('one-three' vs. 'three-zero') immediately eliminates teen/ty ambiguity on audio calls."
+        },
+        {
+          q: "In today's dialogue, what detail did Fabi correct when Ana double-checked the guest email address?",
+          options: [
+            "The domain ended in '.com' instead of '.org'.",
+            "The soundcheck was actually at 5:50 PM.",
+            "Her name started with 'P' instead of 'F'.",
+            "The address used a dash ('f-press'), not a dot ('f.press'), before '@mediahub.org'."
+          ],
+          answer: 3,
+          explanation: "En el diálogo, Fabi aclara con precisión que el correo lleva guion ('f-dash-press, with a hyphen') y no punto ('f-dot-press')."
+        },
+        {
+          q: "After writing down a guest's phone number and date on an audio call, which vocabulary phrase confirms the facts professionally?",
+          options: [
+            "Let me read that back to you to make sure I wrote everything down right.",
+            "You're breaking up, goodbye!",
+            "I will guess the numbers tomorrow.",
+            "Speak faster without stopping."
+          ],
+          answer: 0,
+          explanation: "'Let me read that back to you' ('Déjame leerte eso de vuelta para confirmar') demuestra rigor periodístico y evita malentendidos."
+        },
+        {
+          q: "During a phone interview without video, a foreign guest says their last name very quickly. Which polite clarification sentence works best?",
+          options: [
+            "What? Spell!",
+            "I don't understand English names, write me in Spanish.",
+            "Sorry, I want to make sure I spell your last name accurately—could you spell it out for me letter by letter, please?",
+            "Never mind your last name, we don't need it."
+          ],
+          answer: 2,
+          explanation: "Pedir que deletreen el apellido con cortesía ('could you spell it out for me... please?') te hace sonar profesional, cuidadosa y segura."
         }
       ]
     },
@@ -954,6 +1383,39 @@ window.PHASE_4 = [
           ],
           answer: 1,
           explanation: "'Just to make sure we're on the same page, am I right in thinking that...?' politely verifies alignment before moving forward."
+        },
+        {
+          q: "According to Ana's reading, why do audio-only international bridges demand 'deliberate verbal scaffolding'?",
+          options: [
+            "Because engineers prefer speaking without agendas or timestamps",
+            "Because UTC offsets are identical across every continent",
+            "Because audio calls never involve technical terminology",
+            "Because without visual cues, compressed bandwidth and overlapping accented speech can easily breed subtle misalignments on ports, times, or task ownership"
+          ],
+          answer: 3,
+          explanation: "Stripped of facial expressions and screen-sharing cues, audio-only calls require explicit verbal checkpoints to eliminate ambiguity."
+        },
+        {
+          q: "Choose the sentence that uses 'echo back' naturally in a remote incident bridge:",
+          options: [
+            "Before we wrap up the call, let me echo back our three rollback triggers to confirm I captured every threshold accurately.",
+            "My microphone echoed back loudly because two laptops were unmuted.",
+            "Please echo to back the email attachment before Friday.",
+            "We echoed back on the cracks of the deployment."
+          ],
+          answer: 0,
+          explanation: "In professional communication, 'echo back [decisions/action items]' means restating agreed points in your own words to verify 100% alignment."
+        },
+        {
+          q: "Which C1 closing check models diplomatic precision on an audio-only live-stream coordination call?",
+          options: [
+            "Okay, hope everything works at two-ish, bye.",
+            "Did you say fifty or fifteen? Whatever, see you Friday.",
+            "Just so nothing slips through the cracks: we're locking the stream feed at fourteen-fifteen—one-four, one-five—UTC, and Fabiana is confirming guest audio from Studio B, correct?",
+            "Repeat the entire thirty-minute call again slowly."
+          ],
+          answer: 2,
+          explanation: "Option C integrates an idiomatic purpose clause ('Just so nothing slips through the cracks'), phonetic digit confirmation ('one-four, one-five'), explicit time zone ('UTC'), and clear ownership verification."
         }
       ]
     }
@@ -1035,6 +1497,39 @@ window.PHASE_4 = [
           options: ["who", "which in", "where", "what"],
           answer: 2,
           explanation: "'A custom/tradition where...' naturally introduces what people do during that occasion."
+        },
+        {
+          q: "According to Fabi's reading, what do foreign guests want when you explain your culture in English?",
+          options: [
+            "To feel the warmth, sensory details, and joy of the family table rather than hear a dry dictionary definition",
+            "To memorize a twenty-page history textbook before dinner",
+            "To change every traditional Spanish dish name into a different food",
+            "To eat in complete silence without asking questions"
+          ],
+          answer: 0,
+          explanation: "La lectura explica que somos embajadores alegres de nuestras raíces: los visitantes quieren sentir la calidez, los aromas y la vida familiar, no una definición fría."
+        },
+        {
+          q: "Choose the vocabulary word that best fits: 'Welcoming guests with fresh coffee and an extra plate at the table is an essential part of our ___.'",
+          options: [
+            "dictionary",
+            "airport",
+            "schedule",
+            "hospitality"
+          ],
+          answer: 3,
+          explanation: "'Hospitality' ('hospitalidad') describe esa generosidad cálida de abrir nuestro hogar y nuestra mesa a los demás."
+        },
+        {
+          q: "An international colleague asks what 'hallaca' (or a traditional Christmas dish from your home) is. Which explanation applies today's cultural bridge best?",
+          options: [
+            "We don't have an English word, so it's impossible to explain.",
+            "It's food.",
+            "We keep its traditional name—it's a festive Christmas dish made with seasoned corn dough, filled with stewed meats, olives, and raisins, and wrapped in plantain leaves while the whole family gathers together!",
+            "It is an American sandwich made of bread."
+          ],
+          answer: 2,
+          explanation: "Mantener el nombre original con orgullo y añadir 'made with... filled with...' junto al contexto familiar ('gathers together') transmite el plato y la tradición de forma vívida."
         }
       ]
     },
@@ -1091,6 +1586,39 @@ window.PHASE_4 = [
           ],
           answer: 1,
           explanation: "A 'staple' (alimento básico / plato imprescindible) is a core, indispensable item in a cuisine or culture."
+        },
+        {
+          q: "What phenomenon does Ana's reading warn against as 'cultural flattening' among international professionals?",
+          options: [
+            "Speaking with clear pronunciation on global video calls",
+            "Learning idioms from British and American podcasts",
+            "Inviting foreign colleagues to try traditional Latin American coffee",
+            "Defaulting to generic international small talk while keeping one's own heritage tucked out of sight because local traditions feel difficult to translate"
+          ],
+          answer: 3,
+          explanation: "The reading contrasts 'cultural flattening' with authentic cross-cultural mediation that proudly builds bridges into your lived cultural and spiritual roots."
+        },
+        {
+          q: "Which sentence deploys 'untranslatable' with idiomatic C1 precision?",
+          options: [
+            "Though 'sobremesa' is strictly untranslatable as a single English word, unpacking its relational view of time always captivates international colleagues.",
+            "My source code was untranslatable from Python into Java.",
+            "She cooked an untranslatable corn flatbread with melted cheese.",
+            "The liturgy was untranslatable noisy on Sunday afternoon."
+          ],
+          answer: 0,
+          explanation: "In cultural discourse, 'untranslatable' refers to words encoding a rich cultural ethos that lacks a one-word lexical equivalent in another language."
+        },
+        {
+          q: "Select the sentence that models C1 non-defining appositive framing and sensory detail to mediate a cultural tradition:",
+          options: [
+            "Novenas are prayers in December and people eat sweets.",
+            "We don't have a word for novenas in English, sorry about that.",
+            "Christmas novenas—a cherished nine-evening tradition steeped in prayer and neighborhood hospitality—fill December nights with acoustic carols, laughter, and the aroma of homemade sweets.",
+            "Christmas novenas which are untranslatable staples linger the clock."
+          ],
+          answer: 2,
+          explanation: "Using em-dash non-defining appositives ('—a cherished nine-evening tradition steeped in...—') alongside sensory verbs and nouns exemplifies effortless C1 cultural mediation."
         }
       ]
     }
@@ -1177,6 +1705,39 @@ window.PHASE_4 = [
           ],
           answer: 1,
           explanation: "'In the end' naturally introduces the final resolution of a narrative."
+        },
+        {
+          q: "In today's improvised mystery dialogue, what did the young reporter and the monk discover inside the iron chest in the bell tower?",
+          options: [
+            "A modern laptop full of Python code",
+            "A ticket for a train to Paris",
+            "An empty wooden box",
+            "Hand-drawn musical scores that the parish choir thought were lost forever"
+          ],
+          answer: 3,
+          explanation: "Al final del diálogo, al girar la llave de bronce encuentran partituras musicales dibujadas a mano que el coro parroquial creía perdidas para siempre."
+        },
+        {
+          q: "Complete the story sequence with today's vocabulary: 'She knocked softly on the wooden side door. ___, a cheerful elderly monk opened it holding a lantern!'",
+          options: [
+            "Moments later",
+            "In advance",
+            "At the beginning of last year",
+            "Never before"
+          ],
+          answer: 0,
+          explanation: "'Moments later' ('Momentos después') conecta una acción con lo que ocurre inmediatamente a continuación manteniendo el suspenso."
+        },
+        {
+          q: "You are improvising a story live with Ana. She says: 'We were waiting at the quiet train station while snow was falling.' Which sentence continues the story smoothly with Past Simple?",
+          options: [
+            "Suddenly, a tall conductor walks up and gave us a ticket tomorrow!",
+            "While snow falls, we are finding a golden compass yesterday!",
+            "Suddenly, a station cat jumped onto our bench holding a tiny silver key on its collar!",
+            "Suddenly, the cat was jump on the bench!"
+          ],
+          answer: 2,
+          explanation: "Después de la escena de fondo en Past Continuous ('were waiting / was falling'), usamos 'Suddenly' + Past Simple ('jumped') para introducir la acción sorpresiva."
         }
       ]
     },
@@ -1233,6 +1794,39 @@ window.PHASE_4 = [
           ],
           answer: 1,
           explanation: "Ending 'on a cliffhanger' leaves the audience eagerly waiting to find out what happens next."
+        },
+        {
+          q: "Why does Ana's reading call theatrical 'Yes, and...' improvisation an exceptional workout for C1 spoken agility?",
+          options: [
+            "Because working memory must decode a partner's plot thread, accept its premises instantly, and build vivid grammatical structures in real time",
+            "Because speakers memorize their three lines twenty-four hours in advance",
+            "Because theatrical actors only use short three-word sentences",
+            "Because it eliminates the need for verbs or connectors"
+          ],
+          answer: 0,
+          explanation: "Real-time narrative co-construction forces simultaneous listening comprehension, creative acceptance, and varied C1 syntactic production."
+        },
+        {
+          q: "Which sentence combines 'out of nowhere' and 'plot twist' idiomatically?",
+          options: [
+            "We hit a plot twist out of nowhere plateau on Tuesday.",
+            "Out of nowhere plot twisted the database server room.",
+            "She wrote an out-of-nowhere syntax error with plot twists.",
+            "In a delightful plot twist, an encrypted radio ping arrived out of nowhere and revealed that the retired organist had designed the cipher."
+          ],
+          answer: 3,
+          explanation: "'In a delightful plot twist' sets up the narrative reversal, while 'out of nowhere' vividly conveys its sudden, unexpected arrival."
+        },
+        {
+          q: "Choose the sentence that executes dramatic C1 negative inversion ('Hardly... when...') accurately:",
+          options: [
+            "Hardly she had entered the archive room when the lantern flickered.",
+            "Hardly did she had entered the archive room than the lantern flickered.",
+            "Hardly had she entered the archive room when a hidden mechanism clicked behind the bookshelf.",
+            "Hardly had entered she the archive room before the mechanism clicked."
+          ],
+          answer: 2,
+          explanation: "C1 dramatic inversion with 'Hardly' follows the pattern 'Hardly + had + subject + past participle ... when + Past Simple clause'."
         }
       ]
     }
@@ -1314,6 +1908,39 @@ window.PHASE_4 = [
           options: ["have", "will have", "had", "having"],
           answer: 2,
           explanation: "'If I had to choose, I would pick...' uses the Second Conditional for a hypothetical choice."
+        },
+        {
+          q: "In today's dialogue, why does Fabi prefer printed paper books over e-readers?",
+          options: [
+            "Because e-readers do not work in daylight",
+            "Because she has never seen a tablet before",
+            "Because paper books weigh less in a suitcase",
+            "Because she loves underlining inspiring quotes with a pencil"
+          ],
+          answer: 3,
+          explanation: "En el diálogo, Fabi defiende su preferencia con un detalle personal: le encanta subrayar frases con lápiz en los libros de papel."
+        },
+        {
+          q: "Choose the connector from today's vocabulary that introduces a contrasting advantage: 'Voice notes feel warm and personal. ___, text messages are much easier to check in a quiet library.'",
+          options: [
+            "On the other hand",
+            "Personally, I prefer",
+            "At the age of",
+            "Moments later"
+          ],
+          answer: 0,
+          explanation: "'On the other hand' ('Por otro lado') sirve para presentar con equilibrio una ventaja del punto de vista opuesto."
+        },
+        {
+          q: "In a friendly debate, Ana says: 'Beach vacations are so relaxing!' You love the mountains. Which response follows today's polite debate formula best?",
+          options: [
+            "No, beaches are too hot and boring!",
+            "I agree 100%, mountains are terrible.",
+            "I see your point about relaxing by the ocean! Personally, though, I prefer hiking in cool mountain towns because the quiet air recharges me.",
+            "Beach is good, mountain is good, end of conversation."
+          ],
+          answer: 2,
+          explanation: "Primero validas con calidez el argumento de tu amiga ('I see your point...!') y luego expresas tu preferencia ('Personally, though, I prefer... because...') respaldada con una razón."
         }
       ]
     },
@@ -1370,6 +1997,39 @@ window.PHASE_4 = [
           ],
           answer: 1,
           explanation: "'To win someone over' means to persuade or charm someone who initially held a different view."
+        },
+        {
+          q: "Why does Ana's reading argue that C1 speakers sound *more* authoritative when they hedge strategically and concede valid counterpoints upfront?",
+          options: [
+            "Because calibrating certainty to evidence and anticipating objections demonstrates intellectual maturity rather than brittle overgeneralization",
+            "Because avoiding having any opinion at all prevents workplace disagreements",
+            "Because native speakers never defend architectural decisions",
+            "Because blunt absolutes like 'Always' are grammatically illegal in English"
+          ],
+          answer: 0,
+          explanation: "Nuanced hedging and upfront concession preempt obvious objections and signal seasoned, trustworthy judgment."
+        },
+        {
+          q: "Which sentence deploys 'To be perfectly honest' with warm, natural C1 candor?",
+          options: [
+            "To be perfectly honest, two plus two equals four.",
+            "She was to be perfectly honest angry with the compiler.",
+            "We coded to be perfectly honest microservices.",
+            "To be perfectly honest, while AI autocomplete speeds up boilerplate tests, sketching core system invariants by hand still gives me far clearer mental models."
+          ],
+          answer: 3,
+          explanation: "'To be perfectly honest,' softens a candid personal stance and pairs naturally with a concessive 'while...' clause."
+        },
+        {
+          q: "Select the statement that models C1 stance framing and symmetric concession ('Arguably...; by the same token,...'):",
+          options: [
+            "Arguably async text protects deep coding blocks; by the same token, a five-minute voice huddle often untangles architectural ambiguity ten times faster.",
+            "Arguably async text is always 100% perfect; by the same token, calls are terrible.",
+            "By the same token of arguably, I prefer voice notes than texts.",
+            "I'm inclined to thinking async text wins over tokens."
+          ],
+          answer: 0,
+          explanation: "'Arguably,...; by the same token,...' weighs two complementary truths with executive precision and C1 discourse cohesion."
         }
       ]
     }
@@ -1456,6 +2116,39 @@ window.PHASE_4 = [
           ],
           answer: 1,
           explanation: "'Looking ahead' transitions an interview smoothly toward future vision and next steps."
+        },
+        {
+          q: "In today's press-briefing dialogue, what is Ana's team's top priority for the next six months?",
+          options: [
+            "Closing the app permanently after the first storm",
+            "Charging coastal parishes an expensive monthly fee",
+            "Replacing community radio with silent text documents",
+            "Partnering with local community radio journalists so verified audio bulletins reach elderly residents"
+          ],
+          answer: 3,
+          explanation: "En el diálogo, Ana explica que su prioridad es aliarse con periodistas de radio comunitaria para que los boletines verificados lleguen a los adultos mayores."
+        },
+        {
+          q: "Complete the opening interview question with today's vocabulary: '___ your engineering team to create an offline disaster alert app?'",
+          options: [
+            "What inspired",
+            "Concrete example",
+            "Looking back",
+            "By mistake"
+          ],
+          answer: 0,
+          explanation: "'What inspired [someone] to + verb...?' ('¿Qué inspiró a...?') es una apertura periodística excelente para descubrir la motivación humana detrás de un proyecto."
+        },
+        {
+          q: "During a live interview, a tech founder gives a complicated technical answer. Which polite follow-up question serves your audience best?",
+          options: [
+            "I don't know technology, goodbye.",
+            "Stop speaking about networks.",
+            "Thank you—may I ask a quick follow-up question on behalf of our listeners? In simple terms, what does that mean for everyday families?",
+            "Could you repeat the exact same technical acronyms louder?"
+          ],
+          answer: 2,
+          explanation: "Usar 'may I ask a quick follow-up question...?' junto con 'In simple terms, what does that mean for everyday families?' traduce lo complejo al público con elegancia profesional."
         }
       ]
     },
@@ -1512,6 +2205,39 @@ window.PHASE_4 = [
           ],
           answer: 1,
           explanation: "It succinctly establishes the Situation ('When our API latency spiked...'), Action ('I spearheaded a caching redesign'), and measurable Result ('cut response times by half')."
+        },
+        {
+          q: "According to Ana's reading, why do top C1 candidates prepare 'modular building blocks' rather than memorizing rigid word-for-word scripts?",
+          options: [
+            "Because memorized scripts often trigger a freeze on unexpected follow-ups, whereas modular Situation-Action-Impact anchors adapt fluidly to any panel question",
+            "Because international hiring managers forbid candidates from mentioning metrics",
+            "Because engineers never prepare before senior interviews",
+            "Because modular blocks require zero knowledge of past projects"
+          ],
+          answer: 0,
+          explanation: "Internalizing crisp modular anchors (bottleneck, decisive action, tangible impact) preserves natural cadence while keeping responses adaptable under live questioning."
+        },
+        {
+          q: "Choose the sentence that pairs 'spearhead' and 'tangible impact' in an authentic senior-engineering register:",
+          options: [
+            "I spearheaded onto a tangible impact of JavaScript variables.",
+            "We did tangible impact spearheading for two hours.",
+            "Spearhead is a tangible impact when servers reboot.",
+            "What motivated me most while spearheading our offline-sync architecture was witnessing its tangible impact on coastal communities during storm outages."
+          ],
+          answer: 3,
+          explanation: "Pairing 'spearheading [an initiative]' with 'witnessing its tangible impact on [beneficiaries]' conveys both technical leadership and human purpose."
+        },
+        {
+          q: "In an international leadership interview, a panelist asks how you handled deployment risk during a database migration. Which response models executive C1 register?",
+          options: [
+            "We just crossed our fingers and pushed to production on Friday night.",
+            "Risk was scary, so I told my boss I didn't want to touch it.",
+            "To mitigate cutover risk without slowing feature delivery, we ran dual-write validation in shadow mode for two weeks, which yielded a zero-downtime release.",
+            "Databases have risks, like bottlenecks and things, so we fixed them."
+          ],
+          answer: 2,
+          explanation: "Using C1 impact verbs ('mitigate cutover risk', 'yielded a zero-downtime release') within a concise Action-to-Result structure signals senior engineering maturity."
         }
       ]
     }
@@ -1593,6 +2319,39 @@ window.PHASE_4 = [
           ],
           answer: 1,
           explanation: "'To break the ice' means to ease initial tension or shyness with warmth or gentle humor."
+        },
+        {
+          q: "In today's dialogue, what funny mishap broke the ice during one of Ana's video calls?",
+          options: [
+            "Her dog barked during an international concert.",
+            "She wore two different shoes to a formal dinner.",
+            "She accidentally joined a French cooking class.",
+            "Her cat jumped onto her keyboard and sent twenty question marks to the engineering director."
+          ],
+          answer: 3,
+          explanation: "En el diálogo, Ana cuenta entre risas que su gato saltó sobre el teclado y envió veinte signos de interrogación al director de ingeniería, rompiendo el hielo en la llamada."
+        },
+        {
+          q: "Complete the sentence with today's vocabulary: 'There was a funny ___ at the hotel desk—they gave us the key to the choir room instead of our guest room!'",
+          options: [
+            "mix-up",
+            "perfectionism",
+            "press badge",
+            "deadline"
+          ],
+          answer: 0,
+          explanation: "'Mix-up' ('confusión / enredo gracioso') describe perfectamente esos pequeños malentendidos cotidianos sin malas intenciones."
+        },
+        {
+          q: "Which mini-story follows today's 3-beat funny mishap structure ('I meant to... -> by mistake -> Thankfully,...')?",
+          options: [
+            "I made a mistake and cried for three weeks.",
+            "By mistake I meant thankfully yesterday.",
+            "I meant to say 'soap' at the supermarket, asked for 'soup' by mistake, and thankfully the clerk laughed kindly and showed me both aisles!",
+            "Soup and soap sound similar in English dictionaries."
+          ],
+          answer: 2,
+          explanation: "Combina los 3 pasos con naturalidad: lo que querías decir ('I meant to say...'), el tropiezo ('by mistake') y el desenlace alegre ('thankfully...')."
         }
       ]
     },
@@ -1649,6 +2408,39 @@ window.PHASE_4 = [
           ],
           answer: 1,
           explanation: "'To laugh something off' means to release awkwardness with a good-humored laugh and move forward smoothly."
+        },
+        {
+          q: "In Ana's reading, what crucial distinction is drawn between insecurity and Chestertonian good-natured wit?",
+          options: [
+            "Insecurity apologizes profusely for taking up space, whereas good-natured wit laughs affectionately at shared human imperfection and pivots smoothly back to the mission.",
+            "Insecurity makes dry understatements, whereas good-natured wit blames the Wi-Fi connection.",
+            "Good-natured wit mocks junior teammates so the presenter feels calmer.",
+            "Chestertonian wit requires memorizing scripted jokes before every technical meeting."
+          ],
+          answer: 0,
+          explanation: "True self-deprecating wit springs from buoyant humility and security, humanizing the speaker without undermining professional authority."
+        },
+        {
+          q: "Choose the sentence that uses 'slip of the tongue' idiomatically:",
+          options: [
+            "I ate hot pizza and burned a slip of the tongue.",
+            "The server had a slip of the tongue in its memory cache.",
+            "She wrote a slip of the tongue inside the pull request.",
+            "Even veteran live broadcasters make an occasional slip of the tongue; what audiences admire is a poised, good-humored recovery."
+          ],
+          answer: 3,
+          explanation: "A 'slip of the tongue' is a minor, unintended spoken error made while speaking live."
+        },
+        {
+          q: "You accidentally share your vacation photo wallpaper for two seconds before your architecture deck loads on a global client call. Which C1 understatement nails dry comedic timing?",
+          options: [
+            "Oh no, I am so terribly sorry, please forgive my horrible unprofessionalism!",
+            "Ignore my screen, I hate Zoom screen-sharing so much!",
+            "Needless to say, that mountain view wasn't on today's architecture roadmap—now that the actual diagram is up, let's walk through the gateway layer!",
+            "Nobody look at my screen while I panic!"
+          ],
+          answer: 2,
+          explanation: "Opening with dry understatement ('Needless to say,...') and pivoting smoothly into the agenda relaxes the room while projecting complete composure."
         }
       ]
     }
@@ -1730,6 +2522,39 @@ window.PHASE_4 = [
           options: ["of", "to", "for", "with"],
           answer: 2,
           explanation: "We are 'grateful TO someone' (a person/God) and 'grateful FOR something / verb-ing'."
+        },
+        {
+          q: "In Fabi's 'Dear Future Fabi' reading, how did her initial fear of speaking without a page transform?",
+          options: [
+            "She stopped speaking and only wrote silent essays.",
+            "She waited until Day 58 to say her first sentence aloud.",
+            "She memorized a thousand grammar rules in Latin.",
+            "Step by step, prayer by prayer, and laugh by laugh, fear turned into joyful confidence."
+          ],
+          answer: 3,
+          explanation: "En la carta de la lectura, Fabi celebra que paso a paso, oración a oración y risa a risa, el miedo se transformó en confianza alegre."
+        },
+        {
+          q: "Choose the future time expression from today's vocabulary: '___, I hope to interview international guests in English every month!'",
+          options: [
+            "A year from now",
+            "Two years ago",
+            "At first",
+            "Yesterday morning"
+          ],
+          answer: 0,
+          explanation: "'A year from now' ('Dentro de un año') proyecta tus metas y esperanzas hacia el futuro con claridad."
+        },
+        {
+          q: "Which sentence combines gratitude and future vision with 100% correct grammar?",
+          options: [
+            "I'm grateful for practice every day, and I hope interviewing guests next year.",
+            "I'm grateful to practicing together, and I look forward to interview guests.",
+            "I'm grateful to God for this friendship, and a year from now I hope to share inspiring stories in English without hesitation!",
+            "A year from now I was grateful for speak English."
+          ],
+          answer: 2,
+          explanation: "Combina correctamente 'grateful to [someone] for [noun/-ing]' con 'a year from now I hope to + verbo base' ('share')."
         }
       ]
     },
@@ -1786,6 +2611,39 @@ window.PHASE_4 = [
           ],
           answer: 1,
           explanation: "A 'threshold' (umbral) is the entrance doorway into a wider room or new chapter of lived mastery."
+        },
+        {
+          q: "How does Ana's reading connect St. John Henry Newman's reflection and the Gospel parable of the talents to mastering English?",
+          options: [
+            "It reframes technical and linguistic growth not as anxious self-optimization, but as joyful stewardship entrusted for concrete service to others.",
+            "It argues that technical skills matter less than memorizing medieval poetry.",
+            "It suggests keeping talents hidden until perfection is guaranteed.",
+            "It defines fluency purely as an exam score for corporate promotions."
+          ],
+          answer: 0,
+          explanation: "The reading contrasts ego-driven self-optimization with Christian stewardship—cultivating our gifts faithfully so they meet real human needs."
+        },
+        {
+          q: "Choose the sentence that pairs 'perseverance' and 'stewardship' naturally in a C1 reflection:",
+          options: [
+            "We coded perseverance inside the stewardship database table.",
+            "Perseverance paid dividends to the bank of stewardship.",
+            "She stewarded a perseverance error during the standup.",
+            "Nine weeks of quiet daily perseverance reminded us that cultivating cross-cultural fluency is ultimately an act of grateful stewardship."
+          ],
+          answer: 3,
+          explanation: "Both abstract nouns anchor an elevated reflective register without sounding stiff or artificial."
+        },
+        {
+          q: "Select the sentence that weaves Future Continuous and Future Perfect seamlessly to project a one-year milestone:",
+          options: [
+            "By this time next year, I will collaborating globally and will completed ten projects.",
+            "A year from now, I'll be collaborating confidently across international engineering teams, and Fabi and I will have turned our Saturday English coffee chat into a cherished ritual.",
+            "Next summer, we will have been collaborate on podcasts since sixty days.",
+            "A year from now, I have collaborated globally and will be finish the course."
+          ],
+          answer: 1,
+          explanation: "Future Continuous ('I'll be collaborating') depicts ongoing activity at a future point, while Future Perfect ('will have turned') marks an accomplished milestone by that time."
         }
       ]
     }
@@ -1872,6 +2730,39 @@ window.PHASE_4 = [
           ],
           answer: 0,
           explanation: "'Unscripted' conversation happens live and authentically without reading prepared text."
+        },
+        {
+          q: "In Fabi's reading, what childhood milestone is Day 59's unscripted 15-minute chat compared to?",
+          options: [
+            "First day of learning the alphabet at age four",
+            "Memorizing multiplication tables for a math test",
+            "Sitting quietly in a library without speaking",
+            "Balancing freely on a bicycle right after someone quietly takes off the training wheels"
+          ],
+          answer: 3,
+          explanation: "La lectura compara estos 15 minutos sin guion con el momento emocionante en que te quitan las rueditas de apoyo de la bicicleta y descubres que ya mantienes el equilibrio sola."
+        },
+        {
+          q: "Complete the sentence with today's vocabulary: 'Today's fifteen-minute conversation is our grand ___ before tomorrow's Day 60 Graduation Podcast!'",
+          options: [
+            "dress rehearsal",
+            "training wheel",
+            "traffic jam",
+            "textbook"
+          ],
+          answer: 0,
+          explanation: "'Dress rehearsal' significa 'ensayo general', la práctica completa justo antes del gran estreno de mañana."
+        },
+        {
+          q: "Which contribution during your 15-minute chat smoothly integrates Past, Present, Future, and a friendly follow-up question?",
+          options: [
+            "Yesterday good, today good, tomorrow good. Bye.",
+            "I spoke Spanish yesterday, I speak Spanish today.",
+            "Two months ago I used to feel nervous speaking aloud, today I really enjoy our unscripted chats, and next year I hope to interview international guests—what exciting goal is next for you, Ana?",
+            "Did you ever went to tomorrow's podcast?"
+          ],
+          answer: 2,
+          explanation: "Integra todo tu kit de herramientas con soltura: pasado ('used to feel'), presente ('today I really enjoy'), futuro ('next year I hope to...') y una pregunta abierta para mantener viva la charla."
         }
       ]
     },
@@ -1928,6 +2819,39 @@ window.PHASE_4 = [
           ],
           answer: 0,
           explanation: "'Keep the ball rolling' means sustaining smooth, engaging momentum in an activity or conversation."
+        },
+        {
+          q: "According to Ana's reading, what relational shift silences a C1 speaker's 'internal grammar critic' during unscripted dialogue?",
+          options: [
+            "Focusing intently on making your partner feel heard and drawing out their best stories, turning speech into hospitality rather than an exam",
+            "Speaking twice as fast so nobody notices verb tenses",
+            "Avoiding complex topics and sticking strictly to weather small talk",
+            "Mentally diagramming every clause three seconds before speaking"
+          ],
+          answer: 0,
+          explanation: "When attention shifts outward toward generous listening and co-regulation, self-consciousness fades and authentic conversational flow takes over."
+        },
+        {
+          q: "Which sentence uses 'flow state' idiomatically in a reflection on spontaneous fluency?",
+          options: [
+            "The CSS stylesheet entered a flow state of flexbox containers.",
+            "We configured the router's flow state to block port eighty.",
+            "She drank water to maintain a liquid flow state.",
+            "Five minutes into our unscripted rehearsal, conscious translation vanished and we hit a genuine conversational flow state."
+          ],
+          answer: 3,
+          explanation: "Hitting or entering a 'flow state' describes effortless, absorbed immersion where skill and spontaneous challenge align seamlessly."
+        },
+        {
+          q: "In a live bilingual-level pairing (B2+/C1 co-hosting with a confident A2+ friend), what best demonstrates C1 'conversational scaffolding'?",
+          options: [
+            "Using artificial two-word baby talk so your partner understands every syllable",
+            "Monologuing for twelve of the fifteen minutes with dense academic jargon",
+            "Speaking naturally and idiomatically off the cuff while offering warm backchanneling and clear open hooks that invite your co-host to shine",
+            "Correcting every minor preposition slip your partner makes mid-story"
+          ],
+          answer: 2,
+          explanation: "True C1 co-regulation preserves authentic natural register while framing supportive transitions and questions that elevate your co-host."
         }
       ]
     }
@@ -2009,6 +2933,39 @@ window.PHASE_4 = [
           ],
           answer: 1,
           explanation: "Consistent, joyful weekly habits with a friend turn a 60-day breakthrough into lifelong fluency!"
+        },
+        {
+          q: "In today's Day 60 Graduation dialogue, what deal do Fabi and Ana make for 'Season Two'?",
+          options: [
+            "To stop practicing until next December",
+            "To study German instead of English tomorrow",
+            "To delete their Day 1 audio recordings",
+            "To start weekly Saturday English coffee dates so their conversation habit continues joyfully"
+          ],
+          answer: 3,
+          explanation: "En el diálogo de graduación, Fabi propone que esto sea solo la 'Temporada Uno' y acuerdan comenzar citas semanales de café en inglés cada sábado."
+        },
+        {
+          q: "Complete the celebratory sentence with today's vocabulary: 'Graduating from Day 60 feels incredible, and our ___ is recording one short English podcast episode every month!'",
+          options: [
+            "next milestone",
+            "false friend",
+            "broken line",
+            "first mistake"
+          ],
+          answer: 0,
+          explanation: "'Next milestone' ('próximo hito / siguiente meta') expresa con entusiasmo el siguiente objetivo concreto en tu camino de fluidez."
+        },
+        {
+          q: "As the journalist host opening your 10-minute Graduation Podcast, which intro combines today's broadcast signposts most naturally?",
+          options: [
+            "Hello, thanks for tuning in, goodbye everyone!",
+            "Podcast start now. Ana speak please.",
+            "Welcome to 'Faith, Tech & Stories'! I'm your host Fabiana, and today Ana and I are looking back on sixty unforgettable days of learning English together!",
+            "Sorry for our microphone, we read from Spanish paper now."
+          ],
+          answer: 2,
+          explanation: "Combina una bienvenida radiante ('Welcome to...!'), presentación profesional de anfitriona y el conector de reflexión ('looking back on...') como toda una periodista."
         }
       ]
     },
@@ -2065,6 +3022,39 @@ window.PHASE_4 = [
           ],
           answer: 1,
           explanation: "A 'springboard' (trampolín) provides energy and elevation to launch forward into your next real-world stage."
+        },
+        {
+          q: "In Ana's Graduation reading, why is completing Day 60 compared to 'shipping Version 1.0 to production'?",
+          options: [
+            "Because it simultaneously celebrates disciplined craftsmanship and marks the true beginning of real-world impact and service",
+            "Because Version 1.0 software never receives future updates or maintenance",
+            "Because learning a language is purely mechanical like compiling binary code",
+            "Because users only care about flawless syntax rather than human connection"
+          ],
+          answer: 0,
+          explanation: "Like a V1.0 production release, Day 60 honors sixty days of faithful craft while opening the door to lived, real-world collaboration."
+        },
+        {
+          q: "Which sentence uses 'keep the momentum going' idiomatically as you design Season Two?",
+          options: [
+            "Please keep the momentum going inside the USB cable.",
+            "We momentumed going after the sixtieth lesson.",
+            "Keeping momentum to go is a testament for springboards.",
+            "Pair a weekly Saturday coffee chat with pitching an international lightning talk to keep the momentum going effortlessly beyond Day 60."
+          ],
+          answer: 3,
+          explanation: "'Keep the momentum going' is the natural idiom for sustaining forward energy and consistency after achieving a major milestone."
+        },
+        {
+          q: "On your live Graduation Podcast, Fabi finishes sharing how faith and friendship carried her from Day 1 hesitation to confident hosting. Which C1 co-host response models charismatic broadcast chemistry and vision-casting?",
+          options: [
+            "Okay, my turn to read my essay paragraph now.",
+            "Yes, Day 1 was sixty days before Day 60, mathematically speaking.",
+            "Couldn't have put it better myself, Fabi—and building on what you just shared, hearing us come full circle today is the clearest testament to what friendship and daily grace can unlock!",
+            "That being said, let's stop recording right now."
+          ],
+          answer: 2,
+          explanation: "Opening with warm co-host affirmation ('Couldn't have put it better myself'), linking organically ('building on what you just shared'), and weaving 'come full circle' + 'testament to' exemplifies C1 broadcast mastery."
         }
       ]
     }

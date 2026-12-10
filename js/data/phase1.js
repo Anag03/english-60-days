@@ -81,6 +81,39 @@ window.PHASE_1 = [
           ],
           answer: 3,
           explanation: "Con el pronombre 'you', el verbo 'to be' en preguntas siempre es 'Are': 'Are you from this city?'."
+        },
+        {
+          q: "According to Fabi's reading ('Meet Fabi: A Curious Voice'), why is Fabi NOT an engineer like Ana?",
+          options: [
+            "Because numbers are difficult for her, and she is into people and true stories.",
+            "Because she doesn't have a computer at home.",
+            "Because she dislikes reading the news in the morning.",
+            "Because she never drinks coffee."
+          ],
+          answer: 0,
+          explanation: "En la lectura Fabi cuenta que los números son difíciles para ella y que, en cambio ('instead'), le apasionan las personas, las entrevistas y las historias reales."
+        },
+        {
+          q: "Complete the sentence with today's vocabulary: 'A good reporter is always ___ and asks kind questions.'",
+          options: [
+            "hungry",
+            "expensive",
+            "rainy",
+            "curious"
+          ],
+          answer: 3,
+          explanation: "'Curious' (curiosa) es una cualidad esencial del vocabulario de hoy para describir a una buena periodista."
+        },
+        {
+          q: "How do you answer naturally using 'To Be' and 'I'm into...'? — 'Are you a software engineer?'",
+          options: [
+            "No, I don't engineer. I into news.",
+            "No, I not a engineer. I'm in stories.",
+            "No, I'm not! I'm a journalist, and I'm into human stories.",
+            "No, I haven't engineer. I am journalist."
+          ],
+          answer: 2,
+          explanation: "La respuesta negativa corta natural es 'No, I'm not!', seguida de 'I'm a journalist' (con 'a') y 'I'm into + sustantivo'."
         }
       ]
     },
@@ -137,6 +170,39 @@ window.PHASE_1 = [
           ],
           answer: 3,
           explanation: "'Bridge the gap' significa conectar dos áreas o grupos diferentes reduciendo la distancia entre ellos."
+        },
+        {
+          q: "In Ana's reading, why does saying 'I thrive on turning messy requirements into intuitive systems' work better than just listing job titles?",
+          options: [
+            "It avoids mentioning computer science altogether.",
+            "It proves the speaker memorizes corporate buzzwords.",
+            "It hides a lack of formal technical education.",
+            "It weaves together foundational expertise and daily intrinsic motivation with clarity."
+          ],
+          answer: 3,
+          explanation: "La lectura destaca que una presentación memorable entrelaza ('weaves together') la base técnica con aquello que te motiva a diario, transmitiendo claridad y propósito."
+        },
+        {
+          q: "Complete the idiom: 'Even though she leads architecture meetings now, Ana is still a hands-on problem-solver ___.'",
+          options: [
+            "at heart",
+            "by heart",
+            "in heart",
+            "from heart"
+          ],
+          answer: 0,
+          explanation: "'At heart' significa 'en el fondo / de corazón' (mientras que 'by heart' significa 'de memoria')."
+        },
+        {
+          q: "Choose the sentence that frames professional specialization with accurate B2+/C1 grammar:",
+          options: [
+            "I specialize to build resilient cloud infrastructure.",
+            "I am specialized on build resilient cloud infrastructure.",
+            "I specialize in building resilient cloud infrastructure.",
+            "My specialization is for build resilient cloud infrastructure."
+          ],
+          answer: 2,
+          explanation: "La estructura correcta de presentación ejecutiva es 'I specialize in + noun / verb-ing': 'specialize in building'."
         }
       ]
     }
@@ -223,6 +289,39 @@ window.PHASE_1 = [
           ],
           answer: 0,
           explanation: "Para horas exactas del reloj siempre usamos 'at': 'at 7:30 am'."
+        },
+        {
+          q: "In 'A Journalist's Morning', what does Fabi do at 10:00 at night?",
+          options: [
+            "She checks breaking news emails on her laptop.",
+            "She drinks a big cup of hot coffee.",
+            "She calls her editor at the newspaper.",
+            "She turns off her phone and goes to bed happy."
+          ],
+          answer: 3,
+          explanation: "El texto dice claramente: 'At night, I turn off my phone at 10:00 and go to bed happy.'"
+        },
+        {
+          q: "Complete with today's journalism vocabulary: 'With my morning coffee, I always check the news ___.'",
+          options: [
+            "headlines",
+            "fridges",
+            "lamps",
+            "price tags"
+          ],
+          answer: 0,
+          explanation: "'Headlines' significa 'titulares de noticias', palabra clave en la rutina matutina de una periodista."
+        },
+        {
+          q: "Choose the sentence with correct Present Simple AND prepositions of time:",
+          options: [
+            "At the afternoon, Fabi write notes and pray.",
+            "On the morning, Ana wake up in 6:30.",
+            "In the afternoon, Fabi writes notes and practices English.",
+            "In night, Fabi goes to bed on 10:00."
+          ],
+          answer: 2,
+          explanation: "Usamos 'In the afternoon' para partes del día (excepto 'at night') y agregamos '-s' con tercera persona singular ('Fabi writes... and practices')."
         }
       ]
     },
@@ -279,6 +378,39 @@ window.PHASE_1 = [
           ],
           answer: 2,
           explanation: "'Burn the candle at both ends' es un modismo clásico que significa desgastarse por falta de descanso."
+        },
+        {
+          q: "In Ana's reading, what does it mean when experienced engineers 'guard the edges of their day'?",
+          options: [
+            "They intentionally protect their first morning moments and evening rest from screens and work.",
+            "They only write code on Mondays and Fridays.",
+            "They keep two monitors on the corners of their desk.",
+            "They answer notifications immediately at midnight."
+          ],
+          answer: 0,
+          explanation: "'Guard the edges of their day' es una metáfora para proteger el inicio de la mañana (con oración o silencio) y el cierre de la noche (para desconectar sin pantallas)."
+        },
+        {
+          q: "After lunch, I block twenty minutes on my calendar to ___ messages from the morning.",
+          options: [
+            "wind down on",
+            "sleep in with",
+            "wrap out",
+            "catch up on"
+          ],
+          answer: 3,
+          explanation: "'Catch up on' (un phrasal verb de tres palabras) significa ponerse al día con correos, mensajes, lecturas o sueño pendiente."
+        },
+        {
+          q: "Which sentence frames a routine habit with idiomatic B2+/C1 grammar?",
+          options: [
+            "I tend checking notifications right after lunch, though I wind down early.",
+            "I tend to batch my emails after lunch so I can wind down peacefully at nine.",
+            "I have tendency of batching emails and wind down in nine o'clock.",
+            "I tend to batching emails so that I winding down peacefully."
+          ],
+          answer: 1,
+          explanation: "'Tend to' va seguido de infinitivo base ('tend to batch'), mientras que 'make a point of' va seguido de '-ing'."
         }
       ]
     }
@@ -365,6 +497,39 @@ window.PHASE_1 = [
           ],
           answer: 1,
           explanation: "'Parents' significa únicamente padres (mamá y papá). 'Parientes' en general se dice 'relatives'."
+        },
+        {
+          q: "According to 'My Grandmother's Kitchen Table', when and where does Fabi's family meet?",
+          options: [
+            "Every Sunday after church at her grandmother Elena's house.",
+            "Every Saturday night at a downtown restaurant.",
+            "On Monday mornings at Fabi's newsroom.",
+            "Once a year at her uncle's office."
+          ],
+          answer: 0,
+          explanation: "La lectura dice: 'Every Sunday after church, my family meets at my grandmother's house. Her name is Elena...'"
+        },
+        {
+          q: "Complete with today's vocabulary: 'My grandmother has a lot of life experience and gives very ___ advice.'",
+          options: [
+            "cluttered",
+            "windy",
+            "hungry",
+            "wise"
+          ],
+          answer: 3,
+          explanation: "'Wise' significa 'sabio / sabia', ideal para describir a mentores y abuelos que dan buenos consejos."
+        },
+        {
+          q: "Choose the sentence that uses possessive adjectives and 's correctly:",
+          options: [
+            "Elena is my grandmother, and his stories are wonderful.",
+            "My mom smile is warm, and their faith is strong.",
+            "My grandmother's name is Elena, and her kitchen is very warm.",
+            "The house of Elena's has she coffee ready."
+          ],
+          answer: 2,
+          explanation: "'My grandmother's name' usa correctamente el posesivo 's, y 'her kitchen' concuerda con ella ('Elena' -> 'her')."
         }
       ]
     },
@@ -421,6 +586,39 @@ window.PHASE_1 = [
           ],
           answer: 1,
           explanation: "'Look up to someone' es admirar a una persona. Buscar en diccionario es 'look up a word', esperar con ilusión es 'look forward to'."
+        },
+        {
+          q: "In Ana's reading, how are the most unforgettable leaders in competitive technical fields described?",
+          options: [
+            "They are always the loudest and most dominant voices in every meeting.",
+            "They keep strict distance from junior engineers to maintain authority.",
+            "They focus exclusively on solo achievements rather than teamwork.",
+            "They tend to be level-headed, down-to-earth mentors who bring out the best in others."
+          ],
+          answer: 3,
+          explanation: "El texto subraya que los líderes más memorables rara vez son los más ruidosos; son personas serenas ('level-headed') y sencillas que sacan lo mejor de sus colegas."
+        },
+        {
+          q: "Complete the sentence with a three-word phrasal verb: 'Even with different personalities, it's easy to ___ colleagues who communicate honestly.'",
+          options: [
+            "get along with",
+            "take after to",
+            "look up at",
+            "come across on"
+          ],
+          answer: 0,
+          explanation: "'Get along with someone' significa llevarse bien y tener una relación cordial con alguien."
+        },
+        {
+          q: "Spot the sentence with flawless B2+/C1 compound-adjective and phrasal-verb grammar:",
+          options: [
+            "My team lead is a very level-head person who brings the best out on us.",
+            "My team lead is levels-headed and gets along well to everyone.",
+            "My team lead is a level-headed, warm-hearted mentor who brings out the best in junior devs.",
+            "My team lead is warm-heart and I really take her after."
+          ],
+          answer: 2,
+          explanation: "Los adjetivos compuestos de personalidad de este tipo llevan participio en '-ed' ('level-headed', 'warm-hearted'), y la expresión fija es 'bring out the best in someone'."
         }
       ]
     }
@@ -507,6 +705,39 @@ window.PHASE_1 = [
           ],
           answer: 3,
           explanation: "En preguntas invertimos el orden a 'Is there a...?' para objetos singulares."
+        },
+        {
+          q: "In 'Fabi's Little Study Corner', where is Fabi's desk located at home?",
+          options: [
+            "Next to a big, bright window.",
+            "Inside the kitchen beside the fridge.",
+            "In a dark room without lamps.",
+            "At the downtown library."
+          ],
+          answer: 0,
+          explanation: "La lectura comienza diciendo que su escritorio es luminoso y soleado porque está al lado de una ventana grande ('next to a big window')."
+        },
+        {
+          q: "Complete with today's journalism tool: 'Before an interview, I put my ___ on the table to record the conversation.'",
+          options: [
+            "lamp",
+            "pillow",
+            "voice recorder",
+            "sweater"
+          ],
+          answer: 2,
+          explanation: "'Voice recorder' (grabadora de voz) es la herramienta periodística esencial del vocabulario del Día 4."
+        },
+        {
+          q: "Choose the natural question and answer about plural objects on a desk:",
+          options: [
+            "Is there notebooks on your desk? — Yes, there is two.",
+            "Are there any books on your desk? — Yes, there are three books!",
+            "Have there books in your desk? — Yes, they have three.",
+            "Are there a book on your desk? — Yes, there are."
+          ],
+          answer: 1,
+          explanation: "Para plural usamos 'Are there any...?' en la pregunta y respondemos con 'Yes, there are...'."
         }
       ]
     },
@@ -563,6 +794,39 @@ window.PHASE_1 = [
           ],
           answer: 2,
           explanation: "'Cluttered' describe una superficie saturada de objetos desordenados."
+        },
+        {
+          q: "According to Ana's reading ('Outer Order, Inner Calm'), what problem does a messy desk with tangled cables create?",
+          options: [
+            "It slows down Wi-Fi speed across the house.",
+            "It makes a room feel overly monastic and sterile.",
+            "It prevents developers from using mechanical keyboards.",
+            "It adds invisible cognitive load that subtly reduces mental clarity."
+          ],
+          answer: 3,
+          explanation: "El texto explica que un espacio abarrotado ('a cluttered workspace') añade carga cognitiva invisible ('invisible cognitive load') que afecta la claridad mental."
+        },
+        {
+          q: "Warm ambient lighting and a thriving plant turn a plain spare corner into a ___ study nook.",
+          options: [
+            "cozy",
+            "sterile",
+            "cluttered",
+            "lukewarm"
+          ],
+          answer: 0,
+          explanation: "'Cozy' significa acogedor, cálido y agradable para concentrarse con calma."
+        },
+        {
+          q: "Choose the sentence that uses hyphenated spatial/ergonomic modifiers with C1 precision:",
+          options: [
+            "I set up a dual-monitors desk with a free-clutter surface.",
+            "Working at a clutter-free desk with an eye-level monitor prevents neck strain.",
+            "Working in a cluttered-free setup at eyes-level prevents neck strain.",
+            "My monitor is tucked beside in arm-reach distance."
+          ],
+          answer: 1,
+          explanation: "Cuando un modificador compuesto precede al sustantivo va en singular con guion: 'a clutter-free desk' (despejado), 'an eye-level monitor' (a la altura de los ojos), 'a dual-monitor setup'."
         }
       ]
     }
@@ -649,6 +913,39 @@ window.PHASE_1 = [
           ],
           answer: 2,
           explanation: "Para contar 'bread' usamos unidades como 'a slice of bread' (una rebanada) o 'a piece of bread'."
+        },
+        {
+          q: "In 'Coffee and Stories at Four O'Clock', why doesn't Fabi put any sugar in her coffee?",
+          options: [
+            "Because there isn't any sugar in the supermarket.",
+            "Because her doctor says coffee is bad.",
+            "Because she dislikes sweet food.",
+            "Because she usually eats some sweet cookies with her coffee."
+          ],
+          answer: 3,
+          explanation: "En la lectura Fabi explica: 'I do not put any sugar in my coffee, because I usually eat some sweet cookies!'."
+        },
+        {
+          q: "Complete the sentence with today's kitchen vocabulary: 'Every morning I eat some fresh ___ like apples or bananas.'",
+          options: [
+            "fruit",
+            "fridge",
+            "lamp",
+            "coffee"
+          ],
+          answer: 0,
+          explanation: "'Fruit' (fruta, usualmente incontable en general) encaja perfecto con manzanas o plátanos en el desayuno."
+        },
+        {
+          q: "Choose the correct pair of question and answer using 'any' and 'some':",
+          options: [
+            "Do we have some snacks? — Yes, there aren't any fruit.",
+            "Do we have any snacks? — Yes, there is some fresh fruit in the kitchen!",
+            "Are there any breads? — Yes, there are some breads.",
+            "Is there some milk? — No, there isn't some milk."
+          ],
+          answer: 1,
+          explanation: "Usamos 'any' en preguntas abiertas ('Do we have any snacks?') y 'some' en afirmaciones ('there is some fresh fruit', singular incontable)."
         }
       ]
     },
@@ -705,6 +1002,39 @@ window.PHASE_1 = [
           ],
           answer: 1,
           explanation: "Tanto en cocina como en ingeniería de software, 'from scratch' significa construir algo desde cero."
+        },
+        {
+          q: "In Ana's reading ('From Fast Fuel to Shared Hospitality'), what does 'when deadlines loom' mean?",
+          options: [
+            "When important project due dates are approaching fast and creating pressure.",
+            "When a project is canceled unexpectedly.",
+            "When the team goes on summer vacation.",
+            "When all pull requests have already been merged."
+          ],
+          answer: 0,
+          explanation: "'Loom' describe algo importante o amenazante que se acerca en el horizonte: 'when deadlines loom' = cuando las fechas de entrega apremian."
+        },
+        {
+          q: "I try to eat balanced meals during the week, though I admit I ___ whenever someone brings homemade pastries.",
+          options: [
+            "have a sweet mouth",
+            "am sweet-toothed person",
+            "carry a sugar tooth",
+            "have a sweet tooth"
+          ],
+          answer: 3,
+          explanation: "El modismo exacto para decir que a alguien le encantan los dulces o postres es 'have a sweet tooth' (en singular con 'a')."
+        },
+        {
+          q: "Choose the sentence that uses 'cut down on' and uncountable nouns accurately at a C1 level:",
+          options: [
+            "I'm trying to cut down on to drink late-afternoon coffees.",
+            "I'm trying to cut down late-afternoon caffeine so I sleep better.",
+            "I'm trying to cut down on late-afternoon caffeine so I sleep better.",
+            "I'm trying to cut off on a late-afternoon caffeine."
+          ],
+          answer: 2,
+          explanation: "No olvides la preposición 'on' en el phrasal verb de tres partes 'cut down on + noun / -ing', y recuerda que 'caffeine' es incontable (sin 'a')."
         }
       ]
     }
@@ -791,6 +1121,39 @@ window.PHASE_1 = [
           ],
           answer: 3,
           explanation: "'Why' pregunta por razones o motivos, y usualmente se responde con 'Because...'."
+        },
+        {
+          q: "According to today's dialogue and reading, who is the patron saint of journalists?",
+          options: [
+            "St. Francis de Sales, because he wrote with kindness, patience, and truth.",
+            "Carlo Acutis, because he worked at a newspaper in Milan.",
+            "St. Augustine, because he invented the printing press.",
+            "St. Mark, because he owned a coffee shop."
+          ],
+          answer: 0,
+          explanation: "Tanto en el diálogo como en la lectura se destaca a San Francisco de Sales como patrono de los periodistas por escribir con amabilidad, paciencia y verdad."
+        },
+        {
+          q: "Complete the sentence with today's vocabulary: 'Good reporters always look for the ___ and verify every story.'",
+          options: [
+            "fridge",
+            "lamp",
+            "truth",
+            "check"
+          ],
+          answer: 2,
+          explanation: "'Truth' (la verdad) es la palabra central del vocabulario periodístico del Día 6."
+        },
+        {
+          q: "Choose the correct Wh- question and answer in Present Simple:",
+          options: [
+            "Where Ana works? — She works at home.",
+            "Where do Ana works? — She work from home.",
+            "Where does Ana work? — She works from home.",
+            "Who does Ana work? — At her desk."
+          ],
+          answer: 2,
+          explanation: "Para preguntar dónde trabaja Ana ('she') usamos 'Where + does + sujeto + verbo base' ('Where does Ana work?'), y al responder en afirmativo vuelve la '-s' ('She works')."
         }
       ]
     },
@@ -847,6 +1210,39 @@ window.PHASE_1 = [
           ],
           answer: 0,
           explanation: "'Foster trust / dialogue / community' es una colocación de alto nivel muy frecuente en inglés profesional."
+        },
+        {
+          q: "In Ana's reading, what negative dynamic can social-media algorithms easily reward if left unchecked?",
+          options: [
+            "Slow investigative reporting over breaking headlines.",
+            "Handwritten pamphlets over database-driven websites.",
+            "Strict academic citations over accessible language.",
+            "Sensationalism over nuance."
+          ],
+          answer: 3,
+          explanation: "El texto advierte que los algoritmos actúan como un arma de doble filo: pueden conectar comunidades, pero también premiar 'sensationalism over nuance' (el sensacionalismo por encima del matiz)."
+        },
+        {
+          q: "Complete the idiom from today's lesson: 'Ethical software engineering and truthful reporting are ___: both protect human dignity.'",
+          options: [
+            "two sides of the same coin",
+            "two edges of the same knife",
+            "two faces of a clock",
+            "two halves of a receipt"
+          ],
+          answer: 0,
+          explanation: "'Two sides of the same coin' (dos caras de la misma moneda) expresa que dos disciplinas o ideas están íntimamente ligadas."
+        },
+        {
+          q: "Choose the sentence that uses C1 'Not only... but also' inversion accurately:",
+          options: [
+            "Not only Carlo Acutis coded websites, but also he helped neighbors in Milan.",
+            "Not only did Carlo Acutis code websites, but he also served people in his neighborhood.",
+            "Not only did Carlo Acutis coded websites, but he also served his neighborhood.",
+            "Not only Carlo Acutis did code websites, also he served his neighborhood."
+          ],
+          answer: 1,
+          explanation: "Cuando 'Not only' inicia la oración para dar énfasis C1, invertimos auxiliar + sujeto + verbo base: 'Not only did Carlo Acutis code..., but he also...'."
         }
       ]
     }
@@ -933,6 +1329,39 @@ window.PHASE_1 = [
           ],
           answer: 2,
           explanation: "Fórmula Wh- + 'do you' + verbo base + 'on Sunday'."
+        },
+        {
+          q: "In 'Fabi's First English Podcast Notes', how does Fabi calm her nerves before interviewing Ana?",
+          options: [
+            "She cancels the interview and goes home.",
+            "She reads all her questions in Spanish.",
+            "She turns off her voice recorder.",
+            "She takes a deep breath and smiles."
+          ],
+          answer: 3,
+          explanation: "En sus notas Fabi cuenta: 'I am a little nervous in English, so I take a deep breath and smile.'"
+        },
+        {
+          q: "Which phrase from today's vocabulary is the best way to close your interview politely?",
+          options: [
+            "Thank you for your time today, Ana!",
+            "Give me your coffee now, Ana!",
+            "First question, goodbye!",
+            "You are welcome to my desk."
+          ],
+          answer: 0,
+          explanation: "'Thank you for your time' es el cierre cortés y profesional indispensable al terminar cualquier entrevista."
+        },
+        {
+          q: "Milestone Grammar Check — Choose the natural interview exchange between Fabi and Ana:",
+          options: [
+            "Who does you admire? — I admires my grandmother.",
+            "Are you into technology? — Yes, I'm! My desk have two monitors.",
+            "Who do you admire in your life? — I really admire my grandmother; her faith is very strong.",
+            "What are you do? — I am engineer."
+          ],
+          answer: 2,
+          explanation: "'Who do you admire...?' usa el auxiliar 'do' correctamente, y la respuesta integra posesivo femenino ('her faith') + verbo 'to be' ('is') sin errores."
         }
       ]
     },
@@ -989,6 +1418,39 @@ window.PHASE_1 = [
           ],
           answer: 1,
           explanation: "'Come to think of it,' ('ahora que lo pienso...') suena 100% auténtico en inglés hablado."
+        },
+        {
+          q: "According to Ana's reading ('The Art of Generous Conversation'), what truly sets C1-level communicators apart?",
+          options: [
+            "They calibrate their language with clarity and warmth to serve the listener across the table.",
+            "They speak as rapidly as possible so nobody can interrupt.",
+            "They use obscure academic words in every casual café chat.",
+            "They immediately stop beginners to deliver long grammar lectures."
+          ],
+          answer: 0,
+          explanation: "La lectura resalta que la verdadera maestría comunicativa consiste en calibrar el idioma ('calibrate their language') con claridad y generosidad hacia el interlocutor."
+        },
+        {
+          q: "Complete with today's vocabulary: 'Carlo Acutis's vision of using technology to serve others really ___ me.'",
+          options: [
+            "resonates to",
+            "echos in",
+            "vibrates on",
+            "resonates with"
+          ],
+          answer: 3,
+          explanation: "La colocación exacta en inglés es 'resonate with someone' (conectar profundamente o identificarse con alguien)."
+        },
+        {
+          q: "Choose the grammatically flawless B2+/C1 bridging frame to narrow down a broad interview question:",
+          options: [
+            "If I have to pick one tool I wouldn't work without, it will be my mechanical keyboard.",
+            "If I would pick one tool I can't work without, it is my mechanical keyboard.",
+            "That's a great question—if I had to pick just one habit that keeps me grounded, it'd be morning prayer.",
+            "If I had picked one habit every morning, I say morning prayer."
+          ],
+          answer: 2,
+          explanation: "El bridging frame hipotético usa Second Conditional: 'If I had to pick one..., it'd (= it would) be...' o 'I'd say...'."
         }
       ]
     }
@@ -1075,6 +1537,39 @@ window.PHASE_1 = [
           ],
           answer: 2,
           explanation: "'I'd like' es la contracción de 'I would like' ('Quisiera / Me gustaría')."
+        },
+        {
+          q: "In 'Lunch at St. Mark's Corner Café', what does Fabi order from the waiter?",
+          options: [
+            "A tomato soup and a small iced tea.",
+            "Two large pizzas and a hot chocolate.",
+            "An avocado toast and oat milk.",
+            "Three cinnamon muffins to go."
+          ],
+          answer: 0,
+          explanation: "En la lectura Fabi practica su inglés cortés diciendo: 'Hello! I'd like a tomato soup and a small iced tea, please.'"
+        },
+        {
+          q: "You finished your lunch at a restaurant and want to pay. What do you ask the waiter?",
+          options: [
+            "Excuse me, can we have the menu to go?",
+            "Excuse me, for here please!",
+            "Excuse me, I'd like a price tag.",
+            "Excuse me, can we have the check, please?"
+          ],
+          answer: 3,
+          explanation: "'The check' (en EE. UU.) o 'the bill' (en Reino Unido) significa 'la cuenta'."
+        },
+        {
+          q: "The barista smiles and asks: 'Hi! What can I get for you today?' Choose the best polite response:",
+          options: [
+            "I want one coffee and muffin.",
+            "Hi! I'd like a cappuccino and a blueberry muffin, please.",
+            "Yes, you can get for me coffee.",
+            "Put two coffees to go now."
+          ],
+          answer: 1,
+          explanation: "Responder con un saludo amable + 'I'd like a..., please' suena 100% natural y educado frente a 'What can I get for you?'."
         }
       ]
     },
@@ -1131,6 +1626,39 @@ window.PHASE_1 = [
           ],
           answer: 2,
           explanation: "'It's on me!' (igual que 'It's my treat!') significa 'yo invito / yo pago'."
+        },
+        {
+          q: "In Ana's reading ('Small Courtesies Around the Café Table'), what does 'deciding who picks up the check' refer to?",
+          options: [
+            "Checking the receipt for math mistakes.",
+            "Choosing who orders first from the menu.",
+            "Asking the server to clean the table.",
+            "Deciding who pays the bill for the table."
+          ],
+          answer: 3,
+          explanation: "'Pick up the check / tab' es una expresión idiomática muy habitual que significa hacerse cargo de pagar la cuenta."
+        },
+        {
+          q: "How do you ask for salad dressing in a separate small cup rather than poured over the greens?",
+          options: [
+            "Could I get the dressing on the side, please?",
+            "Could I get the dressing out of plate, please?",
+            "Could I get the dressing split the bill, please?",
+            "Could I get the dressing apart from scratch, please?"
+          ],
+          answer: 0,
+          explanation: "'On the side' es la expresión universal en restaurantes para pedir salsas, aderezos o acompañamientos aparte."
+        },
+        {
+          q: "Compare the two 'Would you mind' structures! Which sentence is grammatically accurate when YOU are the subject of the second clause?",
+          options: [
+            "Would you mind if we splitting the bill today?",
+            "Would you mind us to split the bill today?",
+            "Would you mind if we split the bill evenly today?",
+            "Would you mind that we will split the bill today?"
+          ],
+          answer: 2,
+          explanation: "Mientras que sin sujeto usamos 'Would you mind + -ing', cuando incluimos 'if + sujeto' usamos Past Simple para sonar corteses: 'Would you mind if we split...?'."
         }
       ]
     }
@@ -1217,6 +1745,39 @@ window.PHASE_1 = [
           ],
           answer: 2,
           explanation: "'Cheap' (o 'affordable') es el opuesto directo de 'expensive'."
+        },
+        {
+          q: "In 'Shopping for Journalism Tools', which microphone does Fabi buy with Ana's help?",
+          options: [
+            "The eighty-dollar wireless microphone on the top shelf.",
+            "A ninety-dollar pair of studio headphones.",
+            "She doesn't buy anything because the store is closed.",
+            "The thirty-five-dollar black microphone because its sound is clear and simple."
+          ],
+          answer: 3,
+          explanation: "En la lectura Ana le ayuda a probar el sonido y Fabi elige el micrófono sencillo de 35 dólares porque es claro y perfecto para su trabajo."
+        },
+        {
+          q: "Complete the sentence with today's shopping vocabulary: 'Let's look at the ___ to see if this jacket is forty dollars or fifty.'",
+          options: [
+            "price tag",
+            "voice recorder",
+            "headline",
+            "fridge"
+          ],
+          answer: 0,
+          explanation: "'Price tag' significa 'etiqueta de precio'."
+        },
+        {
+          q: "You point to a single camera far away on a high shelf behind the clerk. What do you ask?",
+          options: [
+            "Excuse me, how much are that camera over there?",
+            "Excuse me, how much is that camera on the shelf?",
+            "Excuse me, how much is these camera on the shelf?",
+            "Excuse me, how much are this cameras?"
+          ],
+          answer: 1,
+          explanation: "Para un solo objeto ('camera') que está lejos usamos 'is' + 'that': 'How much is that camera...?'."
         }
       ]
     },
@@ -1273,6 +1834,39 @@ window.PHASE_1 = [
           ],
           answer: 1,
           explanation: "Usamos 'be worth + noun phrase' ('worth every penny') o 'be worth + verb-ing' ('worth investing in')."
+        },
+        {
+          q: "According to Ana's reading ('Intentional Buying'), how do seasoned software developers resist marketing hype?",
+          options: [
+            "They read independent benchmarks carefully and shop around before upgrading.",
+            "They replace every laptop and monitor every autumn.",
+            "They refuse to use external keyboards or ergonomic chairs.",
+            "They always buy the cheapest cable available without checking reviews."
+          ],
+          answer: 0,
+          explanation: "La lectura señala que los desarrolladores con experiencia rara vez compran por impulso; revisan comparativas técnicas ('benchmarks') y comparan opciones ('shop around')."
+        },
+        {
+          q: "I prefer buying one sturdy travel backpack that is ___ rather than replacing cheap ones every year.",
+          options: [
+            "a total rip-off",
+            "obsolete",
+            "on the side",
+            "built to last"
+          ],
+          answer: 3,
+          explanation: "'Built to last' describe productos duraderos y bien fabricados para resistir muchos años de uso."
+        },
+        {
+          q: "Choose the sentence that combines preference ('I'd rather') and consumer phrasal verbs with C1 accuracy:",
+          options: [
+            "I'd rather to splurge in one reliable monitor than buying a flimsy one.",
+            "I'd rather splurging on one reliable monitor than to buy a flimsy one.",
+            "I'd rather splurge on one reliable monitor than settle for a flimsy one.",
+            "I prefer splurge on one reliable monitor rather than settle for a flimsy one."
+          ],
+          answer: 2,
+          explanation: "La estructura paralela exacta es 'I'd rather + verbo base ... than + verbo base', combinada con la preposición fija 'splurge on'."
         }
       ]
     }
@@ -1359,6 +1953,39 @@ window.PHASE_1 = [
           ],
           answer: 1,
           explanation: "Las respuestas cortas con 'can' usan el mismo modal: 'Yes, I can' / 'No, I can't'."
+        },
+        {
+          q: "According to 'Talents Big and Small', which two talents CAN Ana do well?",
+          options: [
+            "She can write difficult computer programs and bake delicious banana bread.",
+            "She can draw portraits and sing opera in tune.",
+            "She can host radio news and swim across lakes.",
+            "She can play piano concerts and speak five languages."
+          ],
+          answer: 0,
+          explanation: "En la lectura Fabi dice: 'My friend Ana can write difficult computer programs, and she can also bake delicious banana bread!'."
+        },
+        {
+          q: "Complete the sentence with today's vocabulary: 'Fabi always carries her camera on Saturday walks because she loves to ___.'",
+          options: [
+            "swim fast",
+            "play guitar",
+            "check price tags",
+            "take photos"
+          ],
+          answer: 3,
+          explanation: "'Take photos' (tomar fotografías) es la colocación exacta en inglés (nunca 'make photos')."
+        },
+        {
+          q: "Choose the sentence that combines 'can / can't' AND 'love + -ing' with zero errors:",
+          options: [
+            "I can't to play guitar, but I love listen to music.",
+            "I can't play the guitar, but I love walking in the park!",
+            "I don't can play guitar, and I love walk in the park.",
+            "Can you playing guitar? Yes, I love play it!"
+          ],
+          answer: 1,
+          explanation: "'Can't' va seguido del verbo base sin 'to' ('can't play'), y 'love' va seguido de '-ing' ('love walking') para hablar de pasatiempos."
         }
       ]
     },
@@ -1415,6 +2042,39 @@ window.PHASE_1 = [
           ],
           answer: 0,
           explanation: "'Blow off steam' (como una locomotora liberando vapor) significa liberar tensión o estrés acumulado."
+        },
+        {
+          q: "In Ana's reading ('Why Low-Stakes Hobbies Matter'), what defines a 'low-stakes' pastime?",
+          options: [
+            "A side hustle designed to generate passive income quickly.",
+            "A competitive sport where rankings are updated weekly.",
+            "An activity done purely for joy rather than productivity or pressure for perfection.",
+            "A certification course required for a senior engineering promotion."
+          ],
+          answer: 2,
+          explanation: "La lectura define 'low-stakes pastimes' como actividades realizadas por puro deleite ('purely for joy rather than productivity'), sin presión de perfección ni monetización."
+        },
+        {
+          q: "A quiet Sunday afternoon reading away from notifications always helps me ___ before Monday morning.",
+          options: [
+            "dabble in code",
+            "split the bill",
+            "shop around",
+            "recharge my batteries"
+          ],
+          answer: 3,
+          explanation: "'Recharge one's batteries' significa recuperar energías mentales y emocionales mediante el descanso reparador."
+        },
+        {
+          q: "Spot the sentence with accurate C1 preposition + gerund usage for describing talents and hobbies:",
+          options: [
+            "Fabi has a natural knack for putting interviewees at ease, while I just dabble in sketching.",
+            "Fabi has a natural knack to put interviewees at ease, while I just dabble on sketch.",
+            "Fabi has a natural knack of putting interviewees at ease, while I dabble to sketch.",
+            "Fabi is having a knack in put interviewees at ease, whereas I dabble with sketching."
+          ],
+          answer: 0,
+          explanation: "Tanto 'have a knack for' como 'dabble in' terminan en preposición, por lo que exigen sustantivo o verbo en '-ing' ('for putting', 'in sketching')."
         }
       ]
     }
@@ -1501,6 +2161,39 @@ window.PHASE_1 = [
           ],
           answer: 2,
           explanation: "'Chilly' describe ese clima fresco/frío ligero donde apetece ponerse un suéter."
+        },
+        {
+          q: "In 'Rain on the Window, Peace Inside', what does Fabi do when it is chilly and rainy outside?",
+          options: [
+            "She feels angry and stays at the office all night.",
+            "She goes swimming at the city park.",
+            "She turns on the air conditioner and eats ice cream.",
+            "She wears a soft sweater, makes hot chocolate, prays quietly, and feels grateful."
+          ],
+          answer: 3,
+          explanation: "En la lectura Fabi disfruta escuchar la lluvia con un suéter suave y chocolate caliente mientras ora en silencio y agradece."
+        },
+        {
+          q: "Complete the sentence with today's feelings vocabulary: 'After a long day of interviews, I feel a little ___, but very grateful!'",
+          options: [
+            "tired",
+            "sunny",
+            "windy",
+            "rainy"
+          ],
+          answer: 0,
+          explanation: "'Tired' (cansada) describe un estado físico/emocional de la persona, mientras que 'sunny/windy/rainy' describen el clima."
+        },
+        {
+          q: "Choose the natural conversation about today's weather and mood:",
+          options: [
+            "How is weather? — It makes rain, and I have calm.",
+            "What's the weather like today? — It's rainy and windy, so I feel cozy at home!",
+            "Do you like the weather? — Yes, there has sunny today.",
+            "What weather makes today? — Is wind and I am gratitude."
+          ],
+          answer: 1,
+          explanation: "'What's the weather like today?' se responde con 'It's + adjetivo de clima' ('rainy and windy'), seguido de 'I feel + adjetivo' ('I feel cozy')."
         }
       ]
     },
@@ -1557,6 +2250,39 @@ window.PHASE_1 = [
           ],
           answer: 1,
           explanation: "'Snowed under (with work)' significa estar sepultado de trabajo. ('On cloud nine' es estar felicísimo)."
+        },
+        {
+          q: "In Ana's reading ('Small Talk That Opens Real Conversations'), what role does commenting on the weather play in English-speaking cultures?",
+          options: [
+            "It serves as a gentle social bridge that checks in on someone's well-being.",
+            "It proves the speaker studied meteorology at university.",
+            "It is considered rude and overly personal in remote engineering teams.",
+            "It signals that you want to end the conversation immediately."
+          ],
+          answer: 0,
+          explanation: "La lectura explica que hablar del clima no es simple relleno ('filler'), sino un puente social amable ('a gentle social bridge') para conectar y saber cómo está la otra persona."
+        },
+        {
+          q: "Whenever I start to feel ___ by competing deadlines, breaking the sprint into small steps restores my focus.",
+          options: [
+            "overcast",
+            "lukewarm",
+            "chilly",
+            "overwhelmed"
+          ],
+          answer: 3,
+          explanation: "'Overwhelmed' (abrumada / sobrepasada) expresa con precisión emocional la saturación mental ante demasiadas tareas simultáneas."
+        },
+        {
+          q: "Pay attention to idiomatic prepositions! Which sentence is 100% accurate at a C1 level?",
+          options: [
+            "We're snowed under of release testing, so can I take a rain check for coffee?",
+            "We're snowed under by release testing, so can I make a rain check in coffee?",
+            "We're completely snowed under with release testing—could I take a rain check on coffee?",
+            "We're snowed over with release testing, so could I take rain check to coffee?"
+          ],
+          answer: 2,
+          explanation: "Las preposiciones idiomáticas exactas son 'be snowed under WITH + trabajo' y 'take a rain check ON + plan/actividad'."
         }
       ]
     }
@@ -1643,6 +2369,39 @@ window.PHASE_1 = [
           ],
           answer: 2,
           explanation: "Con 'What' como sujeto singular usamos 'is': 'What is happening...?'."
+        },
+        {
+          q: "In 'Live Report from St. Joseph's Square!', what are the twenty young volunteers doing right now?",
+          options: [
+            "They are wearing green shirts, smiling, and planting small trees.",
+            "They are working quietly inside dark office buildings.",
+            "They are sleeping at home because it is raining.",
+            "They are buying microphones at an electronics shop."
+          ],
+          answer: 0,
+          explanation: "En el reporte en vivo Fabi narra que veinte jóvenes voluntarios llevan camisetas verdes, sonríen bajo el sol y plantan pequeños árboles."
+        },
+        {
+          q: "Complete with today's journalism vocabulary: 'Turn on the TV! The reporter is reading ___ from downtown!'",
+          options: [
+            "silent mode",
+            "price tags",
+            "banana bread",
+            "breaking news"
+          ],
+          answer: 3,
+          explanation: "'Breaking news' significa 'noticia de última hora' que está ocurriendo en este instante."
+        },
+        {
+          q: "Choose the sentence that uses plural Present Continuous ('are + verb-ing') correctly:",
+          options: [
+            "The neighbors is bringing cold lemonade to the park.",
+            "The neighbors are bringing cold lemonade to the volunteers right now!",
+            "The neighbors bringing cold lemonade right now.",
+            "Are the neighbors bring cold lemonade today?"
+          ],
+          answer: 1,
+          explanation: "Con un sujeto plural ('The neighbors') siempre usamos 'are' + verbo con '-ing' ('are bringing')."
         }
       ]
     },
@@ -1699,6 +2458,39 @@ window.PHASE_1 = [
           ],
           answer: 1,
           explanation: "'Gain traction' significa empezar a tener éxito visible, apoyo o adopción real."
+        },
+        {
+          q: "In Ana's reading ('Daily Standups and the Rhythm of Present Focus'), why is 'Lately I've been pair-programming...' so useful in standups?",
+          options: [
+            "Because it describes a finished project from five years ago.",
+            "Because it avoids telling teammates what you are actually doing.",
+            "Because it replaces all technical terms with casual slang.",
+            "Because Present Perfect Continuous bridges recent ongoing days right into the present moment."
+          ],
+          answer: 3,
+          explanation: "La lectura destaca que el Present Perfect Continuous ('I've been + -ing') conecta con naturalidad el esfuerzo reciente que sigue activo hoy."
+        },
+        {
+          q: "After a week of heavy global headlines, Fabi's report about neighbors planting trees was genuinely ___.",
+          options: [
+            "uplifting",
+            "cluttered",
+            "lukewarm",
+            "obsolete"
+          ],
+          answer: 0,
+          explanation: "'Uplifting' describe noticias o historias alentadoras que elevan el ánimo y transmiten esperanza."
+        },
+        {
+          q: "Master the stative vs. dynamic distinction! Which sentence uses BOTH simple and continuous forms with C1 precision?",
+          options: [
+            "I'm thinking this API belongs in a separate service, so I document it right now.",
+            "I think this API is belonging in a separate service, and I'm in the middle to document it.",
+            "I think this API belongs in a separate service—in fact, I'm right in the middle of documenting it.",
+            "I'm meaning that this API belongs here while I'm understanding the webhook."
+          ],
+          answer: 2,
+          explanation: "'Think' (= opinar) y 'belong' (= pertenecer) son estativos y van en Present Simple, mientras que la tarea activa va en gerundio tras 'in the middle of documenting'."
         }
       ]
     }
@@ -1785,6 +2577,39 @@ window.PHASE_1 = [
           ],
           answer: 1,
           explanation: "'Unplug' en sentido figurado significa desconectarse de dispositivos digitales y trabajo."
+        },
+        {
+          q: "According to 'Fabi's Phone-Free Sunday', what rule does Fabi's family follow during Sunday lunch?",
+          options: [
+            "Everyone watches breaking news on television.",
+            "They eat quickly in ten minutes before checking emails.",
+            "Only Fabi can answer phone calls at the table.",
+            "They never put phones on the dining table; they eat slowly and share real conversation."
+          ],
+          answer: 3,
+          explanation: "La lectura dice: 'At lunch, we never put phones on the dining table. We eat slowly, laugh, and share real conversation.'"
+        },
+        {
+          q: "Complete the sentence with today's digital-habit vocabulary: 'Before entering church, I always put my phone on ___.'",
+          options: [
+            "silent mode",
+            "breaking news",
+            "bright screen",
+            "dining table"
+          ],
+          answer: 0,
+          explanation: "'On silent mode' (en modo silencio) es la expresión cotidiana exacta para silenciar el teléfono."
+        },
+        {
+          q: "How do you answer 'How often do you check work messages on Sunday?' using adverbs of frequency?",
+          options: [
+            "I check usually messages on Sunday, because I am rest always.",
+            "Always I am resting, so I don't never check messages.",
+            "I never check work messages on Sunday—my phone is usually on silent!",
+            "I sometimes checks messages, and Sunday always is busy."
+          ],
+          answer: 2,
+          explanation: "'Never' va antes del verbo normal ('I never check') y 'usually' va después del verbo 'to be' ('my phone is usually on silent')."
         }
       ]
     },
@@ -1841,6 +2666,39 @@ window.PHASE_1 = [
           ],
           answer: 1,
           explanation: "'Mindless scrolling' describe pasar el dedo por pantallas de forma automática y vacía."
+        },
+        {
+          q: "In Ana's reading ('Digital Minimalism Meets the Wisdom of Sabbath Rest'), why are many software engineers strong advocates for digital minimalism?",
+          options: [
+            "Because they know firsthand how notification loops are engineered to keep users hooked.",
+            "Because they suffer from irrational technophobia and dislike computers.",
+            "Because software companies forbid engineers from owning smartphones.",
+            "Because coding never requires concentration during weekdays."
+          ],
+          answer: 0,
+          explanation: "La lectura señala la ironía de que quienes programan conocen de primera mano cómo se diseñan los bucles de notificaciones para enganchar la atención ('keep users hooked')."
+        },
+        {
+          q: "Stepping away from ___ on Sundays allows us to reclaim deep focus and genuine presence with family.",
+          options: [
+            "contemplative stillness",
+            "slight mix-ups",
+            "ergonomic setups",
+            "constant connectivity"
+          ],
+          answer: 3,
+          explanation: "'Constant connectivity' (conectividad perpetua) es el hábito de estar disponible 24/7 que el descanso dominical ayuda a romper."
+        },
+        {
+          q: "Combine C1 emphatic inversion ('Seldom') AND a gerund phrase accurately:",
+          options: [
+            "Seldom breakthrough ideas arrive from staring harder at a monitor.",
+            "Seldom does breakthrough ideas arrive from stare harder at a monitor.",
+            "Seldom do breakthrough insights arrive simply from staring harder at a monitor.",
+            "Seldom are breakthrough insights arrive by staring harder at a monitor."
+          ],
+          answer: 2,
+          explanation: "Tras 'Seldom' al inicio invertimos auxiliar + sujeto plural ('Seldom do breakthrough insights arrive'), seguido de preposición + gerundio ('from staring')."
         }
       ]
     }
@@ -1927,6 +2785,39 @@ window.PHASE_1 = [
           ],
           answer: 0,
           explanation: "'Instead of' significa 'en lugar de / en vez de': 'three teas instead of two'."
+        },
+        {
+          q: "In today's dialogue, why can't Fabi eat the spicy tuna panini that arrived at their table?",
+          options: [
+            "Because she ordered the vegetable panini and she is allergic to fish.",
+            "Because she is not hungry at lunch.",
+            "Because she only eats sweet muffins.",
+            "Because the café is closing in two minutes."
+          ],
+          answer: 0,
+          explanation: "En el diálogo Ana explica que Fabi pidió el panini de vegetales y Fabi añade: 'Yes, I'm allergic to fish!'."
+        },
+        {
+          q: "Complete with today's polite problem-solving vocabulary: 'No problem! The café is very busy, and everyone makes a small ___ sometimes.'",
+          options: [
+            "choir",
+            "blanket",
+            "mistake",
+            "headline"
+          ],
+          answer: 2,
+          explanation: "'Make a mistake' significa cometer un error o una equivocación."
+        },
+        {
+          q: "The waiter brings you black coffee, but you ordered green tea. Choose the best 3-step polite response:",
+          options: [
+            "Waiter! No coffee! Bring green tea fast!",
+            "Why you mistake my tea? I want green tea.",
+            "Sorry, I drink this coffee even I hate coffee.",
+            "Excuse me, I'm sorry—I ordered green tea, not black coffee. Could I have green tea instead, please?"
+          ],
+          answer: 3,
+          explanation: "Aplica los 3 pasos del Día 14: 1) 'Excuse me, I'm sorry...', 2) 'I ordered green tea, not...', y 3) 'Could I have... instead, please?'."
         }
       ]
     },
@@ -1983,6 +2874,39 @@ window.PHASE_1 = [
           ],
           answer: 1,
           explanation: "En phrasal verbs separables ('sort out'), cuando el objeto es un pronombre ('it', 'them'), SIEMPRE debe ir en el medio: 'sort it out'."
+        },
+        {
+          q: "According to Ana's reading ('Grace Under Friction'), why do direct word-for-word translations of complaints often backfire in English?",
+          options: [
+            "Because waiters in English-speaking cafés never fix order mistakes.",
+            "Because English lacks vocabulary for restaurant bills or server outages.",
+            "Because polite English requires writing formal legal letters instead of speaking.",
+            "Because they can sound unintentionally blunt, whereas diplomatic softeners lower defensiveness and preserve dignity."
+          ],
+          answer: 3,
+          explanation: "La lectura explica que traducir quejas literalmente puede sonar brusco sin querer ('unintentionally blunt'), mientras que los suavizadores diplomáticos invitan a colaborar sin poner a nadie a la defensiva."
+        },
+        {
+          q: "Which phrase warmly reassures a busy waiter or teammate that an extra request isn't urgent?",
+          options: [
+            "No rush at all—whenever you get a chance!",
+            "We got our wires crossed immediately!",
+            "It's a total rip-off right now!",
+            "Cut down on your time!"
+          ],
+          answer: 0,
+          explanation: "'No rush at all' (acompañado a menudo de 'whenever you get a chance') quita presión con calidez y educación."
+        },
+        {
+          q: "Choose the most tactful C1 message to de-escalate a misunderstood software requirement with a client:",
+          options: [
+            "You gave us wrong API specs, so sort out it today.",
+            "There was a mix-up made by your team and you crossed our wires.",
+            "I think we might have gotten our wires crossed on the API specs—could we hop on a quick call to sort it out?",
+            "We must might get our wires crossed in the API specs, let's sorting it out."
+          ],
+          answer: 2,
+          explanation: "'I think we might have gotten our wires crossed...' (modal perfect suavizador + primera persona plural inclusiva) + 'sort it out' es diplomacia ejecutiva C1 ejemplar."
         }
       ]
     }
@@ -2069,6 +2993,39 @@ window.PHASE_1 = [
           ],
           answer: 0,
           explanation: "'How much are those headphones?' (plural) + 'can I test' (modal + verbo base sin 'to')."
+        },
+        {
+          q: "In 'Fifteen Days of Courage and Friendship', how has Fabi changed since Day One?",
+          options: [
+            "On Day One she hated journalism, and now she wants to be a programmer.",
+            "She still cannot order coffee or introduce herself in English.",
+            "On Day One speaking out loud was difficult, and now she can introduce herself, order politely, and report live!",
+            "She decided to study only grammar rules without speaking to Ana."
+          ],
+          answer: 2,
+          explanation: "La lectura celebra todo lo que Fabi ya logra hacer en voz alta después de llenar 15 páginas de su cuaderno paso a paso junto a Ana."
+        },
+        {
+          q: "Complete the celebration sentence with today's vocabulary: 'Two weeks ago I was nervous, but now I feel ___ speaking English at a café!'",
+          options: [
+            "confident",
+            "chilly",
+            "allergic",
+            "expensive"
+          ],
+          answer: 0,
+          explanation: "'Confident' (segura / con confianza) resume el logro principal de Fabi al cerrar la Fase 1."
+        },
+        {
+          q: "Phase 1 Grand Check #4 — Ana asks: 'What is on your desk right now, and how do you feel today?' Choose the best full response:",
+          options: [
+            "There are a notebook next to my tea, and I have proud!",
+            "Is my voice recorder in the desk, and I feeling confident.",
+            "There have two pens on my desk, and it makes sunny.",
+            "There is a notebook next to my voice recorder, and I feel proud and grateful!"
+          ],
+          answer: 3,
+          explanation: "Integra con precisión 'There is a...' + preposición 'next to' + posesivo 'my' + emociones con 'I feel proud and grateful'."
         }
       ]
     },
@@ -2125,6 +3082,39 @@ window.PHASE_1 = [
           ],
           answer: 1,
           explanation: "'Would you mind + -ing', 'sort this mix-up out', 'Lately + Present Perfect' y 'pay off' están usados con total precisión C1."
+        },
+        {
+          q: "In Ana's reading ('Consistency Over Intensity'), what quiet truth do software engineering and language learning share?",
+          options: [
+            "Small, consistent daily commits compound far faster than occasional marathons.",
+            "Memorizing isolated charts once a month is superior to daily conversation.",
+            "Learning with a beginner partner slows down an advanced speaker's progress.",
+            "Fluency only arrives after living abroad for ten years."
+          ],
+          answer: 0,
+          explanation: "La lectura usa una analogía de programación genial: pequeños 'commits' diarios y constantes se multiplican ('compound') mucho más rápido que maratones esporádicos."
+        },
+        {
+          q: "Completing fifteen consecutive days together helps us ___ as we head into Phase 2's workplace and travel scenarios.",
+          options: [
+            "get our wires crossed",
+            "burn the candle at both ends",
+            "take a rain check",
+            "build momentum"
+          ],
+          answer: 3,
+          explanation: "'Build momentum' significa ganar impulso e inercia positiva gracias a la constancia acumulada."
+        },
+        {
+          q: "Phase 1 Mastery #4 — Spot the sentence that synthesizes Phase 1 C1 grammar (emphatic inversion, gerunds & idioms) without a single error:",
+          options: [
+            "Not only Fabi has come a long way, also she has a knack to ask uplifting questions.",
+            "Not only has Fabi came a long way, but practicing together have also paid off.",
+            "Not only has Fabi come a long way in two weeks, but practicing side by side has also paid off for both of us.",
+            "Rarely daily practice pays off unless you are understanding every rule from scratch."
+          ],
+          answer: 2,
+          explanation: "Combina inversión enfática perfecta en Present Perfect ('Not only has Fabi come a long way...'), sujeto en gerundio con concordancia singular ('practicing side by side has also paid off') y modismos exactos."
         }
       ]
     }
