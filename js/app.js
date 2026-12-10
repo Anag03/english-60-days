@@ -18,15 +18,18 @@
     examTrack: "ana",         // "ana" | "fabi"
     examAnswers: {},          // { "exam-day-7_ana_0": 1 }
     quizAnswers: {},          // { "day1_ana_0": 1 }
-    // Práctica Extra de Vocabulario (fuera de los 30 min)
+    // Práctica Extra de Vocabulario (fuera de los 30 min y por cada lección)
     vocabMode: "flashcards",  // "flashcards" | "quiz"
-    vocabFilter: "upto",      // "upto" | "all" | "1" | "2" | "3" | "4" | "pending" | "mastered"
+    vocabFilter: "upto",      // "upto" | "all" | "1" | "2" | "3" | "4" | "pending" | "mastered" | "day_1".."day_60"
+    vocabCardStyle: "terms",  // "terms" (palabras/idioms + glosario) | "phrases" (frases completas y diálogo de la lección)
     vocabDirection: "en-es",  // "en-es" | "es-en"
     vocabIndex: 0,
     vocabFlipped: false,
     vocabOrder: null,         // array de ids mezclados opcional
     vocabGameQuestions: null,
     vocabGameAnswers: {},
+    // Felicitación al completar clase
+    celebrationData: null,    // { user, dayNum, dayTitle }
     // Traductor Rápido Flotante (Google Translate EN <-> ES)
     translatorOpen: false,
     translatorDir: "en-es",   // "en-es" | "es-en"
@@ -95,6 +98,98 @@
         osc.stop(ctx.currentTime + idx * 0.14 + 0.7);
       });
     } catch (e) {}
+  }
+
+  // Fanfarria alegre al completar una clase
+  function playVictoryFanfare() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = freq;
+        const start = ctx.currentTime + idx * 0.11;
+        const dur = idx === 3 ? 0.85 : 0.45;
+        gain.gain.setValueAtTime(0.11, start);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + dur + 0.05);
+      });
+    } catch (e) {}
+  }
+
+  // Animación de papelillos (confetti) en pantalla completa a 60fps
+  function launchConfettiBurst() {
+    const canvas = document.createElement("canvas");
+    canvas.style.position = "fixed";
+    canvas.style.inset = "0";
+    canvas.style.width = "100vw";
+    canvas.style.height = "100vh";
+    canvas.style.pointerEvents = "none";
+    canvas.style.zIndex = "80";
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext("2d");
+    const colors = ["#4f46e5", "#e11d48", "#f59e0b", "#10b981", "#8b5cf6", "#06b6d4", "#ec4899"];
+    const pieces = Array.from({ length: 150 }, (_, i) => {
+      const fromLeft = i % 2 === 0;
+      return {
+        x: fromLeft ? canvas.width * 0.2 : canvas.width * 0.8,
+        y: canvas.height * 0.35,
+        vx: (fromLeft ? 1 : -1) * (Math.random() * 9 + 3) + (Math.random() - 0.5) * 6,
+        vy: -(Math.random() * 14 + 6),
+        w: Math.random() * 9 + 6,
+        h: Math.random() * 6 + 4,
+        color: colors[i % colors.length],
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.25,
+        wobble: Math.random() * 10,
+        opacity: 1
+      };
+    });
+
+    const startTime = performance.now();
+    const duration = 3800;
+
+    function frame(now) {
+      const elapsed = now - startTime;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      pieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.34; // gravedad
+        p.vx *= 0.985;
+        p.rot += p.vRot;
+        p.wobble += 0.09;
+        if (elapsed > duration * 0.68) {
+          p.opacity = Math.max(0, 1 - (elapsed - duration * 0.68) / (duration * 0.32));
+        }
+
+        ctx.save();
+        ctx.globalAlpha = p.opacity;
+        ctx.translate(p.x + Math.sin(p.wobble) * 5, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+
+      if (elapsed < duration) {
+        requestAnimationFrame(frame);
+      } else {
+        canvas.remove();
+      }
+    }
+
+    requestAnimationFrame(frame);
   }
 
   function formatTime(totalSec) {
@@ -428,39 +523,99 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Práctica Extra de Vocabulario (Flashcards + Juego Relámpago fuera de los 30m)
+  // Práctica Extra de Vocabulario y Frases (General + Por Cada Lección 1..60)
   // ---------------------------------------------------------------------------
+  function findSentenceContainingWord(fullText, word) {
+    const sentences = splitIntoSentences(fullText);
+    const needle = String(word || "").toLowerCase().trim();
+    const match = sentences.find(s => s.toLowerCase().includes(needle));
+    return (match || sentences[0] || fullText || "").trim();
+  }
+
   function getVocabDeckForUser(user) {
     const allDays = getAllDays();
     const state = window.syncManager.state;
     const masteredMap = (state[user] && state[user].masteredVocab) || {};
     const nextDay = getNextRecommendedDay(state, user);
-    const maxUnlockedDay = Math.max(nextDay, 5); // Al menos los primeros 5 días (20 palabras) desde el inicio
+    const maxUnlockedDay = Math.max(nextDay, 5);
+    const isPhraseStyle = appState.vocabCardStyle === "phrases";
 
     const fullDeck = [];
     allDays.forEach(d => {
-      const list = (d[user] && d[user].vocab) || [];
-      list.forEach((v, idx) => {
+      const track = d[user] || {};
+      const vocabList = track.vocab || [];
+      const glossaryList = (track.reading && track.reading.glossary) || [];
+      const readingText = (track.reading && track.reading.text) || "";
+
+      // 1. Vocabulario clave de la lección (4 por día)
+      vocabList.forEach((v, idx) => {
         const id = `${d.day}_${idx}`;
         fullDeck.push({
           id,
           day: d.day,
           phase: d.phase,
           dayTitle: d.title,
-          term: v.term,
-          es: v.es,
-          example: v.example,
+          sourceLabel: "🗂️ Vocabulario de la clase",
+          term: isPhraseStyle ? v.example : v.term,
+          es: isPhraseStyle ? `Frase con "${v.term}" (${v.es})` : v.es,
+          example: isPhraseStyle ? `${v.term} → ${v.es}` : v.example,
+          speakMain: isPhraseStyle ? v.example : v.term,
+          speakSecondary: v.example,
           mastered: Boolean(masteredMap[id])
         });
       });
+
+      // 2. Palabras/expresiones del Glosario de la Lectura de esa lección (3-4 por día)
+      glossaryList.forEach((g, gIdx) => {
+        const id = `${d.day}_g${gIdx}`;
+        const contextSentence = findSentenceContainingWord(readingText, g.word);
+        fullDeck.push({
+          id,
+          day: d.day,
+          phase: d.phase,
+          dayTitle: d.title,
+          sourceLabel: "📖 Lectura de la clase",
+          term: isPhraseStyle ? contextSentence : g.word,
+          es: isPhraseStyle ? `Incluye "${g.word}" (${g.es})` : g.es,
+          example: isPhraseStyle ? `${g.word} → ${g.es}` : contextSentence,
+          speakMain: isPhraseStyle ? contextSentence : g.word,
+          speakSecondary: contextSentence,
+          mastered: Boolean(masteredMap[id])
+        });
+      });
+
+      // 3. Si está en modo "Frases & Diálogo de la Clase", incluir también las líneas reales del diálogo del día
+      if (isPhraseStyle && Array.isArray(d.dialogue)) {
+        d.dialogue.forEach((line, lIdx) => {
+          const id = `${d.day}_dlg${lIdx}`;
+          fullDeck.push({
+            id,
+            day: d.day,
+            phase: d.phase,
+            dayTitle: d.title,
+            sourceLabel: `💬 Diálogo (${line.speaker})`,
+            term: line.text,
+            es: `Línea ${lIdx + 1} del diálogo (${line.speaker}) — escúchala y repítela en voz alta`,
+            example: `Tema del Día ${d.day}: ${d.subtitleEs}`,
+            speakMain: line.text,
+            speakSecondary: line.text,
+            isDialoguePhrase: true,
+            mastered: Boolean(masteredMap[id])
+          });
+        });
+      }
     });
 
     let filtered = fullDeck.filter(item => {
-      const f = appState.vocabFilter;
+      const f = String(appState.vocabFilter);
+      if (f.startsWith("day_")) {
+        const targetDay = Number(f.replace("day_", ""));
+        return item.day === targetDay;
+      }
       if (f === "upto") return item.day <= maxUnlockedDay;
       if (f === "pending") return !item.mastered;
       if (f === "mastered") return item.mastered;
-      if (["1", "2", "3", "4"].includes(String(f))) return Number(item.phase) === Number(f);
+      if (["1", "2", "3", "4"].includes(f)) return Number(item.phase) === Number(f);
       return true;
     });
 
@@ -473,13 +628,19 @@
   }
 
   function buildVocabLightningQuiz(user) {
+    // El quiz siempre usa tarjetas bilingües (vocab + glosario) para preguntas claras de opción múltiple
+    const prevStyle = appState.vocabCardStyle;
+    appState.vocabCardStyle = "terms";
     const { filtered, fullDeck } = getVocabDeckForUser(user);
+    appState.vocabCardStyle = prevStyle;
+
     const source = filtered.length >= 4 ? filtered : fullDeck;
-    const pool = [...source].sort(() => Math.random() - 0.5).slice(0, 10);
+    const count = Math.min(10, source.length);
+    const pool = [...source].sort(() => Math.random() - 0.5).slice(0, count);
 
     return pool.map(target => {
       const distractors = fullDeck
-        .filter(x => x.id !== target.id)
+        .filter(x => x.id !== target.id && x.es !== target.es)
         .sort(() => Math.random() - 0.5)
         .slice(0, 3);
       const isEsToEn = appState.vocabDirection === "es-en";
@@ -489,6 +650,7 @@
       return {
         id: target.id,
         day: target.day,
+        sourceLabel: target.sourceLabel,
         prompt: isEsToEn ? `¿Cómo se dice en inglés: "${target.es}"?` : `¿Qué significa "${target.term}"?`,
         audioTerm: target.term,
         example: target.example,
@@ -501,17 +663,20 @@
   function renderVocabPracticeView(container) {
     const user = appState.activeProfile;
     const isAna = user === "ana";
+    const allDays = getAllDays();
     const { fullDeck, filtered, masteredCount, maxUnlockedDay } = getVocabDeckForUser(user);
 
     if (appState.vocabIndex >= filtered.length) appState.vocabIndex = 0;
     const card = filtered[appState.vocabIndex] || null;
+    const currentFilterStr = String(appState.vocabFilter);
+    const selectedLessonNum = currentFilterStr.startsWith("day_") ? Number(currentFilterStr.replace("day_", "")) : "";
 
     const filters = [
       { id: "upto", label: `📍 Hasta Día ${maxUnlockedDay}` },
-      { id: "1", label: "Fase 1 (60)" },
-      { id: "2", label: "Fase 2 (60)" },
-      { id: "3", label: "Fase 3 (60)" },
-      { id: "4", label: "Fase 4 (60)" },
+      { id: "1", label: "Fase 1" },
+      { id: "2", label: "Fase 2" },
+      { id: "3", label: "Fase 3" },
+      { id: "4", label: "Fase 4" },
       { id: "pending", label: "🔄 Por dominar" },
       { id: "mastered", label: `⭐ Dominadas (${masteredCount})` },
       { id: "all", label: `Todas (${fullDeck.length})` }
@@ -520,7 +685,7 @@
     const filterHtml = filters.map(f => `
       <button onclick="window.appActions.setVocabFilter('${f.id}')"
         class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-          String(appState.vocabFilter) === String(f.id)
+          currentFilterStr === String(f.id)
             ? (isAna ? "bg-indigo-600 text-white" : "bg-rose-600 text-white")
             : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
         }">
@@ -528,27 +693,38 @@
       </button>
     `).join("");
 
+    const lessonOptionsHtml = allDays.map(d => {
+      const done = isDayCompleted(window.syncManager.state, user, d.day);
+      return `<option value="day_${d.day}" ${selectedLessonNum === d.day ? "selected" : ""}>
+        ${done ? "✅ " : ""}Día ${d.day}: ${escapeHtml(d.title)}
+      </option>`;
+    }).join("");
+
     let bodyHtml = "";
 
     if (filtered.length === 0) {
       bodyHtml = `
         <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500">
-          ✨ No hay tarjetas en este filtro todavía. Prueba seleccionando <strong>Fase 1</strong> o <strong>Todas</strong>.
+          ✨ No hay tarjetas en este filtro todavía. Elige una lección arriba o selecciona <strong>Fase 1</strong>.
         </div>
       `;
     } else if (appState.vocabMode === "flashcards" && card) {
-      const frontText = appState.vocabDirection === "en-es" ? card.term : card.es;
-      const frontHint = appState.vocabDirection === "en-es" ? "🇬🇧 Inglés (piensa qué significa)" : "🇪🇸 Español (¿cómo lo dirías en inglés?)";
-      const backMain = appState.vocabDirection === "en-es" ? card.es : card.term;
+      const useEsFront = appState.vocabDirection === "es-en" && !card.isDialoguePhrase;
+      const frontText = useEsFront ? card.es : card.term;
+      const frontHint = card.isDialoguePhrase
+        ? `💬 ${card.sourceLabel} (escúchala y dilo en voz alta)`
+        : (useEsFront ? `🇪🇸 Español · ${card.sourceLabel} (¿cómo se dice en inglés?)` : `🇬🇧 Inglés · ${card.sourceLabel}`);
+      const backMain = useEsFront ? card.term : card.es;
 
       bodyHtml = `
         <div class="max-w-2xl mx-auto space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
             <span class="font-bold">Tarjeta ${appState.vocabIndex + 1} de ${filtered.length} · Día ${card.day} (${escapeHtml(card.dayTitle)})</span>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${renderSpeedSelectorHtml()}
               <button onclick="window.appActions.toggleVocabDirection()"
                 class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-bold text-slate-700 hover:bg-slate-50">
-                ⇄ ${appState.vocabDirection === "en-es" ? "Inglés → Español" : "Español → Inglés"}
+                ⇄ ${appState.vocabDirection === "en-es" ? "EN → ES" : "ES → EN"}
               </button>
               <button onclick="window.appActions.shuffleVocabDeck()"
                 class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-bold text-slate-700 hover:bg-slate-50">
@@ -562,37 +738,38 @@
             class="cursor-pointer bg-white rounded-3xl p-6 sm:p-8 border-2 ${
               card.mastered ? "border-emerald-300" : isAna ? "border-indigo-200" : "border-rose-200"
             } shadow-md hover:shadow-lg transition min-h-[250px] flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wide ${isAna ? "text-indigo-600" : "text-rose-600"}">${frontHint}</span>
-              <div class="flex items-center gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wide ${isAna ? "text-indigo-600" : "text-rose-600"}">${escapeHtml(frontHint)}</span>
+              <div class="flex items-center gap-2 shrink-0">
                 ${card.mastered ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">⭐ Dominada</span>` : ""}
-                <button onclick="event.stopPropagation(); window.appActions.speakText(${JSON.stringify(card.term).replace(/"/g, '&quot;')}, ${isAna ? 0.98 : 0.82})"
+                <button onclick="event.stopPropagation(); window.appActions.speakText(${JSON.stringify(card.speakMain).replace(/"/g, '&quot;')}, null, '${isAna ? "Ana" : "Fabi"}')"
                   class="px-3 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800">
-                  🔊 Pronunciar
+                  🔊 Escuchar (${appState.speechRate}x)
                 </button>
               </div>
             </div>
 
             <div class="my-6 text-center">
-              <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${escapeHtml(frontText)}</h3>
+              <h3 class="${appState.vocabCardStyle === "phrases" ? "text-lg sm:text-2xl leading-snug" : "text-2xl sm:text-3xl"} font-extrabold text-slate-900">${escapeHtml(frontText)}</h3>
               ${
                 appState.vocabFlipped
                   ? `
                     <div class="mt-5 pt-5 border-t border-slate-100 space-y-2">
-                      <p class="text-lg sm:text-xl font-bold ${isAna ? "text-indigo-600" : "text-rose-600"}">${escapeHtml(backMain)}</p>
+                      <p class="text-base sm:text-xl font-bold ${isAna ? "text-indigo-600" : "text-rose-600"}">${escapeHtml(backMain)}</p>
                       <p class="text-xs sm:text-sm text-slate-600 italic">"${escapeHtml(card.example)}"</p>
-                      <button onclick="event.stopPropagation(); window.appActions.speakText(${JSON.stringify(card.example).replace(/"/g, '&quot;')}, ${isAna ? 0.98 : 0.82})"
+                      <button onclick="event.stopPropagation(); window.appActions.speakText(${JSON.stringify(card.speakSecondary).replace(/"/g, '&quot;')}, null, '${isAna ? "Ana" : "Fabi"}')"
                         class="mt-1 px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">
-                        ▶ Escuchar oración de ejemplo
+                        ▶ Escuchar oración completa (${appState.speechRate}x)
                       </button>
                     </div>
                   `
-                  : `<p class="mt-4 text-xs text-slate-400 font-medium">👆 Toca la tarjeta para revelar la respuesta y el ejemplo</p>`
+                  : `<p class="mt-4 text-xs text-slate-400 font-medium">👆 Toca la tarjeta para ver significado y contexto</p>`
               }
             </div>
 
-            <div class="text-center text-[11px] text-slate-400">
-              Práctica libre · No consume tus 30 minutos diarios
+            <div class="flex items-center justify-between text-[11px] text-slate-400">
+              <span>Lección del Día ${card.day}</span>
+              <button onclick="event.stopPropagation(); window.appActions.openDay(${card.day})" class="text-indigo-600 font-bold hover:underline">Abrir clase del Día ${card.day} →</button>
             </div>
           </div>
 
@@ -618,7 +795,7 @@
         </div>
       `;
     } else {
-      // Modo Juego Relámpago de 10 preguntas
+      // Modo Juego Relámpago (de la clase seleccionada o del filtro activo)
       if (!appState.vocabGameQuestions || appState.vocabGameQuestions.length === 0) {
         appState.vocabGameQuestions = buildVocabLightningQuiz(user);
         appState.vocabGameAnswers = {};
@@ -637,7 +814,9 @@
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
             <div>
-              <h3 class="font-extrabold text-slate-900 text-base">⚡ Reto Relámpago de Vocabulario (10 Preguntas)</h3>
+              <h3 class="font-extrabold text-slate-900 text-base">
+                ⚡ Reto de Vocabulario ${selectedLessonNum ? `· Clase del Día ${selectedLessonNum}` : ""} (${qs.length} Preguntas)
+              </h3>
               <p class="text-xs text-slate-500">Puntaje actual: <strong>${correct}/${qs.length}</strong> (${answered} respondidas)</p>
             </div>
             <div class="flex items-center gap-2">
@@ -647,7 +826,7 @@
               </button>
               <button onclick="window.appActions.newVocabGame()"
                 class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">
-                🎲 Nuevo Reto de 10
+                🎲 Nuevo Reto
               </button>
             </div>
           </div>
@@ -660,7 +839,7 @@
                 <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
                   <div class="flex items-center justify-between gap-2 mb-2">
                     <p class="font-bold text-xs sm:text-sm text-slate-900">${qIdx + 1}. ${escapeHtml(q.prompt)}</p>
-                    <button onclick="window.appActions.speakText(${JSON.stringify(q.audioTerm).replace(/"/g, '&quot;')}, ${isAna ? 0.98 : 0.82})"
+                    <button onclick="window.appActions.speakText(${JSON.stringify(q.audioTerm).replace(/"/g, '&quot;')}, null, '${isAna ? "Ana" : "Fabi"}')"
                       class="px-2 py-0.5 rounded bg-white border border-slate-200 text-xs" title="Escuchar en inglés">🔊</button>
                   </div>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -679,7 +858,7 @@
                       `;
                     }).join("")}
                   </div>
-                  ${hasAns ? `<p class="mt-2 text-[11px] text-slate-600 italic">Ejemplo (Día ${q.day}): "${escapeHtml(q.example)}"</p>` : ""}
+                  ${hasAns ? `<p class="mt-2 text-[11px] text-slate-600 italic">Contexto (Día ${q.day}): "${escapeHtml(q.example)}"</p>` : ""}
                 </div>
               `;
             }).join("")}
@@ -690,22 +869,46 @@
 
     container.innerHTML = `
       <div class="space-y-4">
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="font-extrabold text-slate-900 text-sm sm:text-base">
-              🗂️ Entrenador Extra de Vocabulario · ${isAna ? "Ana (240 Idioms & Phrasal Verbs B2+)" : "Fabiana (240 Frases Clave A1→A2)"}
-            </h2>
-            <p class="text-xs text-slate-500">Para repasar en 5 minutos libres en el celular. Llevas <strong>${masteredCount} de ${fullDeck.length}</strong> expresiones dominadas.</p>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-extrabold text-slate-900 text-sm sm:text-base">
+                🗂️ Tarjetas de Palabras y Frases por Lección · ${isAna ? "Ruta Ana (B2+)" : "Ruta Fabiana (A1→A2)"}
+              </h2>
+              <p class="text-xs text-slate-500">Elige cualquier clase (Día 1 al 60) o fase para practicar su vocabulario, glosario de lectura y frases del diálogo.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex rounded-xl bg-slate-100 p-1">
+                <button onclick="window.appActions.setVocabCardStyle('terms')"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${appState.vocabCardStyle === "terms" ? "bg-indigo-600 text-white" : "text-slate-600"}">
+                  🔤 Palabras & Idioms
+                </button>
+                <button onclick="window.appActions.setVocabCardStyle('phrases')"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${appState.vocabCardStyle === "phrases" ? "bg-indigo-600 text-white" : "text-slate-600"}">
+                  💬 Frases & Diálogo
+                </button>
+              </div>
+              <div class="inline-flex rounded-xl bg-slate-100 p-1">
+                <button onclick="window.appActions.setVocabMode('flashcards')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${appState.vocabMode === "flashcards" ? "bg-slate-900 text-white" : "text-slate-600"}">
+                  🃏 Tarjetas
+                </button>
+                <button onclick="window.appActions.setVocabMode('quiz')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${appState.vocabMode === "quiz" ? "bg-slate-900 text-white" : "text-slate-600"}">
+                  ⚡ Juego
+                </button>
+              </div>
+            </div>
           </div>
-          <div class="inline-flex rounded-xl bg-slate-100 p-1">
-            <button onclick="window.appActions.setVocabMode('flashcards')"
-              class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${appState.vocabMode === "flashcards" ? "bg-slate-900 text-white" : "text-slate-600"}">
-              🃏 Flashcards
-            </button>
-            <button onclick="window.appActions.setVocabMode('quiz')"
-              class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${appState.vocabMode === "quiz" ? "bg-slate-900 text-white" : "text-slate-600"}">
-              ⚡ Juego de 10
-            </button>
+
+          <!-- Selector Directo de Lección Específica (Día 1 al 60) -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 pt-2 border-t border-slate-100">
+            <label class="text-xs font-extrabold text-slate-700 shrink-0">📘 Practicar una lección específica:</label>
+            <select onchange="if(this.value) window.appActions.setVocabFilter(this.value)"
+              class="flex-1 rounded-xl border ${selectedLessonNum ? "border-indigo-500 bg-indigo-50/50 font-bold text-indigo-950" : "border-slate-300 bg-white text-slate-700"} px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="upto" ${!selectedLessonNum ? "selected" : ""}>-- Selecciona aquí cualquier clase (Día 1 al Día 60) --</option>
+              ${lessonOptionsHtml}
+            </select>
           </div>
         </div>
 
@@ -1584,9 +1787,15 @@
           <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(data.grammarTip)}</p>
         </div>
 
-        <!-- 4 Tarjetas de Vocabulario con Audio -->
+        <!-- 4 Tarjetas de Vocabulario con Audio + Botón directo para practicar esta lección -->
         <div>
-          <h4 class="text-xs font-extrabold uppercase ${accentText} mb-2">🗂️ Vocabulario Clave del Día (toca 🔊 para escuchar a ${appState.speechRate}x)</h4>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h4 class="text-xs font-extrabold uppercase ${accentText}">🗂️ Vocabulario Clave del Día (toca 🔊 para escuchar a ${appState.speechRate}x)</h4>
+            <button type="button" onclick="window.appActions.practiceLessonCards(${dayObj.day}, '${user}')"
+              class="px-3 py-1 rounded-full text-xs font-extrabold bg-white border ${isAna ? "border-indigo-300 text-indigo-700 hover:bg-indigo-50" : "border-rose-300 text-rose-700 hover:bg-rose-50"} shadow-2xs transition">
+              🃏 Practicar tarjetas y frases de esta clase →
+            </button>
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             ${vocabHtml}
           </div>
@@ -1993,12 +2202,93 @@
     `;
   }
 
+  // ---------------------------------------------------------------------------
+  // Modal de Felicitación con Papelillos al Completar una Clase
+  // ---------------------------------------------------------------------------
+  function renderCelebrationModal() {
+    const el = document.getElementById("celebration-modal");
+    if (!el) return;
+    const data = appState.celebrationData;
+    if (!data) {
+      el.classList.add("hidden");
+      return;
+    }
+
+    const isAna = data.user === "ana";
+    const name = isAna ? "Ana" : "Fabi";
+    const state = window.syncManager.state;
+    const doneCount = countCompleted(state, data.user);
+    const pct = Math.round((doneCount / 60) * 100);
+    const friendUser = isAna ? "fabi" : "ana";
+    const bothCompletedThisDay = isDayCompleted(state, friendUser, data.dayNum);
+
+    const cheers = [
+      "Step by step, every single day adds up to real fluency!",
+      "Well done! Consistency is your biggest superpower!",
+      "Amazing work today! God bless your dedication and perseverance!",
+      "One more step closer to effortless English conversations!"
+    ];
+    const cheer = cheers[data.dayNum % cheers.length];
+
+    el.classList.remove("hidden");
+    el.innerHTML = `
+      <div class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-[70] p-4 flex items-center justify-center">
+        <div class="animate-celebration-pop max-w-md w-full bg-white rounded-3xl shadow-2xl border-2 ${isAna ? "border-indigo-300" : "border-rose-300"} overflow-hidden text-center">
+          <div class="bg-gradient-to-br ${isAna ? "from-indigo-600 via-violet-600 to-purple-600" : "from-rose-600 via-pink-600 to-amber-500"} px-6 py-6 text-white">
+            <div class="text-5xl mb-2">🎉✨</div>
+            <p class="text-xs font-extrabold uppercase tracking-widest text-white/80">¡Clase Completada!</p>
+            <h3 class="text-2xl font-extrabold mt-1">¡Felicitaciones, ${name}!</h3>
+            <p class="text-xs sm:text-sm text-white/90 mt-1">Día ${data.dayNum}: ${escapeHtml(data.dayTitle)}</p>
+          </div>
+
+          <div class="p-6 space-y-4">
+            <p class="text-xs sm:text-sm font-semibold text-slate-700 italic">"${cheer}"</p>
+
+            ${
+              bothCompletedThisDay
+                ? `<div class="px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-extrabold">👯‍♀️ ¡Qué alegría! ¡Tanto Ana como Fabi ya completaron el Día ${data.dayNum}!</div>`
+                : ""
+            }
+
+            <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200">
+              <div class="flex items-center justify-between text-xs font-extrabold text-slate-700 mb-1.5">
+                <span>Tu progreso total</span>
+                <span class="${isAna ? "text-indigo-600" : "text-rose-600"}">${doneCount} de 60 clases (${pct}%)</span>
+              </div>
+              <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                <div class="${isAna ? "bg-indigo-600" : "bg-rose-600"} h-full rounded-full transition-all duration-700" style="width: ${pct}%"></div>
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-1">
+              <button onclick="window.appActions.practiceLessonCards(${data.dayNum}, '${data.user}')"
+                class="w-full py-2.5 px-4 rounded-xl ${isAna ? "bg-indigo-600 hover:bg-indigo-700" : "bg-rose-600 hover:bg-rose-700"} text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
+                🃏 Practicar tarjetas y frases de esta clase
+              </button>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="window.appActions.closeCelebration(false)"
+                  class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+                  Quedarme aquí
+                </button>
+                <button onclick="window.appActions.closeCelebration(true)"
+                  class="py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition">
+                  🏠 Ir al Mapa 60 Días
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderAll() {
     renderHeaderAndSummary();
     renderTimerBar();
     renderMainTabs();
     renderMainContent();
     renderTranslatorWidget();
+    renderCelebrationModal();
     if (appState.selectedDay) {
       renderLessonModal();
     }
@@ -2019,7 +2309,7 @@
       renderAll();
     },
 
-    // Acciones de Práctica Extra de Vocabulario
+    // Acciones de Práctica Extra de Vocabulario y Frases por Lección
     setVocabMode(mode) {
       appState.vocabMode = mode;
       if (mode === "quiz") {
@@ -2027,6 +2317,40 @@
         appState.vocabGameAnswers = {};
       }
       renderMainContent();
+    },
+
+    setVocabCardStyle(style) {
+      appState.vocabCardStyle = style === "phrases" ? "phrases" : "terms";
+      appState.vocabIndex = 0;
+      appState.vocabFlipped = false;
+      appState.vocabOrder = null;
+      renderMainContent();
+    },
+
+    practiceLessonCards(dayNum, user = null) {
+      if (user && (user === "ana" || user === "fabi")) {
+        appState.activeProfile = user;
+        appState.examTrack = user;
+      }
+      appState.celebrationData = null;
+      this.closeDay();
+      appState.mainTab = "vocab";
+      appState.vocabMode = "flashcards";
+      appState.vocabFilter = `day_${Number(dayNum)}`;
+      appState.vocabIndex = 0;
+      appState.vocabFlipped = false;
+      appState.vocabOrder = null;
+      appState.vocabGameQuestions = null;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    },
+
+    closeCelebration(goToDashboard = false) {
+      appState.celebrationData = null;
+      renderCelebrationModal();
+      if (goToDashboard) {
+        this.closeDay();
+      }
     },
 
     setVocabFilter(filter) {
@@ -2558,8 +2882,24 @@
       const input = document.getElementById(`writing-input-${user}`);
       const writing = input ? input.value.trim() : undefined;
       const currentlyDone = isDayCompleted(window.syncManager.state, user, dayNum);
-      const patch = { completed: !currentlyDone };
-      if (writing !== undefined) patch.writing = writing;
+      const markingCompletedNow = !currentlyDone;
+      const patch = { completed: markingCompletedNow };
+      if (writing !== undefined) {
+        patch.writing = writing;
+        delete appState.unsavedDrafts[`write_${dayNum}_${user}`];
+      }
+
+      if (markingCompletedNow) {
+        const dayObj = getAllDays().find(d => d.day === Number(dayNum));
+        appState.celebrationData = {
+          user,
+          dayNum: Number(dayNum),
+          dayTitle: dayObj ? dayObj.title : `Day ${dayNum}`
+        };
+        launchConfettiBurst();
+        playVictoryFanfare();
+      }
+
       await window.syncManager.saveDayProgress(user, dayNum, patch);
       renderAll();
     },
