@@ -67,11 +67,13 @@
     vocabGameAnswers: {},
     inLessonVocabDay: null,   // si != null, muestra modal flotante de tarjetas ENCIMA de la lección sin sacarte
     inLessonVocabUser: "ana",
-    // Laboratorio de Listening (Bloque 1 ampliado a 5+ min)
+    // Laboratorio de Listening (Bloque 1 ampliado a 5+ min) + Entrenador de Shadowing
     listeningHideDialogue: false,
     listeningShowPodcastScript: {}, // { "1_ana": true }
     listeningClozePicks: {},        // { "1_ana": ["word1", "word2"] }
     listeningQuizAnswers: {},       // { "1_ana_0": 1 }
+    shadowIndex: {},                // { "1_ana": 0 } índice de frase 0..5
+    shadowResults: {},              // { "1_ana_0": { transcript, audioUrl, accuracy } }
     // Felicitación al completar clase
     celebrationData: null,
     // Traductor Rápido Flotante
@@ -1831,15 +1833,41 @@
 
         ${
           savedAsyncMsg
-            ? `
-              <div class="bg-emerald-50 border border-emerald-300 rounded-lg p-2.5 text-xs text-emerald-950 flex items-start justify-between gap-2">
-                <div>
-                  <span class="font-extrabold text-emerald-800">✅ Tu mensaje enviado para ${friendName}${savedAsyncTime ? ` (${savedAsyncTime})` : ""}:</span>
-                  <p class="mt-0.5 italic">"${escapeHtml(savedAsyncMsg)}"</p>
-                </div>
-                <span class="px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900 text-[10px] font-extrabold shrink-0">Guardado</span>
-              </div>
-            `
+            ? (() => {
+                const syncSt = window.syncManager.status;
+                if (syncSt === "error") {
+                  return `
+                    <div class="bg-red-50 border border-red-300 rounded-lg p-2.5 text-xs text-red-950 flex items-start justify-between gap-2">
+                      <div>
+                        <span class="font-extrabold text-red-800">🔴 Guardado en este dispositivo${savedAsyncTime ? ` (${savedAsyncTime})` : ""}, pero falló el envío a la nube:</span>
+                        <p class="mt-0.5 italic">"${escapeHtml(savedAsyncMsg)}"</p>
+                        <p class="mt-1 text-[11px] text-red-700">${escapeHtml(window.syncManager.lastError || "Revisa tu PIN o conexión para que le llegue a " + friendName)}</p>
+                      </div>
+                      <span class="px-2 py-0.5 rounded-full bg-red-200 text-red-900 text-[10px] font-extrabold shrink-0">Error nube</span>
+                    </div>
+                  `;
+                }
+                if (syncSt === "synced") {
+                  return `
+                    <div class="bg-emerald-50 border border-emerald-300 rounded-lg p-2.5 text-xs text-emerald-950 flex items-start justify-between gap-2">
+                      <div>
+                        <span class="font-extrabold text-emerald-800">🟢 Tu mensaje enviado para ${friendName}${savedAsyncTime ? ` (${savedAsyncTime})` : ""}:</span>
+                        <p class="mt-0.5 italic">"${escapeHtml(savedAsyncMsg)}"</p>
+                      </div>
+                      <span class="px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900 text-[10px] font-extrabold shrink-0">En la nube</span>
+                    </div>
+                  `;
+                }
+                return `
+                  <div class="bg-amber-100/80 border border-amber-300 rounded-lg p-2.5 text-xs text-amber-950 flex items-start justify-between gap-2">
+                    <div>
+                      <span class="font-extrabold text-amber-900">🟡 Guardado en este navegador${savedAsyncTime ? ` (${savedAsyncTime})` : ""} (conecta tu PIN para que lo vea ${friendName}):</span>
+                      <p class="mt-0.5 italic">"${escapeHtml(savedAsyncMsg)}"</p>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px] font-extrabold shrink-0">Solo local</span>
+                  </div>
+                `;
+              })()
             : ""
         }
 
@@ -2059,6 +2087,22 @@
             class="w-full rounded-xl border border-slate-300 p-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">${escapeHtml(currentWriting)}</textarea>
 
           ${
+            savedDay.writingSavedAt || (savedDay.writing && savedDay.updatedAt)
+              ? (() => {
+                  const syncSt = window.syncManager.status;
+                  const timeLabel = new Date(savedDay.writingSavedAt || savedDay.updatedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+                  if (syncSt === "error") {
+                    return `<div class="p-2.5 rounded-xl bg-red-50 border border-red-300 text-xs text-red-900 font-semibold">🔴 Guardado en este dispositivo (${timeLabel}), pero falló la nube: ${escapeHtml(window.syncManager.lastError || "revisa tu conexión/PIN")}</div>`;
+                  }
+                  if (syncSt === "synced") {
+                    return `<div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-semibold">🟢 Texto guardado y sincronizado en la nube (${timeLabel})</div>`;
+                  }
+                  return `<div class="p-2 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-semibold">🟡 Texto guardado en este navegador (${timeLabel}) · Conecta tu PIN arriba para respaldar en la nube</div>`;
+                })()
+              : ""
+          }
+
+          ${
             appState.lessonCoachError[`${user}_${dayObj.day}`]
               ? `<div class="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800">⚠️ ${escapeHtml(appState.lessonCoachError[`${user}_${dayObj.day}`])}</div>`
               : ""
@@ -2066,8 +2110,8 @@
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" onclick="window.appActions.saveWritingOnly('${user}', ${dayObj.day})"
-                class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              <button type="button" id="btn-save-writing-${user}" onclick="window.appActions.saveWritingOnly('${user}', ${dayObj.day})"
+                class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 border border-slate-300 hover:bg-slate-200 transition">
                 💾 Guardar texto
               </button>
               <button type="button" onclick="window.appActions.evaluateLessonWritingWithAi('${user}', ${dayObj.day}, true)"
@@ -2240,6 +2284,200 @@
     `;
   }
 
+  // ---------------------------------------------------------------------------
+  // Sección Dedicada de Shadowing: Escucha, Repite y Compara Palabra por Palabra
+  // ---------------------------------------------------------------------------
+  function getShadowingSentences(dayObj, user) {
+    const isAna = user === "ana";
+    const speakerName = isAna ? "Ana" : "Fabi";
+    const list = [];
+
+    // 1. Sus 3 líneas del diálogo del día
+    (dayObj.dialogue || [])
+      .filter(l => l.speaker === speakerName)
+      .slice(0, 3)
+      .forEach((l, i) => {
+        list.push({ label: `Diálogo #${i + 1}`, text: l.text });
+      });
+
+    // 2. 2 oraciones clave con el vocabulario del día
+    ((dayObj[user] && dayObj[user].vocab) || []).slice(0, 2).forEach((v) => {
+      list.push({ label: `Expresión "${v.term}"`, text: v.example });
+    });
+
+    // 3. 1 oración destacada del Mini-Podcast o Lectura
+    const lab = getListeningLabEntry(dayObj.day, user);
+    const extraSource = lab ? lab.audioText : ((dayObj[user] && dayObj[user].reading && dayObj[user].reading.text) || "");
+    const firstSent = splitIntoSentences(extraSource)[0];
+    if (firstSent && firstSent.trim()) {
+      list.push({ label: "Frase de Fluidez", text: firstSent.trim() });
+    }
+
+    return list;
+  }
+
+  function computeShadowWordDiff(targetSentence, spokenTranscript) {
+    const cleanWord = (w) => String(w || "").toLowerCase().replace(/[^a-z0-9']/g, "");
+    const spokenSet = new Set(
+      String(spokenTranscript || "")
+        .split(/\s+/)
+        .map(cleanWord)
+        .filter(Boolean)
+    );
+
+    const rawTokens = String(targetSentence || "").trim().split(/\s+/).filter(Boolean);
+    let matchedCount = 0;
+    const tokens = rawTokens.map(tok => {
+      const norm = cleanWord(tok);
+      const hit = norm.length > 0 && spokenSet.has(norm);
+      if (hit) matchedCount++;
+      return { raw: tok, hit };
+    });
+
+    const accuracy = rawTokens.length > 0 ? Math.round((matchedCount / rawTokens.length) * 100) : 0;
+    return { tokens, accuracy, matchedCount, total: rawTokens.length };
+  }
+
+  function renderShadowingStudioHtml(dayObj) {
+    const targetUser = appState.lessonViewMode === "duo" ? appState.activeProfile : appState.lessonViewMode;
+    const isAna = targetUser === "ana";
+    const sentences = getShadowingSentences(dayObj, targetUser);
+    if (sentences.length === 0) return "";
+
+    const dayUserKey = `${dayObj.day}_${targetUser}`;
+    let idx = Number(appState.shadowIndex[dayUserKey]) || 0;
+    if (idx >= sentences.length) idx = 0;
+    const current = sentences[idx];
+    const sentenceSpeakId = regAudio(current.text);
+
+    const resultKey = `${dayUserKey}_${idx}`;
+    const savedRes = appState.shadowResults[resultKey] || null;
+    const isRecShadow = window.shadowStudio && window.shadowStudio.isRecording && window.shadowStudio.activeUser === resultKey;
+    const liveTranscript = isRecShadow
+      ? (window.shadowStudio.transcripts[resultKey] || "")
+      : (savedRes ? savedRes.transcript : "");
+
+    const diff = liveTranscript ? computeShadowWordDiff(current.text, liveTranscript) : null;
+
+    // Cada palabra de la oración es tocable para escuchar cómo se pronuncia sola
+    const interactiveWordsHtml = (diff ? diff.tokens : current.text.split(/\s+/).map(raw => ({ raw, hit: null }))).map(tok => {
+      const wordAudioId = regAudio(tok.raw.replace(/[^a-zA-Z0-9'-]/g, "") || tok.raw);
+      let pillCls = "bg-slate-50 border-slate-200 text-slate-900 hover:bg-indigo-50 hover:border-indigo-300";
+      if (tok.hit === true) {
+        pillCls = "bg-emerald-100 border-emerald-400 text-emerald-950";
+      } else if (tok.hit === false) {
+        pillCls = "bg-amber-100 border-amber-400 text-amber-950";
+      }
+      return `
+        <button type="button" onclick="window.appActions.speakReg(${wordAudioId}, '${isAna ? "Ana" : "Fabi"}')"
+          class="px-2 py-1 rounded-lg border text-sm sm:text-base font-bold transition ${pillCls}"
+          title="Toca esta palabra para escuchar su pronunciación sola">
+          ${escapeHtml(tok.raw)}
+        </button>
+      `;
+    }).join("");
+
+    const selectorPills = sentences.map((s, sIdx) => `
+      <button type="button" onclick="window.appActions.selectShadowSentence('${dayUserKey}', ${sIdx})"
+        class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${
+          sIdx === idx
+            ? (isAna ? "bg-indigo-600 text-white shadow-xs" : "bg-rose-600 text-white shadow-xs")
+            : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+        }">
+        #${sIdx + 1}
+      </button>
+    `).join("");
+
+    return `
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 ${isAna ? "border-indigo-200" : "border-rose-200"} shadow-sm space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-extrabold uppercase ${isAna ? "text-indigo-600" : "text-rose-600"}">
+              🗣️ Entrenador de Shadowing (Escucha, Repite e Imita el Ritmo)
+            </span>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base">
+              Frase ${idx + 1} de ${sentences.length} · ${escapeHtml(current.label)}
+            </h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${selectorPills}
+          </div>
+        </div>
+
+        <!-- Oración interactiva palabra por palabra -->
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2">
+          <div class="flex flex-wrap gap-1.5 items-center">
+            ${interactiveWordsHtml}
+          </div>
+          <p class="text-[11px] text-slate-500">
+            👆 Toca cualquier palabra suelta si quieres escuchar cómo suena esa palabra sola a velocidad <strong>${appState.speechRate}x</strong>.
+          </p>
+        </div>
+
+        <!-- Botones de Acción de Shadowing -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="window.appActions.speakReg(${sentenceSpeakId}, '${isAna ? "Ana" : "Fabi"}')"
+              class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow-xs">
+              🔊 1. Escuchar Modelo (${appState.speechRate}x)
+            </button>
+            <button type="button" onclick="window.appActions.toggleShadowRecording('${dayUserKey}', ${idx}, ${sentenceSpeakId}, false, '${isAna ? "Ana" : "Fabi"}')"
+              class="px-3.5 py-2 rounded-xl text-white text-xs font-extrabold shadow-xs transition ${
+                isRecShadow ? "bg-red-600 hover:bg-red-700 animate-pulse" : "bg-emerald-600 hover:bg-emerald-700"
+              }">
+              ${isRecShadow ? "⏹ Detener y Evaluar" : "🎤 2. Repetir con mi Voz"}
+            </button>
+            <button type="button" onclick="window.appActions.toggleShadowRecording('${dayUserKey}', ${idx}, ${sentenceSpeakId}, true, '${isAna ? "Ana" : "Fabi"}')"
+              ${isRecShadow ? "disabled" : ""}
+              class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs disabled:opacity-50"
+              title="La página lee la frase y al terminar activa tu micrófono automáticamente">
+              🔁 Modo Eco (Escucha → Te graba)
+            </button>
+          </div>
+          ${renderSpeedSelectorHtml()}
+        </div>
+
+        ${
+          isRecShadow
+            ? `<div class="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs font-bold text-red-700">
+                🔴 Repite la frase en inglés en voz alta... <span id="shadow-live-preview">${liveTranscript ? `"${escapeHtml(liveTranscript)}"` : ""}</span>
+              </div>`
+            : ""
+        }
+
+        ${
+          !isRecShadow && (savedRes || diff)
+            ? `
+              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-slate-800">
+                    🎯 Precisión detectada: <span class="${diff && diff.accuracy >= 75 ? "text-emerald-700" : "text-amber-700"}">${diff ? diff.accuracy : 0}% (${diff ? diff.matchedCount : 0}/${diff ? diff.total : 0} palabras claras)</span>
+                  </span>
+                  <span class="text-[11px] text-slate-500">Verde = clara · Ámbar = tócala arriba para repetirla</span>
+                </div>
+                ${
+                  liveTranscript
+                    ? `<p class="text-xs text-slate-700">🗣️ <strong> Se escuchó:</strong> <em>"${escapeHtml(liveTranscript)}"</em></p>`
+                    : `<p class="text-xs text-amber-800">No se detectó transcripción de texto (en algunos navegadores móviles solo se graba el audio), ¡escucha y compara tu grabación abajo!</p>`
+                }
+                ${
+                  savedRes && savedRes.audioUrl
+                    ? `
+                      <div class="flex flex-col sm:flex-row sm:items-center gap-2 pt-1">
+                        <span class="text-xs font-bold text-slate-600 shrink-0">🎧 Tu repetición grabada:</span>
+                        <audio controls src="${savedRes.audioUrl}" class="w-full h-8"></audio>
+                      </div>
+                    `
+                    : ""
+                }
+              </div>
+            `
+            : ""
+        }
+      </div>
+    `;
+  }
+
   function renderLessonModal(options = {}) {
     const modal = document.getElementById("lesson-modal");
     if (!modal) return;
@@ -2401,7 +2639,7 @@
               ${renderListeningTrack2Html(d)}
 
               <!-- Enlaces Verificados de Video y Audio Complementario -->
-              <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+              <div class="pt-3 mt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
                 <span class="text-xs font-bold text-slate-500 mr-1">🎬 Videos/Audios extra listos:</span>
                 <a href="${escapeHtml(d.mediaLinks.fabiVideoUrl)}" target="_blank" rel="noopener"
                   class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-semibold">
@@ -2417,6 +2655,9 @@
                 </a>
               </div>
             </div>
+
+            <!-- Sección Dedicada de Shadowing: Escucha y Repite -->
+            ${renderShadowingStudioHtml(d)}
 
             <!-- Selector de Vista: Fabi | Ana | Ambas Lado a Lado -->
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -3037,10 +3278,10 @@
     openDay(dayNum) {
       window.audioPlayer.stop();
       if (window.voiceStudio) window.voiceStudio.cleanup();
+      if (window.shadowStudio) window.shadowStudio.cleanup();
       const allDays = getAllDays();
       const found = allDays.find(d => d.day === Number(dayNum));
       if (!found) return;
-      // Abre directo la pestaña del perfil activo (Ana o Fabi) ya que cada una estudia a su ritmo
       appState.lessonViewMode = appState.activeProfile;
       appState.selectedDay = found;
       renderLessonModal({ resetScroll: true });
@@ -3049,6 +3290,9 @@
     closeDay() {
       window.audioPlayer.stop();
       if (window.voiceStudio) window.voiceStudio.cleanup();
+      if (window.shadowStudio) window.shadowStudio.cleanup();
+      appState.inLessonVocabDay = null;
+      renderInLessonVocabModal();
       appState.selectedDay = null;
       renderLessonModal();
     },
@@ -3130,6 +3374,55 @@
     answerListeningQuestion(labKey, qIdx, optIdx) {
       appState.listeningQuizAnswers[`${labKey}_${qIdx}`] = optIdx;
       renderLessonModal();
+    },
+
+    // Acciones del Entrenador de Shadowing (Escucha, Repite y Compara)
+    selectShadowSentence(dayUserKey, sIdx) {
+      window.audioPlayer.stop();
+      if (window.shadowStudio) window.shadowStudio.cleanup();
+      appState.shadowIndex[dayUserKey] = Number(sIdx);
+      renderLessonModal();
+    },
+
+    async toggleShadowRecording(dayUserKey, sIdx, sentenceSpeakId, echoFirst = false, speaker = "Ana") {
+      if (!window.shadowStudio) return;
+      const resultKey = `${dayUserKey}_${sIdx}`;
+
+      if (window.shadowStudio.isRecording && window.shadowStudio.activeUser === resultKey) {
+        window.shadowStudio.stop();
+        return;
+      }
+
+      const beginMicCapture = async () => {
+        await window.shadowStudio.start(resultKey, () => {
+          if (!window.shadowStudio.isRecording) {
+            appState.shadowResults[resultKey] = {
+              transcript: window.shadowStudio.transcripts[resultKey] || "",
+              audioUrl: window.shadowStudio.audioUrls[resultKey] || null
+            };
+            renderLessonModal();
+            return;
+          }
+          const previewEl = document.getElementById("shadow-live-preview");
+          if (previewEl) {
+            const t = window.shadowStudio.transcripts[resultKey] || "";
+            previewEl.textContent = t ? `"${t}"` : "";
+          }
+        });
+        renderLessonModal();
+      };
+
+      if (echoFirst) {
+        const sentenceText = audioTextRegistry[Number(sentenceSpeakId)];
+        if (!sentenceText) return;
+        showToast("🔊 Escucha la frase... al terminar el pitido, repítela en voz alta.");
+        window.audioPlayer.speakSingle(sentenceText, appState.speechRate, speaker, () => {
+          playGentleChime();
+          setTimeout(() => beginMicCapture(), 220);
+        });
+      } else {
+        await beginMicCapture();
+      }
     },
 
     speakDialogueSingleLine(lineIdx) {
@@ -3268,7 +3561,13 @@
         asyncMsgSentAt: new Date().toISOString()
       });
       renderLessonModal();
-      showToast(`✅ ¡Mensaje enviado y guardado para ${friendName}!`);
+      if (window.syncManager.status === "error") {
+        showToast(`❌ Mensaje guardado aquí, pero falló la nube: ${window.syncManager.lastError || "revisa tu PIN"}`, "error");
+      } else if (window.syncManager.status === "synced") {
+        showToast(`✅ ¡Mensaje enviado y sincronizado para ${friendName}!`);
+      } else {
+        showToast(`💾 Mensaje guardado en este navegador (conecta tu PIN para que lo reciba ${friendName}).`, "warn");
+      }
     },
 
     async shareAsyncViaWhatsApp(user, dayNum) {
@@ -3317,10 +3616,23 @@
         showToast("⚠️ Escribe primero tu texto antes de guardar.", "warn");
         return;
       }
+      const btn = document.getElementById(`btn-save-writing-${user}`);
+      if (btn) btn.textContent = "⏳ Guardando...";
+
       delete appState.unsavedDrafts[`write_${dayNum}_${user}`];
-      await window.syncManager.saveDayProgress(user, dayNum, { writing });
+      await window.syncManager.saveDayProgress(user, dayNum, {
+        writing,
+        writingSavedAt: new Date().toISOString()
+      });
       renderLessonModal();
-      showToast("✅ ¡Tu texto del día quedó guardado!");
+
+      if (window.syncManager.status === "error") {
+        showToast(`❌ Guardado en tu navegador, pero falló la nube: ${window.syncManager.lastError || "revisa tu PIN"}`, "error");
+      } else if (window.syncManager.status === "synced") {
+        showToast("✅ ¡Texto guardado y sincronizado en la nube!");
+      } else {
+        showToast("💾 Texto guardado en este navegador (conecta tu PIN para sincronizar).", "warn");
+      }
     },
 
     async evaluateLessonWritingWithAi(user, dayNum, instantOnly = false) {
@@ -3466,7 +3778,13 @@
       appState.freeDraftFeedback = null;
       appState.freeCoachError = "";
       renderMainContent();
-      showToast("✅ ¡Entrada guardada en tu Diario!");
+      if (window.syncManager.status === "error") {
+        showToast(`❌ Entrada guardada en tu navegador, pero falló la nube: ${window.syncManager.lastError || "revisa tu PIN"}`, "error");
+      } else if (window.syncManager.status === "synced") {
+        showToast("✅ ¡Entrada guardada y sincronizada en tu Diario!");
+      } else {
+        showToast("💾 Entrada guardada en este navegador (conecta tu PIN para sincronizar).", "warn");
+      }
     },
 
     async toggleCompleteDay(user, dayNum) {

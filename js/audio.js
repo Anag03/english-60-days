@@ -85,7 +85,7 @@
     }
 
     // Habla una oración o palabra con protección contra el bug de cancel()+speak() síncrono de Chrome
-    speakSingle(text, rate = 0.9, speaker = "Ana") {
+    speakSingle(text, rate = 0.9, speaker = "Ana", onFinished = null) {
       if (!this.synth) {
         alert("Tu navegador no soporta síntesis de voz integrada. Prueba en Chrome, Edge o Safari.");
         return;
@@ -126,6 +126,9 @@
         utter.onend = () => {
           if (this.activeUtterance === utter) {
             this.activeUtterance = null;
+          }
+          if (typeof onFinished === "function") {
+            onFinished();
           }
         };
         utter.onerror = () => {
@@ -420,4 +423,5 @@
 
   window.audioPlayer = new AudioPlayer();
   window.voiceStudio = new VoicePracticeStudio();
+  window.shadowStudio = new VoicePracticeStudio();
 })();
