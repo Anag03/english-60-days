@@ -119,6 +119,195 @@
     ].sort((a, b) => a.day - b.day);
   }
 
+  // ---------------------------------------------------------------------------
+  // Repasos Acumulativos cada 5 lecciones (Días 5, 10, ..., 60)
+  // Se generan con el vocabulario y los tests REALES de cada clase + repaso espaciado desde la Lección 1
+  // ---------------------------------------------------------------------------
+  const REVIEW_EVERY = 5;
+  let reviewExamsCache = null;
+
+  function seededRandom(seed) {
+    let t = seed >>> 0;
+    return function () {
+      t += 0x6D2B79F5;
+      let r = Math.imul(t ^ (t >>> 15), 1 | t);
+      r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+      return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function seededShuffle(list, rand) {
+    const arr = [...list];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function pickDistractors(pool, correct, count, rand) {
+    const norm = s => String(s || "").trim().toLowerCase();
+    const seen = new Set([norm(correct)]);
+    const out = [];
+    seededShuffle(pool, rand).forEach(item => {
+      if (out.length >= count) return;
+      const key = norm(item);
+      if (!key || seen.has(key)) return;
+      seen.add(key);
+      out.push(item);
+    });
+    return out;
+  }
+
+  function buildOptionsQuestion(skill, q, correct, distractors, explanation, rand) {
+    const options = seededShuffle([correct, ...distractors], rand);
+    return { skill, q, options, answer: options.indexOf(correct), explanation };
+  }
+
+  function collectVocabItems(days, user) {
+    const items = [];
+    days.forEach(d => {
+      const track = d[user] || {};
+      (track.vocab || []).forEach(v => items.push({ day: d.day, term: v.term, es: v.es, example: v.example || "" }));
+      ((track.reading && track.reading.glossary) || []).forEach(g =>
+        items.push({ day: d.day, term: g.word, es: g.es, example: "" })
+      );
+    });
+    return items.filter(it => it.term && it.es);
+  }
+
+  function makeVocabQuestion(item, kind, pools, isReview, rand) {
+    const prefix = isReview ? `🔄 Repaso Acumulativo (Día ${item.day})` : `Vocabulario (Día ${item.day})`;
+    const exampleNote = item.example ? ` Ejemplo: "${item.example}"` : "";
+    const explanation = `"${item.term}" = ${item.es}.${exampleNote} (Viene de la Lección ${item.day}.)`;
+
+    if (kind === "cloze" && item.example) {
+      const safe = item.term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = new RegExp(safe, "i");
+      if (regex.test(item.example)) {
+        const blanked = item.example.replace(regex, "_____");
+        return buildOptionsQuestion(
+          isReview ? prefix : `Completa la frase (Día ${item.day})`,
+          `Completa: "${blanked}"`,
+          item.term,
+          pickDistractors(pools.terms, item.term, 3, rand),
+          explanation,
+          rand
+        );
+      }
+    }
+    if (kind === "reverse" || kind === "cloze") {
+      return buildOptionsQuestion(
+        prefix,
+        `¿Cómo se dice en inglés: «${item.es}»?`,
+        item.term,
+        pickDistractors(pools.terms, item.term, 3, rand),
+        explanation,
+        rand
+      );
+    }
+    return buildOptionsQuestion(
+      prefix,
+      `¿Qué significa «${item.term}»?`,
+      item.es,
+      pickDistractors(pools.meanings, item.es, 3, rand),
+      explanation,
+      rand
+    );
+  }
+
+  function buildReviewTrack(allDays, endDay, user) {
+    const rand = seededRandom(endDay * 977 + (user === "ana" ? 13 : 71));
+    const blockDays = allDays.filter(d => d.day > endDay - REVIEW_EVERY && d.day <= endDay);
+    const earlierDays = allDays.filter(d => d.day <= endDay - REVIEW_EVERY);
+    const allVocab = collectVocabItems(allDays, user);
+    const pools = { terms: allVocab.map(v => v.term), meanings: allVocab.map(v => v.es) };
+    const kinds = ["meaning", "cloze", "reverse"];
+    const questions = [];
+
+    // 1) Vocabulario del bloque actual: 1 palabra por lección, + extras
+    const blockVocab = collectVocabItems(blockDays, user);
+    const usedTerms = new Set();
+    const takeFromDay = (list, day) => {
+      const options = seededShuffle(list.filter(v => v.day === day && !usedTerms.has(v.term)), rand);
+      if (options[0]) usedTerms.add(options[0].term);
+      return options[0];
+    };
+    blockDays.forEach((d, idx) => {
+      const item = takeFromDay(blockVocab, d.day);
+      if (item) questions.push(makeVocabQuestion(item, kinds[idx % 3], pools, false, rand));
+    });
+    const blockTarget = earlierDays.length === 0 ? 9 : 7;
+    seededShuffle(blockVocab.filter(v => !usedTerms.has(v.term)), rand).forEach((item, idx) => {
+      if (questions.length >= blockTarget) return;
+      usedTerms.add(item.term);
+      questions.push(makeVocabQuestion(item, kinds[(idx + 1) % 3], pools, false, rand));
+    });
+
+    // 2) Gramática y comprensión: 3 preguntas tomadas de los tests de esas lecciones
+    const blockQuiz = [];
+    blockDays.forEach(d => ((d[user] && d[user].quiz) || []).forEach(q => blockQuiz.push({ day: d.day, q })));
+    seededShuffle(blockQuiz, rand).slice(0, 3).forEach(({ day, q }) => {
+      const correct = q.options[q.answer];
+      const options = seededShuffle(q.options, rand);
+      questions.push({
+        skill: `Gramática y uso (Día ${day})`,
+        q: q.q,
+        options,
+        answer: options.indexOf(correct),
+        explanation: `${q.explanation || ""} (Lección ${day})`.trim()
+      });
+    });
+
+    // 3) Repaso espaciado: siempre incluye las Lecciones 1–3 + otras anteriores
+    if (earlierDays.length > 0) {
+      const earlyVocab = collectVocabItems(earlierDays.filter(d => d.day <= 3), user);
+      const midVocab = collectVocabItems(earlierDays.filter(d => d.day > 3), user);
+      const reviewItems = [];
+      seededShuffle(earlyVocab, rand).slice(0, 2).forEach(it => reviewItems.push(it));
+      seededShuffle(midVocab.length ? midVocab : earlyVocab, rand)
+        .filter(it => !reviewItems.includes(it))
+        .slice(0, endDay >= 30 ? 3 : 2)
+        .forEach(it => reviewItems.push(it));
+      reviewItems.forEach((item, idx) => questions.push(makeVocabQuestion(item, kinds[idx % 3], pools, true, rand)));
+    }
+
+    return questions;
+  }
+
+  function getReviewExams() {
+    if (reviewExamsCache) return reviewExamsCache;
+    const allDays = getAllDays();
+    if (allDays.length === 0) return [];
+    const exams = [];
+    for (let endDay = REVIEW_EVERY; endDay <= 60; endDay += REVIEW_EVERY) {
+      const startDay = endDay - REVIEW_EVERY + 1;
+      const num = endDay / REVIEW_EVERY;
+      const blockTitles = allDays.filter(d => d.day >= startDay && d.day <= endDay).map(d => d.title);
+      const rangeLabel = endDay === REVIEW_EVERY
+        ? `Lecciones 1–${endDay}`
+        : `Lecciones ${startDay}–${endDay} + Repaso desde la Lección 1`;
+      exams.push({
+        id: `review-day-${endDay}`,
+        kind: "review",
+        unlockDay: endDay,
+        rangeLabel,
+        badge: `🔁 Repaso ${num}/12 · Día ${endDay}`,
+        title: `Repaso ${num}: ${rangeLabel}`,
+        description: `Vocabulario, frases y gramática de: ${blockTitles.join(" · ")}.${endDay > REVIEW_EVERY ? " Incluye preguntas de repaso de lecciones anteriores (siempre algo de las Lecciones 1–3) para que no se te olvide nada." : ""}`,
+        oralPrompt: `Graba una nota de voz de 2–3 minutos usando al menos 5 palabras o expresiones de las Lecciones ${startDay}–${endDay}${endDay > REVIEW_EVERY ? " y 2 de lecciones anteriores" : ""}. Envíasela a tu compañera por WhatsApp: ella te responde con otra nota usando las suyas.`,
+        fabi: buildReviewTrack(allDays, endDay, "fabi"),
+        ana: buildReviewTrack(allDays, endDay, "ana")
+      });
+    }
+    reviewExamsCache = exams;
+    return exams;
+  }
+
+  function getAllExams() {
+    return [...getReviewExams(), ...(window.MILESTONE_EXAMS || [])];
+  }
+
   function escapeHtml(str) {
     return String(str || "")
       .replace(/&/g, "&amp;")
@@ -563,7 +752,7 @@
           <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
             <div class="bg-indigo-600 h-full rounded-full transition-all duration-500" style="width: ${Math.round((anaDone / 60) * 100)}%"></div>
           </div>
-          <p class="text-xs text-slate-500 mt-2">${Math.round((anaDone / 60) * 100)}% completado · Exámenes: ${Object.keys(state.ana.examScores || {}).length}/5</p>
+          <p class="text-xs text-slate-500 mt-2">${Math.round((anaDone / 60) * 100)}% completado · Exámenes: ${Object.keys(state.ana.examScores || {}).length}/17</p>
         </div>
 
         <!-- Tarjeta Fabi -->
@@ -581,7 +770,7 @@
           <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
             <div class="bg-rose-600 h-full rounded-full transition-all duration-500" style="width: ${Math.round((fabiDone / 60) * 100)}%"></div>
           </div>
-          <p class="text-xs text-slate-500 mt-2">${Math.round((fabiDone / 60) * 100)}% completado · Exámenes: ${Object.keys(state.fabi.examScores || {}).length}/5</p>
+          <p class="text-xs text-slate-500 mt-2">${Math.round((fabiDone / 60) * 100)}% completado · Exámenes: ${Object.keys(state.fabi.examScores || {}).length}/17</p>
         </div>
 
         <!-- Tarjeta Dúo + Acceso Rápido al Día que Toca -->
@@ -629,7 +818,7 @@
     const tabs = [
       { id: "plan", label: "📅 Plan de 60 Días" },
       { id: "vocab", label: "🗂️ Vocabulario Extra" },
-      { id: "exams", label: "🎓 Exámenes (5)" },
+      { id: "exams", label: "🎓 Exámenes y Repasos (17)" },
       { id: "journal", label: "✍️ Mi Día & Diario (Tutor IA)" }
     ];
     tabsEl.innerHTML = tabs.map(t => `
@@ -1178,6 +1367,7 @@
       const anaOk = isDayCompleted(state, "ana", d.day);
       const fabiOk = isDayCompleted(state, "fabi", d.day);
       const hasExam = [7, 15, 30, 45, 60].includes(d.day);
+      const hasReview = d.day % REVIEW_EVERY === 0;
 
       return `
         <div onclick="window.appActions.openDay(${d.day})"
@@ -1197,6 +1387,7 @@
               <div class="flex items-center gap-1">
                 ${d.isMilestone ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">⭐ Hito</span>` : ""}
                 ${hasExam ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800">🎓 Examen</span>` : ""}
+                ${hasReview ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-100 text-teal-800">🔁 Repaso</span>` : ""}
               </div>
             </div>
             <h4 class="font-bold text-slate-900 text-base leading-snug mb-1">${escapeHtml(d.title)}</h4>
@@ -1238,7 +1429,7 @@
   // Vista de Exámenes Autocalificables
   // ---------------------------------------------------------------------------
   function renderExamsView(container) {
-    const exams = window.MILESTONE_EXAMS || [];
+    const exams = getAllExams();
     const state = window.syncManager.state;
     const exam = exams.find(e => e.id === appState.selectedExamId) || exams[0];
     if (!exam) {
@@ -1246,7 +1437,8 @@
       return;
     }
 
-    const selectorHtml = exams.map(e => {
+    const myNextDay = getNextRecommendedDay(state, appState.activeProfile);
+    const buildSelectorButton = e => {
       const anaScore = state.ana.examScores && state.ana.examScores[e.id];
       const fabiScore = state.fabi.examScores && state.fabi.examScores[e.id];
       const active = e.id === exam.id;
@@ -1261,7 +1453,12 @@
             <span class="text-[11px] font-bold uppercase tracking-wider ${active ? "text-amber-300" : "text-indigo-600"}">${escapeHtml(e.badge)}</span>
             <span class="text-[11px] ${active ? "text-slate-300" : "text-slate-500"}">Día ${e.unlockDay}</span>
           </div>
-          <p class="font-bold text-xs sm:text-sm leading-snug mb-2">${escapeHtml(e.title)}</p>
+          <p class="font-bold text-xs sm:text-sm leading-snug mb-2">${escapeHtml(e.kind === "review" ? e.rangeLabel : e.title)}</p>
+          ${
+            e.kind === "review" && e.unlockDay > myNextDay && !(state[appState.activeProfile].examScores || {})[e.id]
+              ? `<p class="text-[10px] mb-1.5 ${active ? "text-slate-400" : "text-slate-400"}">🔒 Recomendado al terminar la Lección ${e.unlockDay}</p>`
+              : ""
+          }
           <div class="flex items-center gap-2 text-[11px]">
             <span class="px-2 py-0.5 rounded ${active ? "bg-slate-800 text-indigo-200" : "bg-indigo-50 text-indigo-700"}">
               Ana: ${anaScore ? `${anaScore.score}/${anaScore.total}` : "—"}
@@ -1272,7 +1469,9 @@
           </div>
         </button>
       `;
-    }).join("");
+    };
+    const reviewSelectorHtml = exams.filter(e => e.kind === "review").map(buildSelectorButton).join("");
+    const milestoneSelectorHtml = exams.filter(e => e.kind !== "review").map(buildSelectorButton).join("");
 
     const track = appState.examTrack;
     const questions = exam[track] || [];
@@ -1325,7 +1524,16 @@
           </div>
           ${
             hasAnswered
-              ? `<p class="mt-3 text-xs bg-white p-2.5 rounded-xl border border-slate-200 text-slate-700">💡 <strong>Explicación:</strong> ${escapeHtml(qObj.explanation)}</p>`
+              ? `<p class="mt-3 text-xs bg-white p-2.5 rounded-xl border border-slate-200 text-slate-700">💡 <strong>Explicación:</strong> ${escapeHtml(qObj.explanation)}</p>
+                ${(() => {
+                  const dayMatch = chosen !== qObj.answer && String(qObj.skill || "").match(/Día (\d+)/);
+                  return dayMatch
+                    ? `<button onclick="window.appActions.openInLessonVocab(${Number(dayMatch[1])}, '${track}')"
+                        class="mt-2 px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-900 text-xs font-bold">
+                        🃏 Repasar las tarjetas del Día ${dayMatch[1]}
+                      </button>`
+                    : "";
+                })()}`
               : ""
           }
         </div>
@@ -1335,8 +1543,18 @@
     const savedRecord = state[track].examScores && state[track].examScores[exam.id];
 
     container.innerHTML = `
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-6">
-        ${selectorHtml}
+      <div class="mb-5">
+        <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 mb-1">🔁 Repasos cada 5 lecciones (12) · con repaso desde la Lección 1</h3>
+        <p class="text-[11px] text-slate-500 mb-2">Cada repaso evalúa las 5 lecciones recientes y vuelve a preguntarte palabras de lecciones anteriores para que no se olviden.</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          ${reviewSelectorHtml}
+        </div>
+      </div>
+      <div class="mb-6">
+        <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 mb-2">🎓 Exámenes de Hito (5)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          ${milestoneSelectorHtml}
+        </div>
       </div>
 
       <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
@@ -1363,7 +1581,7 @@
         </div>
 
         <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 mb-5">
-          <h4 class="text-xs font-extrabold uppercase tracking-wide text-amber-800 mb-1">🎙️ Parte Oral en Pareja (Ana + Fabi)</h4>
+          <h4 class="text-xs font-extrabold uppercase tracking-wide text-amber-800 mb-1">${exam.kind === "review" ? "🎙️ Parte Oral (cada una a su ritmo)" : "🎙️ Parte Oral en Pareja (Ana + Fabi)"}</h4>
           <p class="text-xs sm:text-sm text-amber-950">${escapeHtml(exam.oralPrompt)}</p>
         </div>
 
@@ -2586,6 +2804,23 @@
                 : ""
             }
 
+            ${
+              d.day % REVIEW_EVERY === 0
+                ? `
+                  <div class="bg-teal-600 text-white rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+                    <div>
+                      <p class="text-xs uppercase font-bold text-teal-100">🔁 Repaso de 5 lecciones</p>
+                      <p class="font-extrabold text-sm sm:text-base">Al terminar esta clase, haz el Repaso ${d.day / REVIEW_EVERY}/12 (Lecciones ${d.day - REVIEW_EVERY + 1}–${d.day}${d.day > REVIEW_EVERY ? " + repaso desde la Lección 1" : ""}).</p>
+                    </div>
+                    <button onclick="window.appActions.jumpToExam('review-day-${d.day}')"
+                      class="px-4 py-2 rounded-xl bg-white text-teal-900 font-extrabold text-xs sm:text-sm hover:bg-teal-50">
+                      Ir al Repaso →
+                    </button>
+                  </div>
+                `
+                : ""
+            }
+
             <!-- BLOQUE 1 (0-5 min): Laboratorio Completo de Listening (Track 1 Diálogo + Track 2 Mini-Podcast) -->
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
               <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
@@ -2836,6 +3071,14 @@
                 class="w-full py-2.5 px-4 rounded-xl ${isAna ? "bg-indigo-600 hover:bg-indigo-700" : "bg-rose-600 hover:bg-rose-700"} text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
                 🃏 Practicar tarjetas y frases de esta clase
               </button>
+              ${
+                data.dayNum % REVIEW_EVERY === 0
+                  ? `<button onclick="window.appActions.closeCelebration(false); window.appActions.jumpToExam('review-day-${data.dayNum}')"
+                      class="w-full py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
+                      🔁 Hacer el Repaso ${data.dayNum / REVIEW_EVERY}/12 (Lecciones ${data.dayNum - REVIEW_EVERY + 1}–${data.dayNum})
+                    </button>`
+                  : ""
+              }
               <div class="grid grid-cols-2 gap-2">
                 <button onclick="window.appActions.closeCelebration(false)"
                   class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
