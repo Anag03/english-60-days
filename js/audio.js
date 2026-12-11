@@ -1,5 +1,5 @@
-// Reproductor de Audio Integrado, Simulador de Role-Play Individual y Estudio de Grabación + Pronunciación
-// Funciona 100% en el navegador sin APIs de pago.
+// Reproductor de Audio Integrado Resiliente, Simulador de Role-Play y Estudio de Grabación
+// Incluye protección contra los bloqueos de cola de Chrome/Android/Safari tras cambiar de pestaña.
 
 (function () {
   class AudioPlayer {
@@ -10,52 +10,151 @@
       this.currentLineIndex = -1;
       this.onLineChange = null;
       this.rolePlayTimeout = null;
+      this.speakDelayTimeout = null;
+      this.watchdogTimeout = null;
+      this.activeUtterance = null; // Evita que el Garbage Collector de Chrome corte el audio
 
       if (this.synth) {
         const loadVoices = () => {
-          this.voices = this.synth.getVoices().filter(v => /^en(-|_)/i.test(v.lang));
+          const all = this.synth.getVoices() || [];
+          this.voices = all.filter(v => /^en(-|_)/i.test(v.lang));
         };
         loadVoices();
         if (typeof this.synth.onvoiceschanged !== "undefined") {
           this.synth.onvoiceschanged = loadVoices;
         }
+        // Al regresar de una pestaña externa, Chrome a veces deja speechSynthesis en pausa
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden && this.synth && this.synth.paused) {
+            try { this.synth.resume(); } catch (e) {}
+          }
+        });
       }
     }
 
-    pickVoice(speaker = "Ana") {
-      if (!this.voices || this.voices.length === 0) return null;
-      const preferredAna = this.voices.find(v => /aria|jenny|samantha|google us english|zira/i.test(v.name));
-      const preferredFabi = this.voices.find(v => v !== preferredAna && /sonia|libby|hazel|karen|victoria|google uk english female/i.test(v.name));
+    refreshVoicesIfNeeded() {
+      if (this.synth && (!this.voices || this.voices.length === 0)) {
+        const all = this.synth.getVoices() || [];
+        this.voices = all.filter(v => /^en(-|_)/i.test(v.lang));
+      }
+    }
 
-      if (speaker === "Ana") return preferredAna || this.voices[0];
-      return preferredFabi || this.voices[1] || this.voices[0];
+    pickVoice(speaker = "Ana", preferLocalOnly = false) {
+      this.refreshVoicesIfNeeded();
+      if (!this.voices || this.voices.length === 0) return null;
+
+      const pool = preferLocalOnly
+        ? this.voices.filter(v => v.localService)
+        : this.voices;
+      const list = pool.length > 0 ? pool : this.voices;
+
+      const preferredAna = list.find(v => /samantha|zira|aria|jenny|google us english/i.test(v.name));
+      const preferredFabi = list.find(v => v !== preferredAna && /hazel|karen|victoria|sonia|libby|google uk english female/i.test(v.name));
+
+      if (speaker === "Ana") return preferredAna || list[0];
+      return preferredFabi || list[1] || list[0];
+    }
+
+    clearTimers() {
+      if (this.rolePlayTimeout) {
+        clearTimeout(this.rolePlayTimeout);
+        this.rolePlayTimeout = null;
+      }
+      if (this.speakDelayTimeout) {
+        clearTimeout(this.speakDelayTimeout);
+        this.speakDelayTimeout = null;
+      }
+      if (this.watchdogTimeout) {
+        clearTimeout(this.watchdogTimeout);
+        this.watchdogTimeout = null;
+      }
     }
 
     stop() {
       this.isPlayingDialogue = false;
       this.currentLineIndex = -1;
-      if (this.rolePlayTimeout) {
-        clearTimeout(this.rolePlayTimeout);
-        this.rolePlayTimeout = null;
-      }
+      this.clearTimers();
+      this.activeUtterance = null;
       if (this.synth) {
-        this.synth.cancel();
+        try {
+          this.synth.cancel();
+          if (this.synth.paused) this.synth.resume();
+        } catch (e) {}
       }
       if (this.onLineChange) this.onLineChange(-1, false, null);
     }
 
-    speakSingle(text, rate = 0.95, speaker = "Ana") {
+    // Habla una oración o palabra con protección contra el bug de cancel()+speak() síncrono de Chrome
+    speakSingle(text, rate = 0.9, speaker = "Ana") {
       if (!this.synth) {
         alert("Tu navegador no soporta síntesis de voz integrada. Prueba en Chrome, Edge o Safari.");
         return;
       }
+      const cleanText = String(text || "").trim();
+      if (!cleanText) return;
+
       this.stop();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "en-US";
-      utter.rate = rate;
-      const voice = this.pickVoice(speaker);
-      if (voice) utter.voice = voice;
-      this.synth.speak(utter);
+
+      const safeRate = Math.min(1.4, Math.max(0.5, Number(rate) || 0.9));
+
+      const launchUtterance = (useDefaultFallbackVoice = false) => {
+        try {
+          if (this.synth.paused) this.synth.resume();
+        } catch (e) {}
+
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        utter.lang = "en-US";
+        utter.rate = safeRate;
+        utter.pitch = speaker === "Fabi" ? 1.04 : 0.98;
+
+        if (!useDefaultFallbackVoice) {
+          const voice = this.pickVoice(speaker, false);
+          if (voice) utter.voice = voice;
+        } else {
+          const localVoice = this.pickVoice(speaker, true);
+          if (localVoice) utter.voice = localVoice;
+        }
+
+        let started = false;
+        utter.onstart = () => {
+          started = true;
+          if (this.watchdogTimeout) {
+            clearTimeout(this.watchdogTimeout);
+            this.watchdogTimeout = null;
+          }
+        };
+        utter.onend = () => {
+          if (this.activeUtterance === utter) {
+            this.activeUtterance = null;
+          }
+        };
+        utter.onerror = () => {
+          if (!useDefaultFallbackVoice && !started) {
+            try { this.synth.cancel(); } catch (e) {}
+            this.speakDelayTimeout = setTimeout(() => launchUtterance(true), 70);
+          }
+        };
+
+        this.activeUtterance = utter;
+        this.synth.speak(utter);
+
+        try {
+          if (this.synth.paused) this.synth.resume();
+        } catch (e) {}
+
+        // Watchdog: si una voz en la nube de Chrome se queda muda >1.3s, reintentar con voz local del sistema
+        if (!useDefaultFallbackVoice) {
+          this.watchdogTimeout = setTimeout(() => {
+            if (!started && this.activeUtterance === utter) {
+              try { this.synth.cancel(); } catch (e) {}
+              this.speakDelayTimeout = setTimeout(() => launchUtterance(true), 70);
+            }
+          }, 1300);
+        }
+      };
+
+      // Esperar 65ms tras synth.cancel() evita que Chrome borre el nuevo audio de la cola
+      this.speakDelayTimeout = setTimeout(() => launchUtterance(false), 65);
     }
 
     playDialogue(lines, rate = 1.0, onLineChange = null) {
@@ -63,14 +162,18 @@
         alert("Tu navegador no soporta audio de voz integrado. Prueba en Chrome, Edge o Safari.");
         return;
       }
+      if (!Array.isArray(lines) || lines.length === 0) return;
+
       this.stop();
       this.isPlayingDialogue = true;
       this.onLineChange = onLineChange;
+      const safeRate = Math.min(1.4, Math.max(0.5, Number(rate) || 1.0));
 
-      const speakNext = (idx) => {
+      const speakNext = (idx, useLocalFallback = false) => {
         if (!this.isPlayingDialogue || idx >= lines.length) {
           this.isPlayingDialogue = false;
           this.currentLineIndex = -1;
+          this.activeUtterance = null;
           if (this.onLineChange) this.onLineChange(-1, false, null);
           return;
         }
@@ -78,31 +181,61 @@
         this.currentLineIndex = idx;
         if (this.onLineChange) this.onLineChange(idx, true, "listen");
 
+        try {
+          if (this.synth.paused) this.synth.resume();
+        } catch (e) {}
+
         const line = lines[idx];
-        const utter = new SpeechSynthesisUtterance(line.text);
+        const utter = new SpeechSynthesisUtterance(String(line.text || ""));
         utter.lang = "en-US";
-        utter.rate = rate;
-        utter.pitch = line.speaker === "Fabi" ? 1.06 : 0.98;
-        const voice = this.pickVoice(line.speaker);
+        utter.rate = safeRate;
+        utter.pitch = line.speaker === "Fabi" ? 1.05 : 0.98;
+        const voice = this.pickVoice(line.speaker, useLocalFallback);
         if (voice) utter.voice = voice;
+
+        let started = false;
+        utter.onstart = () => {
+          started = true;
+          if (this.watchdogTimeout) {
+            clearTimeout(this.watchdogTimeout);
+            this.watchdogTimeout = null;
+          }
+        };
 
         utter.onend = () => {
           if (!this.isPlayingDialogue) return;
-          this.rolePlayTimeout = setTimeout(() => speakNext(idx + 1), 260);
+          this.rolePlayTimeout = setTimeout(() => speakNext(idx + 1, useLocalFallback), 260);
         };
+
         utter.onerror = () => {
+          if (!this.isPlayingDialogue) return;
+          if (!useLocalFallback && !started) {
+            try { this.synth.cancel(); } catch (e) {}
+            this.speakDelayTimeout = setTimeout(() => speakNext(idx, true), 70);
+            return;
+          }
           this.isPlayingDialogue = false;
           if (this.onLineChange) this.onLineChange(-1, false, null);
         };
 
+        this.activeUtterance = utter;
         this.synth.speak(utter);
+
+        if (!useLocalFallback) {
+          this.watchdogTimeout = setTimeout(() => {
+            if (this.isPlayingDialogue && !started && this.activeUtterance === utter) {
+              try { this.synth.cancel(); } catch (e) {}
+              this.speakDelayTimeout = setTimeout(() => speakNext(idx, true), 70);
+            }
+          }, 1400);
+        }
       };
 
-      speakNext(0);
+      this.speakDelayTimeout = setTimeout(() => speakNext(0, false), 65);
     }
 
-    // Modo Role-Play Individual: la app lee la voz de la amiga y hace pausa en tu turno para que hables tú en voz alta
-    playRolePlay(lines, userRole = "Ana", onLineChange = null) {
+    // Modo Role-Play Individual: la app lee la voz de la amiga y hace pausa en tu turno
+    playRolePlay(lines, userRole = "Ana", onLineChange = null, customRate = null) {
       if (!this.synth) {
         alert("Tu navegador no soporta audio de voz integrado. Prueba en Chrome, Edge o Safari.");
         return;
@@ -110,12 +243,15 @@
       this.stop();
       this.isPlayingDialogue = true;
       this.onLineChange = onLineChange;
-      const partnerRate = userRole === "Fabi" ? 0.84 : 1.0;
+      const partnerRate = typeof customRate === "number"
+        ? customRate
+        : (userRole === "Fabi" ? 0.85 : 1.0);
 
       const stepLine = (idx) => {
         if (!this.isPlayingDialogue || idx >= lines.length) {
           this.isPlayingDialogue = false;
           this.currentLineIndex = -1;
+          this.activeUtterance = null;
           if (this.onLineChange) this.onLineChange(-1, false, null);
           return;
         }
@@ -124,7 +260,6 @@
         this.currentLineIndex = idx;
 
         if (line.speaker.toLowerCase() === userRole.toLowerCase()) {
-          // Turno de la usuaria para leer/hablar en voz alta
           const wordCount = String(line.text || "").trim().split(/\s+/).length;
           const pauseMs = userRole === "Fabi"
             ? Math.max(4800, wordCount * 620)
@@ -137,13 +272,16 @@
             stepLine(idx + 1);
           }, pauseMs);
         } else {
-          // Turno de la app (lee la parte de la otra amiga)
           if (this.onLineChange) this.onLineChange(idx, true, "partner");
-          const utter = new SpeechSynthesisUtterance(line.text);
+          try {
+            if (this.synth.paused) this.synth.resume();
+          } catch (e) {}
+
+          const utter = new SpeechSynthesisUtterance(String(line.text || ""));
           utter.lang = "en-US";
           utter.rate = partnerRate;
-          utter.pitch = line.speaker === "Fabi" ? 1.06 : 0.98;
-          const voice = this.pickVoice(line.speaker);
+          utter.pitch = line.speaker === "Fabi" ? 1.05 : 0.98;
+          const voice = this.pickVoice(line.speaker, false);
           if (voice) utter.voice = voice;
 
           utter.onend = () => {
@@ -154,11 +292,12 @@
             this.isPlayingDialogue = false;
             if (this.onLineChange) this.onLineChange(-1, false, null);
           };
+          this.activeUtterance = utter;
           this.synth.speak(utter);
         }
       };
 
-      stepLine(0);
+      this.speakDelayTimeout = setTimeout(() => stepLine(0), 65);
     }
   }
 
@@ -216,7 +355,6 @@
         this.mediaRecorder.start();
         this.isRecording = true;
 
-        // Iniciar reconocimiento de voz en inglés en vivo si el navegador lo soporta (Chrome, Edge, Safari)
         const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (SpeechRec) {
           try {

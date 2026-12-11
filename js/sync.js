@@ -512,9 +512,90 @@
       return normalized;
     }
 
-    async callWritingCoach(profile, text, context = "Free daily journal about my day") {
+    // Respaldo gramatical instantáneo (<1.5s) con LanguageTool API pública por si la Edge Function tarda o falla
+    async callInstantGrammarBackup(profile, text) {
+      const params = new URLSearchParams();
+      params.append("text", text);
+      params.append("language", "en-US");
+
+      const ltRes = await fetch("https://api.languagetool.org/v2/check", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: params.toString()
+      });
+      if (!ltRes.ok) {
+        throw new Error("No se pudo conectar ni con el Tutor IA ni con el corrector de respaldo.");
+      }
+      const ltData = await ltRes.json();
+      const matches = Array.isArray(ltData.matches) ? ltData.matches : [];
+
+      const corrections = matches.slice(0, 8).map(m => {
+        const orig = text.slice(m.offset, m.offset + m.length);
+        const replacement = (m.replacements && m.replacements[0] && m.replacements[0].value) || orig;
+        return {
+          original: orig,
+          fixed: replacement,
+          explanationEs: `${m.message}${m.rule && m.rule.category ? ` (${m.rule.category.name})` : ""}`
+        };
+      });
+
+      // Construir versión corregida aplicando reemplazos de atrás hacia adelante
+      let correctedText = text;
+      [...matches]
+        .filter(m => m.replacements && m.replacements[0])
+        .sort((a, b) => b.offset - a.offset)
+        .forEach(m => {
+          correctedText =
+            correctedText.slice(0, m.offset) +
+            m.replacements[0].value +
+            correctedText.slice(m.offset + m.length);
+        });
+
+      const wordCount = text.trim().split(/\s+/).length;
+      const isAna = profile === "ana";
+      const score = corrections.length === 0 ? "9.5/10 ⭐" : corrections.length <= 2 ? "8.5/10" : "7.5/10";
+
+      const upgrades = isAna
+        ? [
+            { term: "All in all / Looking back on today", meaningEs: "En balance / Mirando hacia atrás en el día (excelente conector B2+/C1)" },
+            { term: "genuinely rewarding", meaningEs: "verdaderamente gratificante (alternativa natural a 'very good')" }
+          ]
+        : [
+            { term: "After that, I...", meaningEs: "Después de eso, yo... (conector muy útil para contar tu día)" },
+            { term: "I felt really grateful for...", meaningEs: "Me sentí muy agradecida por..." }
+          ];
+
+      return {
+        score,
+        cefrObserved: isAna
+          ? `B2 (${wordCount} palabras · Corrector Instantáneo activo)`
+          : `A1/A2 (${wordCount} palabras · Corrector Instantáneo activo)`,
+        encouragementEs: corrections.length === 0
+          ? `¡Muy buen trabajo! Escribiste ${wordCount} palabras claras y sin errores gramaticales detectados.`
+          : `¡Buen esfuerzo escribiendo ${wordCount} palabras en inglés! Revisa abajo los ${corrections.length} detalles puntuales detectados.`,
+        strengthsEs: [
+          `Completaste un texto de ${wordCount} palabras manteniendo coherencia en inglés.`,
+          isAna
+            ? "Buena iniciativa expresando ideas propias; revisa las sugerencias para pulir precisión B2+."
+            : "¡Excelente valentía armando tus propias oraciones en inglés!"
+        ],
+        corrections,
+        nativeRewriteEn: correctedText,
+        upgradeVocabulary: upgrades,
+        followUpQuestionEn: isAna
+          ? "How could you retell one sentence from your text using one of today's phrasal verbs?"
+          : "What was your favorite part of today?"
+      };
+    }
+
+    async callWritingCoach(profile, text, context = "Free daily journal about my day", forceInstantOnly = false) {
+      if (forceInstantOnly) {
+        return await this.callInstantGrammarBackup(profile, text);
+      }
+
       if (!this.isCloudConfigured() || this.syncConfig.provider !== "supabase") {
-        throw new Error("Primero conecta tu clave secreta (PIN) arriba a la derecha para activar el Tutor IA.");
+        // Si aún no conectó PIN, usar el corrector instantáneo para nunca dejarla sin feedback
+        return await this.callInstantGrammarBackup(profile, text);
       }
       if (!this.roomId) {
         this.roomId = await hashPinToRoomId(this.syncConfig.pin);
@@ -523,12 +604,12 @@
 
       const base = this.cleanSupabaseBaseUrl();
       const fnUrl = `${base}/functions/v1/writing-coach`;
+      // Ampliamos a 75 segundos para que Gemini 2.5 con thinking activo en Supabase jamás se corte a mitad
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 30000);
+      const timeoutId = setTimeout(() => controller.abort(), 75000);
 
-      let res;
       try {
-        res = await fetch(fnUrl, {
+        const res = await fetch(fnUrl, {
           method: "POST",
           headers: this.buildSupabaseHeaders({ "Content-Type": "application/json" }),
           body: JSON.stringify({
@@ -539,27 +620,23 @@
           }),
           signal: controller.signal
         });
+        clearTimeout(timeoutId);
+
+        let data = null;
+        try {
+          data = await res.json();
+        } catch (e) {}
+
+        if (!res.ok || !data || !data.feedback) {
+          console.warn("Edge Function writing-coach falló o devolvió error, activando respaldo instantáneo:", data);
+          return await this.callInstantGrammarBackup(profile, text);
+        }
+        return data.feedback;
       } catch (fetchErr) {
         clearTimeout(timeoutId);
-        if (fetchErr && fetchErr.name === "AbortError") {
-          throw new Error("El Tutor IA tardó más de 30 segundos en responder. Intenta de nuevo en unos segundos.");
-        }
-        throw new Error("Error de red al conectar con el Tutor IA. Revisa tu conexión a internet.");
+        console.warn("Edge Function writing-coach tardó demasiado o falló en red, activando respaldo instantáneo:", fetchErr);
+        return await this.callInstantGrammarBackup(profile, text);
       }
-      clearTimeout(timeoutId);
-
-      let data = null;
-      try {
-        data = await res.json();
-      } catch (e) {}
-
-      if (!res.ok) {
-        const msg = (data && data.error)
-          ? data.error
-          : `No se pudo contactar la Edge Function 'writing-coach' (HTTP ${res.status}). Verifica haberla desplegado en Supabase.`;
-        throw new Error(msg);
-      }
-      return data.feedback;
     }
 
     exportBackupJson() {

@@ -125,12 +125,12 @@ Return ONLY a valid JSON object matching this exact schema (all explanations in 
 }
 Note: If there are zero grammar mistakes, return an empty array [] for "corrections". Provide 2 items in "upgradeVocabulary".`;
 
-    // 4. Llamar a Gemini API con selección automática resiliente de modelo Flash gratuito
+    // 4. Llamar a Gemini API priorizando respuesta rápida (~2-3s) sin bloqueo de thinking largo
     const preferredModel = Deno.env.get("GEMINI_MODEL");
     const candidateModels = [
       ...(preferredModel ? [preferredModel] : []),
-      "gemini-2.5-flash",
       "gemini-2.0-flash",
+      "gemini-2.5-flash",
       "gemini-flash-latest"
     ];
 
